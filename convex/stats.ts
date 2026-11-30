@@ -1,5 +1,6 @@
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
+import { getAuthUserId } from "@convex-dev/auth/server";
 import { ensureAppUser, isPremium, getAppUser, requireAuthId } from "./users";
 
 const difficulty = v.union(
@@ -271,7 +272,6 @@ export const myStats = query({
 });
 
 async function getAuthUserIdSafe(ctx: Parameters<typeof requireAuthId>[0]) {
-  const { getAuthUserId } = await import("@convex-dev/auth/server");
   return await getAuthUserId(ctx);
 }
 

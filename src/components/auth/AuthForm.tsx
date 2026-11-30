@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useAuthActions } from "@convex-dev/auth/react";
+import { useMutation } from "convex/react";
 import { useRouter } from "@/i18n/navigation";
+import { api } from "../../../convex/_generated/api";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Field, Input } from "@/components/ui/Field";
@@ -14,6 +16,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const t = useTranslations("auth");
   const common = useTranslations("common");
   const { signIn } = useAuthActions();
+  const bootstrap = useMutation(api.users.bootstrap);
   const router = useRouter();
 
   const [email, setEmail] = useState("");
@@ -40,6 +43,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
     }
 
     setPending(true);
+
     try {
       const form = new FormData();
       form.set("email", email.trim().toLowerCase());
@@ -47,23 +51,37 @@ export function AuthForm({ mode }: { mode: Mode }) {
       form.set("flow", isSignUp ? "signUp" : "signIn");
 
       await signIn("password", form);
+    } catch (cause) {
+      console.error("Sign-in failed:", cause);
+      setError(isSignUp ? t("emailTaken") : t("invalidCredentials"));
+      setPending(false);
+      return;
+    }
 
+    // Convex Auth has created the auth row. Our companion row (handle, stats,
+    // entitlement) is created separately. signIn() can resolve before the
+    // Convex client attaches the new token, so retry until it lands; a failure
+    // here is non-fatal because the stats page repairs it on load.
+    for (let attempt = 0; attempt < 8; attempt++) {
+      try {
+        const result = await bootstrap();
+        if (result.ok) break;
+      } catch {
+        await new Promise((resolve) => setTimeout(resolve, 250));
+      }
+    }
+
+    try {
       if (isSignUp) {
         const code = generateRecoveryCode();
         setRecoveryCode(code);
-        try {
-          const { digestSha256 } = await import("@/lib/recovery");
-          const hash = await digestSha256(code);
-          localStorage.setItem("kks:recovery", hash);
-        } catch {
-          // Recovery code storage is best-effort; the account still works.
-        }
+        const { digestSha256 } = await import("@/lib/recovery");
+        const hash = await digestSha256(code);
+        localStorage.setItem("kks:recovery", hash);
       } else {
         router.push("/stats");
         router.refresh();
       }
-    } catch {
-      setError(isSignUp ? t("emailTaken") : t("invalidCredentials"));
     } finally {
       setPending(false);
     }

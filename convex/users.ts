@@ -1,5 +1,6 @@
 import { v } from "convex/values";
 import { mutation, query, type MutationCtx, type QueryCtx } from "./_generated/server";
+import type { Id } from "./_generated/dataModel";
 import { getAuthUserId } from "@convex-dev/auth/server";
 
 export async function currentAuthId(ctx: QueryCtx | MutationCtx): Promise<string | null> {
@@ -25,9 +26,23 @@ export async function ensureAppUser(ctx: MutationCtx, authUserId: string) {
   if (existing) return existing;
 
   const identity = await ctx.auth.getUserIdentity();
-  const raw = identity?.email ?? authUserId.slice(0, 12);
-  let handle = raw.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
-  if (handle.length < 3) handle = `solver-${authUserId.slice(0, 8)}`;
+  const authUser = await ctx.db.get("users", authUserId as Id<"users">);
+  const raw = identity?.email ?? authUser?.email ?? authUserId.slice(0, 12);
+  let base = raw.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
+  if (base.length < 3) base = `solver-${authUserId.slice(0, 8)}`;
+
+  // Handles are unique in the index, so disambiguate rather than collide.
+  let handle = base;
+  let suffix = 1;
+  while (
+    await ctx.db
+      .query("appUsers")
+      .withIndex("by_handle", (q) => q.eq("handle", handle))
+      .unique()
+  ) {
+    handle = `${base}${suffix++}`;
+    if (suffix > 50) throw new Error("HANDLE_COLLISION");
+  }
 
   const now = Date.now();
   const userId = await ctx.db.insert("appUsers", {
@@ -104,9 +119,17 @@ export const me = query({
 export const bootstrap = mutation({
   args: {},
   handler: async (ctx) => {
-    const authUserId = await requireAuthId(ctx);
+    // Returns a status rather than throwing when the token has not attached
+    // yet: signIn() can resolve before the Convex client re-authenticates, and
+    // the caller retries. Throwing here would log a spurious server error.
+    const authUserId = await currentAuthId(ctx);
+    if (!authUserId) return { ok: false as const, reason: "not-authenticated" as const };
+
+    const existing = await getAppUser(ctx, authUserId);
+    if (existing) return { ok: true as const, handle: existing.handle };
+
     const user = await ensureAppUser(ctx, authUserId);
-    return { handle: user.handle };
+    return { ok: true as const, handle: user.handle };
   },
 });
 

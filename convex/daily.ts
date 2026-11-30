@@ -1,5 +1,5 @@
 import { v } from "convex/values";
-import { internalMutation, query } from "./_generated/server";
+import { internalMutation, internalQuery, query } from "./_generated/server";
 import { generatePuzzleDetailed } from "../src/lib/kakuro/generate";
 
 const difficulty = v.union(
@@ -73,42 +73,63 @@ export const today = query({
   },
 });
 
-export const ensureDailyPuzzle = internalMutation({
-  args: { dateKey: v.optional(v.string()) },
+/** Cheap existence check used by the generator action. */
+export const hasPuzzle = internalQuery({
+  args: { dateKey: v.string() },
   handler: async (ctx, args) => {
-    const key = args.dateKey ?? dateKeyFor();
-
     const existing = await ctx.db
       .query("dailyPuzzles")
-      .withIndex("by_date", (q) => q.eq("dateKey", key))
+      .withIndex("by_date", (q) => q.eq("dateKey", args.dateKey))
       .unique();
-    if (existing) return { created: false, dateKey: key };
+    return existing !== null;
+  },
+});
 
-    const dayIndex =
-      Math.floor(new Date(`${key}T00:00:00Z`).getTime() / 86400000) %
-      DIFFICULTY_CYCLE.length;
-    const target = DIFFICULTY_CYCLE[dayIndex];
-    const size = dimensionsFor(key);
-
-    const generated = generatePuzzleDetailed({
-      width: size,
-      height: size,
-      difficulty: target,
-      seed: `daily-${key}`,
-      attempts: 18,
-    });
-
-    if (!generated) return { created: false, dateKey: key, reason: "generation-failed" };
+/** Insert a grid that was generated in an action. Mutations stay fast. */
+export const insertPuzzle = internalMutation({
+  args: {
+    dateKey: v.string(),
+    grid: v.object({
+      width: v.number(),
+      height: v.number(),
+      cells: v.array(
+        v.object({
+          kind: v.union(v.literal("white"), v.literal("black")),
+          across: v.optional(v.union(v.number(), v.null())),
+          down: v.optional(v.union(v.number(), v.null())),
+          value: v.optional(v.union(v.number(), v.null())),
+        }),
+      ),
+    }),
+    solution: v.object({
+      width: v.number(),
+      height: v.number(),
+      cells: v.array(
+        v.object({
+          kind: v.union(v.literal("white"), v.literal("black")),
+          across: v.optional(v.union(v.number(), v.null())),
+          down: v.optional(v.union(v.number(), v.null())),
+          value: v.optional(v.union(v.number(), v.null())),
+        }),
+      ),
+    }),
+    difficulty,
+  },
+  handler: async (ctx, args) => {
+    const existing = await ctx.db
+      .query("dailyPuzzles")
+      .withIndex("by_date", (q) => q.eq("dateKey", args.dateKey))
+      .unique();
+    if (existing) return { inserted: false };
 
     await ctx.db.insert("dailyPuzzles", {
-      dateKey: key,
-      grid: generated.puzzle,
-      solution: generated.solution,
-      difficulty: generated.difficulty,
+      dateKey: args.dateKey,
+      grid: args.grid,
+      solution: args.solution,
+      difficulty: args.difficulty,
       createdAt: Date.now(),
     });
-
-    return { created: true, dateKey: key, difficulty: generated.difficulty };
+    return { inserted: true };
   },
 });
 

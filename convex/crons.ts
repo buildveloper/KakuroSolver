@@ -9,6 +9,7 @@ crons.daily(
   "pre-generate daily puzzles",
   { hourUTC: 0, minuteUTC: 5 },
   internal.pregenerate.generateUpcoming,
+  { days: 30 },
 );
 
 export default crons;

@@ -4,6 +4,8 @@ out
 build
 .DS_Store
 *.pem
+jwks.json
+auth-keys.txt
 npm-debug.log*
 .env*.local
 .vercel
@@ -13,3 +15,6 @@ convex/_generated
 .commandcode/
 playwright-report
 test-results
+.agents/
+.claude/
+skills-lock.json
