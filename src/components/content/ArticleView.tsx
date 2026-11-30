@@ -1,0 +1,210 @@
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { getArticle, getRelated, getPillarFor, CLUSTER_LABELS } from "@content/articles";
+import { Markdown } from "@/components/content/Markdown";
+import { JsonLd } from "@/components/content/JsonLd";
+import { ArticleFooter } from "@/components/content/ArticleFooter";
+import { absoluteUrl, siteUrl } from "@/lib/seo";
+
+export function articleMetadata(slug: string, locale: string) {
+  const article = getArticle(slug);
+  if (!article) return null;
+
+  const prefix = locale === "en" ? "" : `/${locale}`;
+
+  return {
+    title: article.titleTag,
+    description: article.metaDescription,
+    keywords: [article.primaryKeyword, ...article.secondary],
+    alternates: { canonical: `${prefix}/learn/${slug}` },
+    openGraph: {
+      type: "article" as const,
+      title: article.titleTag,
+      description: article.metaDescription,
+      url: absoluteUrl(`/learn/${slug}`, locale),
+    },
+  };
+}
+
+export async function ArticleView({
+  slug,
+  locale,
+}: {
+  slug: string;
+  locale: string;
+}) {
+  const article = getArticle(slug);
+  if (!article) return null;
+
+  const t = await getTranslations({ locale, namespace: "articles" });
+  const related = getRelated(slug);
+  const pillar = getPillarFor(slug);
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.metaDescription,
+    inLanguage: locale,
+    mainEntityOfPage: absoluteUrl(`/learn/${slug}`, locale),
+    author: { "@type": "Organization", name: "Kakuro Solver" },
+    publisher: { "@type": "Organization", name: "Kakuro Solver", url: siteUrl() },
+    keywords: [article.primaryKeyword, ...article.secondary].join(", "),
+    articleSection: CLUSTER_LABELS[article.cluster],
+    image: absoluteUrl(`/images/${article.images[0]?.filename ?? "kakuro-grid.png"}`, locale),
+  };
+
+  const faqSchema =
+    article.faq.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: article.faq.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: { "@type": "Answer", text: item.answer },
+          })),
+        }
+      : null;
+
+  // How-to style schema only where the article genuinely teaches a procedure.
+  const howToSchema =
+    article.cluster === "fundamentals" || article.cluster === "techniques"
+      ? {
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          name: article.title,
+          description: article.metaDescription,
+          totalTime: `PT${article.minutes}M`,
+          step: extractSteps(article.body).map((text, index) => ({
+            "@type": "HowToStep",
+            position: index + 1,
+            text,
+          })),
+        }
+      : null;
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Kakuro Solver", item: siteUrl(locale) },
+      { "@type": "ListItem", position: 2, name: "Guides", item: absoluteUrl("/learn", locale) },
+      { "@type": "ListItem", position: 3, name: article.title },
+    ],
+  };
+
+  return (
+    <>
+      <JsonLd
+        data={[
+          articleSchema,
+          breadcrumbSchema,
+          ...(faqSchema ? [faqSchema] : []),
+          ...(howToSchema ? [howToSchema] : []),
+        ]}
+      />
+
+      <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+        <nav aria-label="Breadcrumb" className="mb-8">
+          <ol className="flex flex-wrap items-center gap-2 text-sm text-ink-faint">
+            <li>
+              <Link href="/" className="hover:text-ink">
+                Kakuro Solver
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link href="/learn" className="hover:text-ink">
+                {t("indexTitle")}
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li className="text-ink-muted">{CLUSTER_LABELS[article.cluster]}</li>
+          </ol>
+        </nav>
+
+        <header className="mb-10">
+          <p className="mb-3 text-xs font-medium uppercase tracking-wide text-accent">
+            {CLUSTER_LABELS[article.cluster]}
+          </p>
+          <h1 className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.15] tracking-tight text-ink">
+            {article.title}
+          </h1>
+          <p className="mt-4 text-lg text-ink-muted">{article.description}</p>
+          <p className="mt-4 text-sm text-ink-faint">
+            {t("minRead", { minutes: article.minutes })}
+            {pillar && (
+              <>
+                {" · "}
+                <Link href={`/learn/${pillar.slug}`} className="text-accent hover:underline">
+                  Part of {pillar.title}
+                </Link>
+              </>
+            )}
+          </p>
+        </header>
+
+        <Markdown content={article.body} />
+
+        {article.internalLinks.length > 0 && (
+          <nav aria-labelledby="related-reading" className="mt-12 border-t border-line pt-8">
+            <h2
+              id="related-reading"
+              className="mb-3 font-display text-lg font-semibold text-ink"
+            >
+              Keep reading
+            </h2>
+            <ul className="flex flex-col gap-2">
+              {article.internalLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-[0.9375rem] text-ink-muted underline-offset-2 hover:text-ink hover:underline"
+                  >
+                    {link.anchor}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
+        {article.faq.length > 0 && (
+          <section className="mt-12 border-t border-line pt-8">
+            <h2 className="mb-6 font-display text-2xl font-semibold text-ink">
+              {t("faq")}
+            </h2>
+            <dl className="flex flex-col gap-6">
+              {article.faq.map((item) => (
+                <div key={item.question}>
+                  <dt className="font-semibold text-ink">{item.question}</dt>
+                  <dd className="mt-2 text-ink-muted">{item.answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        <ArticleFooter
+          ctaTitle={t("ctaTitle")}
+          ctaBody={t("ctaBody")}
+          ctaButton={t("ctaButton")}
+          relatedTitle={t("related")}
+          related={related.map((item) => ({ slug: item.slug, title: item.title }))}
+        />
+      </article>
+    </>
+  );
+}
+
+/** Pull numbered teaching steps from the body for HowTo schema. */
+function extractSteps(body: string): string[] {
+  const steps: string[] = [];
+  for (const match of body.matchAll(/^\d+\.\s+\*\*(.+?)\*\*/gm)) {
+    const text = match[1].replace(/[.。]$/, "").trim();
+    if (text.length > 12) steps.push(text);
+    if (steps.length >= 8) break;
+  }
+  return steps;
+}

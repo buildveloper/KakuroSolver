@@ -1,0 +1,88 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+
+const COLUMNS = [
+  {
+    titleKey: "product",
+    links: [
+      { href: "/", labelKey: "solver" },
+      { href: "/daily-kakuro", labelKey: "daily" },
+      { href: "/pricing", labelKey: "pricing" },
+      { href: "/leaderboards", labelKey: "leaderboards" },
+    ],
+  },
+  {
+    titleKey: "learn",
+    links: [
+      { href: "/how-to-solve-kakuro", labelKey: "howTo" },
+      { href: "/kakuro-combinations", labelKey: "combinations" },
+      { href: "/kakuro-techniques", labelKey: "techniques" },
+      { href: "/learn", labelKey: "learn" },
+    ],
+  },
+] as const;
+
+export function SiteFooter({ locale }: { locale: string }) {
+  const t = useTranslations("footer");
+  const nav = useTranslations("nav");
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="mt-16 border-t border-line bg-surface">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <div className="flex items-baseline gap-2">
+              <span className="font-display text-lg font-semibold text-ink">kakuro</span>
+              <span className="text-sm text-ink-muted">solver</span>
+            </div>
+            <p className="mt-3 max-w-[34ch] text-sm text-ink-muted">{t("builtFor")}</p>
+          </div>
+
+          {COLUMNS.map((column) => (
+            <nav key={column.titleKey} aria-label={t(column.titleKey)}>
+              <h2 className="text-sm font-semibold text-ink">{t(column.titleKey)}</h2>
+              <ul className="mt-3 flex flex-col gap-2">
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-ink-muted transition-colors hover:text-ink"
+                    >
+                      {nav(link.labelKey)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
+          <div>
+            <h2 className="text-sm font-semibold text-ink">{t("company")}</h2>
+            <ul className="mt-3 flex flex-col gap-2">
+              <li>
+                <Link href="/privacy" className="text-sm text-ink-muted hover:text-ink">
+                  {t("privacy")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="text-sm text-ink-muted hover:text-ink">
+                  {t("terms")}
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-ink-faint">{t("copyright", { year })}</p>
+          <p className="text-sm text-ink-faint">
+            Some links support this site at no cost to you.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

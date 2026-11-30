@@ -1,0 +1,225 @@
+import { defineSchema, defineTable } from "convex/server";
+import { v } from "convex/values";
+import { authTables } from "@convex-dev/auth/server";
+
+const cellValidator = v.object({
+  kind: v.union(v.literal("white"), v.literal("black")),
+  across: v.optional(v.union(v.number(), v.null())),
+  down: v.optional(v.union(v.number(), v.null())),
+  value: v.optional(v.union(v.number(), v.null())),
+});
+
+const gridValidator = v.object({
+  width: v.number(),
+  height: v.number(),
+  cells: v.array(cellValidator),
+});
+
+const difficultyValidator = v.union(
+  v.literal("easy"),
+  v.literal("medium"),
+  v.literal("hard"),
+  v.literal("expert"),
+);
+
+export default defineSchema({
+  ...authTables,
+
+  appUsers: defineTable({
+    authUserId: v.string(),
+    handle: v.string(),
+    displayName: v.optional(v.string()),
+    role: v.union(v.literal("user"), v.literal("admin")),
+    recoveryCodeHash: v.optional(v.string()),
+    createdAt: v.number(),
+  })
+    .index("by_auth_user", ["authUserId"])
+    .index("by_handle", ["handle"]),
+
+  profiles: defineTable({
+    authUserId: v.string(),
+    handle: v.string(),
+    publicOptIn: v.boolean(),
+    bio: v.optional(v.string()),
+    badges: v.array(v.string()),
+  }).index("by_auth_user", ["authUserId"]),
+
+  subscriptions: defineTable({
+    authUserId: v.string(),
+    paddleCustomerId: v.optional(v.string()),
+    paddleSubscriptionId: v.optional(v.string()),
+    status: v.string(),
+    priceId: v.optional(v.string()),
+    plan: v.union(v.literal("monthly"), v.literal("yearly"), v.literal("none")),
+    currentPeriodEnd: v.optional(v.number()),
+    cancelAtPeriodEnd: v.boolean(),
+    updatedAt: v.number(),
+  })
+    .index("by_auth_user", ["authUserId"])
+    .index("by_paddle_sub", ["paddleSubscriptionId"])
+    .index("by_paddle_customer", ["paddleCustomerId"]),
+
+  entitlements: defineTable({
+    authUserId: v.string(),
+    tier: v.union(v.literal("free"), v.literal("premium")),
+    expiresAt: v.optional(v.number()),
+    updatedAt: v.number(),
+  }).index("by_auth_user", ["authUserId"]),
+
+  puzzles: defineTable({
+    ownerId: v.optional(v.string()),
+    visibility: v.union(v.literal("private"), v.literal("shared"), v.literal("public")),
+    grid: gridValidator,
+    solution: v.optional(gridValidator),
+    difficulty: difficultyValidator,
+    width: v.number(),
+    height: v.number(),
+    shareCode: v.string(),
+    title: v.optional(v.string()),
+    createdAt: v.number(),
+  })
+    .index("by_share", ["shareCode"])
+    .index("by_owner", ["ownerId"]),
+
+  saves: defineTable({
+    ownerKey: v.string(),
+    puzzleId: v.optional(v.id("puzzles")),
+    grid: gridValidator,
+    stepIndex: v.number(),
+    title: v.optional(v.string()),
+    updatedAt: v.number(),
+  }).index("by_owner", ["ownerKey", "updatedAt"]),
+
+  solves: defineTable({
+    ownerKey: v.string(),
+    mode: v.union(v.literal("custom"), v.literal("daily"), v.literal("practice")),
+    dateKey: v.optional(v.string()),
+    difficulty: difficultyValidator,
+    width: v.number(),
+    height: v.number(),
+    seconds: v.number(),
+    steps: v.number(),
+    hintsUsed: v.number(),
+    aiUsed: v.number(),
+    verified: v.boolean(),
+    solvedAt: v.number(),
+  })
+    .index("by_owner", ["ownerKey", "solvedAt"])
+    .index("by_difficulty_time", ["difficulty", "seconds"])
+    .index("by_date_time", ["dateKey", "seconds"]),
+
+  userStats: defineTable({
+    ownerKey: v.string(),
+    solved: v.number(),
+    totalSeconds: v.number(),
+    bestSeconds: v.number(),
+    streakCurrent: v.number(),
+    streakBest: v.number(),
+    lastSolvedDate: v.optional(v.string()),
+    easy: v.number(),
+    medium: v.number(),
+    hard: v.number(),
+    expert: v.number(),
+    hints: v.number(),
+    aiCalls: v.number(),
+  }).index("by_owner", ["ownerKey"]),
+
+  dailyPuzzles: defineTable({
+    dateKey: v.string(),
+    grid: gridValidator,
+    solution: gridValidator,
+    difficulty: difficultyValidator,
+    createdAt: v.number(),
+  }).index("by_date", ["dateKey"]),
+
+  dailyResults: defineTable({
+    dateKey: v.string(),
+    ownerKey: v.string(),
+    displayName: v.string(),
+    seconds: v.number(),
+    steps: v.number(),
+    createdAt: v.number(),
+  })
+    .index("by_date_time", ["dateKey", "seconds"])
+    .index("by_owner_date", ["ownerKey", "dateKey"]),
+
+  achievements: defineTable({
+    ownerKey: v.string(),
+    code: v.string(),
+    unlockedAt: v.number(),
+  })
+    .index("by_owner", ["ownerKey"])
+    .index("by_owner_code", ["ownerKey", "code"]),
+
+  aiUsage: defineTable({
+    ownerKey: v.string(),
+    dayKey: v.string(),
+    monthKey: v.string(),
+    dayCount: v.number(),
+    monthCount: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_owner", ["ownerKey"])
+    .index("by_owner_day", ["ownerKey", "dayKey"]),
+
+  aiCache: defineTable({
+    hash: v.string(),
+    kind: v.string(),
+    locale: v.string(),
+    payload: v.string(),
+    hits: v.number(),
+    createdAt: v.number(),
+  }).index("by_hash", ["hash"]),
+
+  aiFeedback: defineTable({
+    ownerKey: v.optional(v.string()),
+    kind: v.string(),
+    ref: v.string(),
+    vote: v.union(v.literal("up"), v.literal("down")),
+    comment: v.optional(v.string()),
+    locale: v.string(),
+    createdAt: v.number(),
+  })
+    .index("by_kind_vote", ["kind", "vote"])
+    .index("by_owner", ["ownerKey"]),
+
+  articles: defineTable({
+    slug: v.string(),
+    locale: v.string(),
+    cluster: v.string(),
+    pillarSlug: v.optional(v.string()),
+    title: v.string(),
+    description: v.string(),
+    body: v.string(),
+    minutes: v.number(),
+    faq: v.array(v.object({ question: v.string(), answer: v.string() })),
+    published: v.boolean(),
+    updatedAt: v.number(),
+  })
+    .index("by_slug_locale", ["slug", "locale"])
+    .index("by_cluster", ["cluster"])
+    .index("by_locale", ["locale"]),
+
+  billingEvents: defineTable({
+    eventId: v.string(),
+    eventType: v.string(),
+    processedAt: v.number(),
+  }).index("by_event", ["eventId"]),
+
+  usageEvents: defineTable({
+    kind: v.string(),
+    locale: v.optional(v.string()),
+    path: v.optional(v.string()),
+    createdAt: v.number(),
+  }).index("by_kind", ["kind", "createdAt"]),
+
+  periodScores: defineTable({
+    periodKey: v.string(),
+    ownerKey: v.string(),
+    displayName: v.string(),
+    solved: v.number(),
+    bestSeconds: v.number(),
+  })
+    .index("by_period_solved", ["periodKey", "solved"])
+    .index("by_owner_period", ["ownerKey", "periodKey"]),
+});

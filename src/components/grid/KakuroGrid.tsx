@@ -1,0 +1,438 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Cell, Grid } from "@/lib/kakuro/types";
+import { cellIndex } from "@/lib/kakuro/grid";
+import { combinationInfo } from "@/lib/kakuro/combinations";
+
+export type Tool = "clue" | "erase" | "digit";
+
+interface KakuroGridProps {
+  grid: Grid;
+  onChange: (grid: Grid) => void;
+  selected: number | null;
+  onSelect: (index: number | null) => void;
+  highlight?: number[];
+  activeDigit?: number | null;
+  readOnly?: boolean;
+  invalidCells?: number[];
+  onFocusRun?: (index: number) => void;
+  labels: {
+    grid: (width: number, height: number) => string;
+    black: (across: number | null, down: number | null) => string;
+    whiteEmpty: (row: number, column: number) => string;
+    whiteValue: (value: number, row: number, column: number) => string;
+  };
+}
+
+const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+export function KakuroGrid({
+  grid,
+  onChange,
+  selected,
+  onSelect,
+  highlight = [],
+  activeDigit = null,
+  readOnly = false,
+  invalidCells = [],
+  onFocusRun,
+  labels,
+}: KakuroGridProps) {
+  const [editing, setEditing] = useState<"across" | "down" | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  const highlightSet = useMemo(() => new Set(highlight), [highlight]);
+  const invalidSet = useMemo(() => new Set(invalidCells), [invalidCells]);
+
+  const setCell = useCallback(
+    (index: number, patch: Partial<Cell>) => {
+      const cells = grid.cells.map((cell, i) =>
+        i === index ? { ...cell, ...patch } : cell,
+      );
+      onChange({ ...grid, cells });
+    },
+    [grid, onChange],
+  );
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (selected == null || readOnly) return;
+
+      const row = Math.floor(selected / grid.width);
+      const col = selected % grid.width;
+      const target = event.target as HTMLElement | null;
+      const isTyping =
+        target?.tagName === "INPUT" || target?.tagName === "TEXTAREA";
+
+      if (event.key === "ArrowRight" && col + 1 < grid.width) {
+        event.preventDefault();
+        onSelect(cellIndex(grid, row, col + 1));
+      } else if (event.key === "ArrowLeft" && col > 0) {
+        event.preventDefault();
+        onSelect(cellIndex(grid, row, col - 1));
+      } else if (event.key === "ArrowDown" && row + 1 < grid.height) {
+        event.preventDefault();
+        onSelect(cellIndex(grid, row + 1, col));
+      } else if (event.key === "ArrowUp" && row > 0) {
+        event.preventDefault();
+        onSelect(cellIndex(grid, row - 1, col));
+      } else if (!isTyping && /^[1-9]$/.test(event.key)) {
+        if (grid.cells[selected].kind === "white") {
+          event.preventDefault();
+          const digit = Number(event.key);
+          setCell(selected, { value: grid.cells[selected].value === digit ? null : digit });
+        }
+      } else if (!isTyping && (event.key === "Backspace" || event.key === "Delete")) {
+        if (grid.cells[selected].kind === "white") {
+          event.preventDefault();
+          setCell(selected, { value: null });
+        }
+      } else if (event.key === "Escape") {
+        onSelect(null);
+        setEditing(null);
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selected, grid, onSelect, readOnly, setCell]);
+
+  const step = useMemo(() => {
+    const total = Math.max(grid.width, grid.height);
+    if (total <= 9) return 40;
+    if (total <= 13) return 36;
+    return 30;
+  }, [grid.width, grid.height]);
+
+  function handleCellClick(index: number) {
+    const cell = grid.cells[index];
+    onSelect(index);
+    setEditing(null);
+    if (onFocusRun && cell.kind === "white") onFocusRun(index);
+  }
+
+  function handleClueEdit(index: number, field: "across" | "down") {
+    if (readOnly) return;
+    onSelect(index);
+    setEditing(field);
+  }
+
+  const cellSize = step;
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div
+        ref={gridRef}
+        role="grid"
+        aria-label={labels.grid(grid.width, grid.height)}
+        className="mx-auto w-full max-w-full overflow-x-auto rounded-card border border-line bg-line p-[1px]"
+        style={{ touchAction: "manipulation" }}
+      >
+        <div
+          className="grid gap-px"
+          style={{
+            gridTemplateColumns: `repeat(${grid.width}, minmax(${cellSize}px, 1fr))`,
+            minWidth: grid.width * cellSize,
+          }}
+        >
+          {grid.cells.map((cell, index) => {
+            const row = Math.floor(index / grid.width);
+            const col = index % grid.width;
+            const isSelected = selected === index;
+            const isHighlighted = highlightSet.has(index);
+            const isInvalid = invalidSet.has(index);
+
+            if (cell.kind === "black") {
+              return (
+                <BlackCell
+                  key={index}
+                  cell={cell}
+                  size={cellSize}
+                  selected={isSelected}
+                  invalid={isInvalid}
+                  editing={isSelected ? editing : null}
+                  onEdit={(field) => handleClueEdit(index, field)}
+                  onEnter={handleCellClick.bind(null, index)}
+                  onChange={(patch) => setCell(index, patch)}
+                  label={labels.black(cell.across ?? null, cell.down ?? null)}
+                />
+              );
+            }
+
+            return (
+              <button
+                key={index}
+                type="button"
+                role="gridcell"
+                aria-selected={isSelected}
+                aria-label={
+                  cell.value != null
+                    ? labels.whiteValue(cell.value, row + 1, col + 1)
+                    : labels.whiteEmpty(row + 1, col + 1)
+                }
+                onClick={() => handleCellClick(index)}
+                className={[
+                  "relative flex items-center justify-center font-sans tnum transition-colors duration-[120ms]",
+                  isSelected
+                    ? "bg-accent-soft ring-2 ring-accent ring-inset"
+                    : isHighlighted
+                      ? "bg-accent-soft/50"
+                      : "bg-grid-white hover:bg-accent-soft/30",
+                ].join(" ")}
+                style={{ height: cellSize }}
+              >
+                {cell.value != null ? (
+                  <span
+                    className={[
+                      "font-medium",
+                      cellSize >= 36 ? "text-base" : "text-sm",
+                      activeDigit != null && cell.value === activeDigit
+                        ? "text-accent"
+                        : "text-ink",
+                    ].join(" ")}
+                  >
+                    {cell.value}
+                  </span>
+                ) : (
+                  <span className="text-ink-faint/40 text-xs">·</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {!readOnly && (
+        <DigitPad
+          value={selected != null ? grid.cells[selected].value ?? null : null}
+          disabled={selected == null || grid.cells[selected].kind !== "white"}
+          onPick={(digit) => {
+            if (selected == null) return;
+            setCell(selected, { value: digit === grid.cells[selected].value ? null : digit });
+          }}
+          onClear={() => {
+            if (selected == null) return;
+            setCell(selected, { value: null });
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+function BlackCell({
+  cell,
+  size,
+  selected,
+  invalid,
+  editing,
+  onEdit,
+  onEnter,
+  onChange,
+  label,
+}: {
+  cell: Cell;
+  size: number;
+  selected: boolean;
+  invalid: boolean;
+  editing: "across" | "down" | null;
+  onEdit: (field: "across" | "down") => void;
+  onEnter: () => void;
+  onChange: (patch: Partial<Cell>) => void;
+  label: string;
+}) {
+  const hasAcross = cell.across != null && cell.across > 0;
+  const hasDown = cell.down != null && cell.down > 0;
+
+  return (
+    <div
+      role="gridcell"
+      aria-label={label}
+      className={[
+        "relative",
+        selected ? "outline outline-2 outline-accent outline-offset-[-2px]" : "",
+        invalid ? "outline outline-2 outline-danger outline-offset-[-2px]" : "",
+      ].join(" ")}
+      style={{ height: size, background: "var(--color-grid-black)" }}
+      onClick={onEnter}
+    >
+      <div className="absolute inset-0 flex flex-col justify-between p-[1px]">
+        <button
+          type="button"
+          tabIndex={-1}
+          onClick={(e) => {
+            e.stopPropagation();
+            onEdit("across");
+          }}
+          className="flex flex-1 items-start justify-end pe-[2px] text-[10px] leading-none text-surface/95 hover:text-accent-soft"
+          aria-label="Across clue"
+        >
+          {hasAcross ? cell.across : ""}
+        </button>
+        <button
+          type="button"
+          tabIndex={-1}
+          onClick={(e) => {
+            e.stopPropagation();
+            onEdit("down");
+          }}
+          className="flex flex-1 items-end justify-start ps-[2px] text-[10px] leading-none text-surface/95 hover:text-accent-soft"
+          aria-label="Down clue"
+        >
+          {hasDown ? cell.down : ""}
+        </button>
+      </div>
+
+      {editing && (
+        <ClueEditor
+          field={editing}
+          initial={editing === "across" ? cell.across ?? null : cell.down ?? null}
+          onCommit={(value) => {
+            onChange(editing === "across" ? { across: value } : { down: value });
+          }}
+          onCancel={() => onChange({})}
+        />
+      )}
+    </div>
+  );
+}
+
+function ClueEditor({
+  field,
+  initial,
+  onCommit,
+  onCancel,
+}: {
+  field: "across" | "down";
+  initial: number | null;
+  onCommit: (value: number | null) => void;
+  onCancel: () => void;
+}) {
+  const [value, setValue] = useState(initial != null ? String(initial) : "");
+  const ref = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    ref.current?.focus();
+    ref.current?.select();
+  }, []);
+
+  function commit() {
+    if (value.trim() === "") {
+      onCommit(null);
+      return;
+    }
+    const parsed = Number(value);
+    if (!Number.isInteger(parsed) || parsed < 3 || parsed > 45) {
+      onCancel();
+      return;
+    }
+    onCommit(parsed);
+  }
+
+  return (
+    <input
+      ref={ref}
+      type="text"
+      inputMode="numeric"
+      value={value}
+      onChange={(e) => setValue(e.target.value.replace(/[^0-9]/g, "").slice(0, 2))}
+      onBlur={commit}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") commit();
+        if (e.key === "Escape") onCancel();
+        e.stopPropagation();
+      }}
+      aria-label={field === "across" ? "Across total" : "Down total"}
+      className="absolute inset-0 z-10 w-full rounded-[2px] border border-accent bg-raised px-[2px] text-center text-[11px] font-medium text-ink outline-none"
+    />
+  );
+}
+
+function DigitPad({
+  value,
+  disabled,
+  onPick,
+  onClear,
+}: {
+  value: number | null;
+  disabled: boolean;
+  onPick: (digit: number) => void;
+  onClear: () => void;
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-1" aria-label="Digits">
+      {DIGITS.map((digit) => (
+        <button
+          key={digit}
+          type="button"
+          disabled={disabled}
+          aria-pressed={value === digit}
+          onClick={() => onPick(digit)}
+          className={[
+            "h-9 w-9 rounded-control border text-sm font-medium tnum transition-colors duration-[120ms]",
+            value === digit
+              ? "border-accent bg-accent text-surface"
+              : "border-line bg-surface text-ink hover:border-line-strong disabled:opacity-40",
+          ].join(" ")}
+        >
+          {digit}
+        </button>
+      ))}
+      <button
+        type="button"
+        disabled={disabled}
+        onClick={onClear}
+        className="h-9 rounded-control border border-line bg-surface px-3 text-sm text-ink-muted transition-colors hover:border-line-strong disabled:opacity-40"
+      >
+        Clear
+      </button>
+    </div>
+  );
+}
+
+export function useRunCombinationSummary(grid: Grid, index: number | null) {
+  return useMemo(() => {
+    if (index == null) return null;
+    const cell = grid.cells[index];
+    if (!cell || cell.kind !== "white") return null;
+
+    const row = Math.floor(index / grid.width);
+    const col = index % grid.width;
+
+    let startCol = col;
+    while (startCol > 0 && grid.cells[row * grid.width + startCol - 1].kind === "white") startCol--;
+    let endCol = col;
+    while (
+      endCol < grid.width - 1 &&
+      grid.cells[row * grid.width + endCol + 1].kind === "white"
+    )
+      endCol++;
+
+    let startRow = row;
+    while (startRow > 0 && grid.cells[(startRow - 1) * grid.width + col].kind === "white") startRow--;
+    let endRow = row;
+    while (
+      endRow < grid.height - 1 &&
+      grid.cells[(endRow + 1) * grid.width + col].kind === "white"
+    )
+      endRow++;
+
+    const acrossClue =
+      startCol > 0 ? grid.cells[row * grid.width + startCol - 1].across ?? null : null;
+    const downClue =
+      startRow > 0 ? grid.cells[(startRow - 1) * grid.width + col].down ?? null : null;
+
+    const acrossLen = endCol - startCol + 1;
+    const downLen = endRow - startRow + 1;
+
+    return {
+      across: acrossClue
+        ? { length: acrossLen, sum: acrossClue, info: combinationInfo(acrossLen, acrossClue) }
+        : null,
+      down: downClue
+        ? { length: downLen, sum: downClue, info: combinationInfo(downLen, downClue) }
+        : null,
+    };
+  }, [grid, index]);
+}

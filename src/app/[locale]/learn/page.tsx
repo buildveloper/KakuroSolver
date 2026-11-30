@@ -1,0 +1,73 @@
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { articlesByCluster, CLUSTER_LABELS } from "@content/articles";
+import type { Locale } from "@/i18n/routing";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "articles" });
+  return {
+    title: t("indexTitle"),
+    description: t("indexSubtitle"),
+    alternates: { canonical: locale === "en" ? "/learn" : `/${locale}/learn` },
+  };
+}
+
+export default async function LearnIndex({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale as Locale);
+  const t = await getTranslations({ locale, namespace: "articles" });
+  const grouped = articlesByCluster();
+
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+      <header className="mb-12 max-w-[46rem]">
+        <h1 className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold tracking-tight text-ink">
+          {t("indexTitle")}
+        </h1>
+        <p className="mt-3 text-lg text-ink-muted">{t("indexSubtitle")}</p>
+      </header>
+
+      <div className="flex flex-col gap-12">
+        {Object.entries(grouped).map(([cluster, items]) => (
+          <section key={cluster}>
+            <h2 className="mb-4 font-display text-xl font-semibold text-ink">
+              {CLUSTER_LABELS[cluster] ?? cluster}
+            </h2>
+            <ul className="flex flex-col divide-y divide-line border-y border-line">
+              {items.map((article) => (
+                <li key={article.slug}>
+                  <Link
+                    href={`/learn/${article.slug}`}
+                    className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+                  >
+                    <div>
+                      <h3 className="text-[0.9375rem] font-medium text-ink group-hover:text-accent">
+                        {article.title}
+                      </h3>
+                      <p className="mt-1 max-w-[62ch] text-sm text-ink-muted">
+                        {article.description}
+                      </p>
+                    </div>
+                    <span className="shrink-0 text-xs tnum text-ink-faint">
+                      {t("minRead", { minutes: article.minutes })}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}
