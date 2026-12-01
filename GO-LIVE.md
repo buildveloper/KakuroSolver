@@ -1,73 +1,63 @@
-# Going live checklist
+# Going live: the three remaining steps
 
-Everything on the Paddle and Convex side is done. What remains is Vercel and DNS.
+The build is fixed. `convex/_generated` was gitignored, so Vercel's fresh clone
+had no `api.d.ts` and seven components failed to resolve it. That directory is
+now committed (it is generated code, not build output, and Convex's own docs say
+to commit it). The failing build was commit `e6a85f6`; the fix is `234bc62`.
 
----
-
-## Already done (no action needed)
-
-**Paddle live catalog** — created in your production Paddle account
-
-| Item | ID |
-|---|---|
-| Product | `pro_01m8seah9qcf7n9jxt7n1xt4jj` |
-| Monthly $4.99 | `pri_01m8seaj36rmc6095m04mn6kbn` |
-| Yearly $39.00 | `pri_01m8seajmj7mp6245hd1gerp5b` |
-| Client token | `live_57b75c88d5b89ec4037d346f314` |
-| Webhook | `ntfset_01m8sebesxtfjvwrwc579vfq3q` |
-
-**Convex production** (`elegant-aardvark-664`) — deployed with all env vars set:
-`PADDLE_ENV=production`, both live price IDs, the live API key, the live webhook
-secret, plus `JWT_PRIVATE_KEY` and `JWKS` for auth.
-
-**Verified working:** signup, recovery code, stats, solve recording, daily puzzle,
-leaderboard, pricing page, checkout payload (live price ID + authUserId), webhook
-signature verification (200 valid / 408 stale / 401 tampered).
+Redeploy on Vercel and the build will pass.
 
 ---
 
-## Step 1 — Vercel environment variables
+## Step 3 — Domain (I could not do this one)
 
-Vercel → your project → Settings → Environment Variables. Add all eight, scope
-Production (and Preview if you want previews to work):
+The domain does not point at Vercel. `kakurosolver.com` currently resolves to
+`52.22.175.219` and serves a **Cloudflare bot challenge from atom.com** — it is
+parked at a domain marketplace, not connected to your Vercel project.
 
-```
-NEXT_PUBLIC_SITE_URL=https://kakurosolver.com
-NEXT_PUBLIC_CONVEX_URL=https://elegant-aardvark-664.convex.cloud
-NEXT_PUBLIC_CONVEX_SITE_URL=https://elegant-aardvark-664.convex.site
-NEXT_PUBLIC_PADDLE_ENV=production
-NEXT_PUBLIC_PADDLE_CLIENT_TOKEN=live_57b75c88d5b89ec4037d346f314
-NEXT_PUBLIC_PADDLE_PRICE_MONTHLY=pri_01m8seaj36rmc6095m04mn6kbn
-NEXT_PUBLIC_PADDLE_PRICE_YEARLY=pri_01m8seajmj7mp6245hd1gerp5b
-NEXT_PUBLIC_ADS_ENABLED=false
+DNS lives with whoever controls that Atom.com record, so I cannot change it. Two
+ways to finish this:
+
+### Option A — let the script do the Vercel side
+
+Create a Vercel personal access token (Account settings → Tokens), then:
+
+```bash
+VERCEL_TOKEN=xxx VERCEL_PROJECT=<your-project-name> node scripts/setup-vercel-domain.mjs
 ```
 
-Do **not** add `JWT_PRIVATE_KEY`, `JWKS`, `PADDLE_API_KEY` or
-`PADDLE_WEBHOOK_SECRET` to Vercel. Those are server secrets and already live in
-Convex; putting them in Vercel only widens the blast radius.
+It adds the apex and `www` to the project and prints the exact DNS records.
 
----
+### Option B — do it in the dashboard
 
-## Step 2 — Deploy
+1. Vercel → your project → Settings → Domains
+2. Add `kakurosolver.com`, then add `www.kakurosolver.com` and set it to
+   redirect to the apex
+3. Vercel shows the records to create
 
-Import the GitHub repo (`buildveloper/KakuroSolver`) into Vercel if you have not
-already. Framework preset: Next.js. Build and install commands are the defaults.
+### Then change the DNS at Atom.com
 
-If your project still points at the sandbox deployment from an earlier attempt,
-confirm `NEXT_PUBLIC_CONVEX_URL` is the `elegant-aardvark-664` one above.
+Replace the parking records with:
 
----
+```
+A      @      76.76.21.21
+CNAME  www    cname.vercel-dns.com
+```
 
-## Step 3 — Domain
+If Atom.com will not let you edit records, either transfer the domain to a
+registrar you control (Cloudflare Registrar, Namecheap, Porkbun) or point the
+nameservers at Vercel. Check first whether the domain is actually owned by you
+and not still in a marketplace escrow.
 
-1. Vercel → Settings → Domains → add `kakurosolver.com` and `www.kakurosolver.com`
-2. Point your DNS at Vercel (A record to `76.76.21.21`, or CNAME for `www`)
-3. In Vercel, redirect `www` to the apex (or pick one and stay consistent)
-4. Redeploy once the domain is verified, so canonicals and the sitemap use the
-   real HTTPS origin
+### After DNS resolves
 
-Verify after DNS settles: `https://kakurosolver.com/sitemap.xml` should list
-`https://kakurosolver.com/...` URLs, not `localhost` or a Vercel preview host.
+Redeploy once so `NEXT_PUBLIC_SITE_URL=https://kakurosolver.com` is baked into
+canonical tags and the sitemap, then confirm:
+
+```
+https://kakurosolver.com/sitemap.xml   → lists https://kakurosolver.com/... URLs
+https://kakurosolver.com/              → the solver
+```
 
 ---
 
@@ -75,62 +65,52 @@ Verify after DNS settles: `https://kakurosolver.com/sitemap.xml` should list
 
 Paddle → Checkout → Checkout configuration → **Default payment link**
 
-Set it to `https://kakurosolver.com`, then submit the domain for approval.
+Set it to `https://kakurosolver.com` and submit for approval.
 
-**Live checkout will not open on a domain Paddle has not approved.** This is the
-one step that will silently break a real purchase if skipped.
+**This has its own API surface that I could not reach — it is dashboard-only,
+and live checkout silently refuses unapproved domains.** If a real customer
+clicks "Go premium" and nothing opens, this is why.
 
 ---
 
 ## Step 5 — Test one real purchase
 
-Use a real card for the smallest amount, then refund it from the Paddle dashboard.
-
-1. Sign up on the live site
-2. Go to `/pricing`, choose Monthly ($4.99)
-3. Pay in the Paddle overlay
-4. Within a few seconds the page should show **Manage subscription** instead of
-   **Go premium**, and the step log should stop truncating at five steps
-5. Check Convex → Data → `subscriptions`: your row should read `status: active`,
+1. Sign up at `https://kakurosolver.com`
+2. `/pricing` → Monthly ($4.99) → pay in the Paddle overlay
+3. Within seconds the button should change from **Go premium** to
+   **Manage subscription**, and the step log should stop truncating at five steps
+4. Convex dashboard → Data → `subscriptions`: your row reads `status: active`,
    `plan: monthly`
-6. Issue a refund in Paddle; the subscription should move to canceled and premium
-   should revert
+5. Refund it in Paddle; the row should move to canceled and premium revert
 
 If premium does not activate, open Paddle → Events → Notifications →
-`KakuroSolver live webhook` → delivery log and look for a non-200 response.
+`KakuroSolver live webhook` → delivery log and look for a non-200.
 
 ---
 
-## Step 6 — Turn on ads (optional, later)
+## Step 6 — Ads (optional)
 
-Once AdSense approves the site, set `NEXT_PUBLIC_ADS_ENABLED=true` in Vercel and
-redeploy. Ad slots are already reserved with fixed heights, so enabling them will
-not shift layout.
+Once AdSense approves the site, set `NEXT_PUBLIC_ADS_ENABLED=true` on Vercel and
+redeploy. Slots already reserve their height, so nothing will shift.
 
 ---
 
-## Known gaps, in priority order
+## Still outstanding
 
-1. **Groq key not set** — photo OCR and AI step explanations return "not
-   configured". Everything else works. Set it with:
-   `npx convex env set --prod GROQ_API_KEY <key>`
-2. **Customer portal unverified** — the "Manage subscription" button calls
-   `POST /customers/{id}/portal-sessions`. The shape of that response was never
-   confirmed against a real subscription. Test it during step 5 and tell me if it
-   fails.
-3. **Articles are English only** — the 30 articles exist in English. Routing and
-   UI strings are ready for 21 locales.
-4. **UI translations are 28–48% per locale** — English fallback covers the rest.
-5. **Affiliate links are placeholders** — `content/affiliates.ts` points at
-   `#replace-with-affiliate-link`.
-6. **OCR accuracy untested** on real photographs.
+| Item | Impact | Fix |
+|---|---|---|
+| Groq key not set | Photo OCR and AI explanations say "not configured" | `npx convex env set --prod GROQ_API_KEY <key>` |
+| Customer portal untested | "Manage subscription" may fail | Test during step 5; tell me if it does |
+| Articles English only | 20 locales have UI but no articles | Content work |
+| UI translations 28–48% | Remaining strings fall back to English | Native-speaker pass |
+| Affiliate links placeholders | No affiliate revenue | Replace in `content/affiliates.ts` |
+| OCR accuracy untested | Correction UI is the safety net | Test on real photos |
 
-## Rotate the API key
+## When you revoke the Paddle key
 
-You said you would revoke the Paddle key after this. Once you do, the customer
-portal stops working until you issue a replacement:
+The customer portal stops working until you set a replacement:
 
-```
+```bash
 npx convex env set --prod PADDLE_API_KEY <new key>
 ```
 
