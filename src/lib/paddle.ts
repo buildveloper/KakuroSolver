@@ -43,8 +43,11 @@ export function loadPaddle(): Promise<void> {
         reject(new Error("PADDLE_UNAVAILABLE"));
         return;
       }
-      const env = process.env.NEXT_PUBLIC_PADDLE_ENV === "production" ? "production" : "sandbox";
-      window.Paddle.Environment.set(env);
+      // Production is Paddle.js's default. Calling Environment.set("production")
+      // is not supported, so only switch when explicitly in sandbox.
+      if (process.env.NEXT_PUBLIC_PADDLE_ENV !== "production") {
+        window.Paddle.Environment.set("sandbox");
+      }
       window.Paddle.Initialize({ token });
       resolve();
     };
