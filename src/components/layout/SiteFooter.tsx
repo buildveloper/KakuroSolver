@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { FeedbackDialog } from "@/components/feedback/FeedbackDialog";
 
 const COLUMNS = [
   {
@@ -68,6 +69,11 @@ export function SiteFooter({ locale }: { locale: string }) {
                 </Link>
               </li>
               <li>
+                <Link href="/refunds" className="text-sm text-ink-muted hover:text-ink">
+                  {t("refunds")}
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy" className="text-sm text-ink-muted hover:text-ink">
                   {t("privacy")}
                 </Link>
@@ -83,9 +89,12 @@ export function SiteFooter({ locale }: { locale: string }) {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-ink-faint">{t("copyright", { year })}</p>
-          <p className="text-sm text-ink-faint">
-            Some links support this site at no cost to you.
-          </p>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
+            <FeedbackDialog locale={locale} />
+            <p className="text-sm text-ink-faint">
+              Some links support this site at no cost to you.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

@@ -183,6 +183,24 @@ export default defineSchema({
     .index("by_kind_vote", ["kind", "vote"])
     .index("by_owner", ["ownerKey"]),
 
+  siteFeedback: defineTable({
+    ownerKey: v.optional(v.string()),
+    kind: v.union(
+      v.literal("bug"),
+      v.literal("idea"),
+      v.literal("content"),
+      v.literal("other"),
+    ),
+    message: v.string(),
+    email: v.optional(v.string()),
+    page: v.string(),
+    locale: v.string(),
+    status: v.union(v.literal("new"), v.literal("read"), v.literal("closed")),
+    createdAt: v.number(),
+  })
+    .index("by_created", ["createdAt"])
+    .index("by_owner_created", ["ownerKey", "createdAt"]),
+
   articles: defineTable({
     slug: v.string(),
     locale: v.string(),

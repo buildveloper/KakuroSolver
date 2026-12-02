@@ -34,6 +34,14 @@ versus solver issues, and points at self-service subscription management. The
 privacy policy now names the same address instead of saying "the contact page".
 Linked from the footer and included in the sitemap.
 
+**4. Refund policy added at `/refunds`.**
+Paddle's checkout compliance guidance requires a refund policy link at checkout.
+The page states the 14-day window, that cancellation takes effect at the end of
+the paid period, that Paddle issues the refund as merchant of record, and that
+EU/EEA/UK withdrawal rights are honoured without the usual "you started using it"
+exception. Linked from `/pricing`, the footer, the terms page, and the privacy
+page.
+
 ## What you should do
 
 1. **Deploy** — the banner change has to be live before you resubmit.

@@ -1,84 +1,75 @@
-# Going live: the three remaining steps
+# Going live checklist
 
-The build is fixed. `convex/_generated` was gitignored, so Vercel's fresh clone
-had no `api.d.ts` and seven components failed to resolve it. That directory is
-now committed (it is generated code, not build output, and Convex's own docs say
-to commit it). The failing build was commit `e6a85f6`; the fix is `234bc62`.
-
-Redeploy on Vercel and the build will pass.
+Current state: the site builds, the domain points at Vercel, Convex production is
+deployed, and Paddle is live — but the domain is unapproved and was rejected once
+as "not a digital product or service".
 
 ---
 
-## Step 3 — Domain (I could not do this one)
+## 1. Deploy this commit
 
-The domain does not point at Vercel. `kakurosolver.com` currently resolves to
-`52.22.175.219` and serves a **Cloudflare bot challenge from atom.com** — it is
-parked at a domain marketplace, not connected to your Vercel project.
+Already pushed to `main`. Vercel will either pick it up or needs a manual
+Redeploy (Deployments → Redeploy).
 
-DNS lives with whoever controls that Atom.com record, so I cannot change it. Two
-ways to finish this:
+## 2. Verify the for-sale banner is gone
 
-### Option A — let the script do the Vercel side
-
-Create a Vercel personal access token (Account settings → Tokens), then:
+This is believed to be why Paddle rejected the domain — it appeared on every page
+including `/pricing`, so a reviewer saw a business listing rather than a product.
+It is now off by default, gated behind `NEXT_PUBLIC_FORSALE_BANNER`. Do not set
+that variable while Paddle is reviewing.
 
 ```bash
-VERCEL_TOKEN=xxx VERCEL_PROJECT=<your-project-name> node scripts/setup-vercel-domain.mjs
+curl -s https://www.kakurosolver.com/pricing | grep -i "for sale"
 ```
 
-It adds the apex and `www` to the project and prints the exact DNS records.
+Must print nothing. Then load `/pricing` in a private window and check the page
+sells a $4.99/month or $39/year subscription and nothing else.
 
-### Option B — do it in the dashboard
+Also confirm `/refunds` loads, since checkout compliance expects a refund policy
+link.
 
-1. Vercel → your project → Settings → Domains
-2. Add `kakurosolver.com`, then add `www.kakurosolver.com` and set it to
-   redirect to the apex
-3. Vercel shows the records to create
+## 3. Resubmit the domain with Paddle
 
-### Then change the DNS at Atom.com
+Use the link in their rejection email. Include a plain statement of what you
+sell:
 
-Replace the parking records with:
+> KakuroSolver is a web-based Kakuro puzzle solver. The paid product is a digital
+> subscription ($4.99/month or $39/year) that unlocks unlimited step-by-step
+> explanations, larger grids, unlimited saved puzzles and removes advertising. No
+> physical goods, no services performed for the buyer, no business-for-sale
+> listing.
 
+If rejected again, ask them to name the specific flagged feature rather than
+resubmitting unchanged.
+
+## 4. Approve the domain in Paddle
+
+Paddle → Checkout → Checkout configuration → **Default payment link** →
+`https://kakurosolver.com`.
+
+**Live checkout silently refuses unapproved domains.** If a customer clicks "Go
+Premium" and nothing opens, this is why. Do not test a real purchase before this
+is done.
+
+## 5. Set environment variables in Convex production
+
+```bash
+npx convex env set --prod PADDLE_API_KEY <key>
+npx convex env set --prod PADDLE_WEBHOOK_SECRET <secret>
+npx convex env set --prod GROQ_API_KEY <key>
 ```
-A      @      76.76.21.21
-CNAME  www    cname.vercel-dns.com
-```
 
-If Atom.com will not let you edit records, either transfer the domain to a
-registrar you control (Cloudflare Registrar, Namecheap, Porkbun) or point the
-nameservers at Vercel. Check first whether the domain is actually owned by you
-and not still in a marketplace escrow.
+`GROQ_API_KEY` enables photo import and AI hints. Without it those features
+report "not configured"; everything else works.
 
-### After DNS resolves
+Only the **customer portal** needs `PADDLE_API_KEY`. Checkout and webhooks do not.
 
-Redeploy once so `NEXT_PUBLIC_SITE_URL=https://kakurosolver.com` is baked into
-canonical tags and the sitemap, then confirm:
+## 6. Test one real purchase
 
-```
-https://kakurosolver.com/sitemap.xml   → lists https://kakurosolver.com/... URLs
-https://kakurosolver.com/              → the solver
-```
-
----
-
-## Step 4 — Approve the domain in Paddle (required)
-
-Paddle → Checkout → Checkout configuration → **Default payment link**
-
-Set it to `https://kakurosolver.com` and submit for approval.
-
-**This has its own API surface that I could not reach — it is dashboard-only,
-and live checkout silently refuses unapproved domains.** If a real customer
-clicks "Go premium" and nothing opens, this is why.
-
----
-
-## Step 5 — Test one real purchase
-
-1. Sign up at `https://kakurosolver.com`
+1. Sign up at `https://www.kakurosolver.com`
 2. `/pricing` → Monthly ($4.99) → pay in the Paddle overlay
-3. Within seconds the button should change from **Go premium** to
-   **Manage subscription**, and the step log should stop truncating at five steps
+3. Within seconds the button should flip from **Go Premium** to **Manage
+   subscription**, and the step log should stop truncating at five steps
 4. Convex dashboard → Data → `subscriptions`: your row reads `status: active`,
    `plan: monthly`
 5. Refund it in Paddle; the row should move to canceled and premium revert
@@ -86,27 +77,9 @@ clicks "Go premium" and nothing opens, this is why.
 If premium does not activate, open Paddle → Events → Notifications →
 `KakuroSolver live webhook` → delivery log and look for a non-200.
 
----
+This is the only thing that exercises the webhook path end to end.
 
-## Step 6 — Ads (optional)
-
-Once AdSense approves the site, set `NEXT_PUBLIC_ADS_ENABLED=true` on Vercel and
-redeploy. Slots already reserve their height, so nothing will shift.
-
----
-
-## Still outstanding
-
-| Item | Impact | Fix |
-|---|---|---|
-| Groq key not set | Photo OCR and AI explanations say "not configured" | `npx convex env set --prod GROQ_API_KEY <key>` |
-| Customer portal untested | "Manage subscription" may fail | Test during step 5; tell me if it does |
-| Articles English only | 20 locales have UI but no articles | Content work |
-| UI translations 28–48% | Remaining strings fall back to English | Native-speaker pass |
-| Affiliate links placeholders | No affiliate revenue | Replace in `content/affiliates.ts` |
-| OCR accuracy untested | Correction UI is the safety net | Test on real photos |
-
-## When you revoke the Paddle key
+## 7. When you revoke the Paddle key
 
 The customer portal stops working until you set a replacement:
 
@@ -114,4 +87,37 @@ The customer portal stops working until you set a replacement:
 npx convex env set --prod PADDLE_API_KEY <new key>
 ```
 
-Checkout and webhooks do not need it — only the portal does.
+## 8. Ads (optional, later)
+
+Once AdSense approves the site, set `NEXT_PUBLIC_ADS_ENABLED=true` on Vercel and
+redeploy. Slots already reserve their height, so nothing shifts.
+
+---
+
+## Reading feedback
+
+The footer has a **Give feedback** button on every page. Submissions land in the
+`siteFeedback` table with the kind, message, the page they were on, the locale,
+and an optional reply address.
+
+```bash
+npx convex data siteFeedback --prod
+```
+
+Rate limits: 5 per hour per signed-in account, 20 per minute site-wide. Guests can
+submit without an account, which is deliberate — most first impressions come from
+people who have not signed up yet.
+
+---
+
+## Still outstanding
+
+| Item | Impact | Fix |
+|---|---|---|
+| Paddle domain approval | Checkout does nothing on live domain | Step 4 above |
+| Customer portal untested | "Manage subscription" may fail | Test during step 6 |
+| OCR accuracy untested | Correction UI is the safety net | Try real photos |
+| Articles English only | 20 locales have UI but English bodies | Content work |
+| UI translations 28–48% | Remaining strings fall back to English | Native-speaker pass |
+| Affiliate links placeholders | No affiliate revenue | Replace in `content/affiliates.ts` |
+| No password reset | Users rely on the recovery code | Needs email infrastructure |

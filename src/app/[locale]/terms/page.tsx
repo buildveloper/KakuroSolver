@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
 
 export const metadata: Metadata = {
   title: "Terms",
@@ -44,9 +45,10 @@ export default async function TermsPage({
 
       <h2>Subscriptions</h2>
       <p>
-        Subscriptions are billed through Paddle and renew automatically until cancelled. You
-        can manage or cancel a subscription from your account page. Refunds are handled
-        according to Paddle&apos;s policy.
+        Subscriptions are billed through Paddle, our merchant of record, and renew
+        automatically until cancelled. Cancelling stops future charges and takes effect at
+        the end of the period you have already paid for. Refunds and cancellations are
+        described in the <Link href="/refunds">refund policy</Link>.
       </p>
 
       <h2>Content accuracy</h2>

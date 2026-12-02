@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -41,6 +42,8 @@ export default async function PrivacyPage({
       <p>
         Subscriptions are handled by Paddle as merchant of record. We never see or store
         your card details. Paddle&apos;s own privacy policy governs the payment data.
+        Cancellations and refunds are covered by the{" "}
+        <Link href="/refunds">refund policy</Link>.
       </p>
 
       <h2>Advertising</h2>

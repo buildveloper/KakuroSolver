@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useAction, useQuery } from "convex/react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
+import { useRouter, Link } from "@/i18n/navigation";
 import { api } from "../../../convex/_generated/api";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -202,6 +202,18 @@ export function PricingTable() {
       </div>
 
       <p className="text-sm text-ink-faint">{t("quotaNote")}</p>
+
+      <p className="text-sm text-ink-muted">
+        Subscriptions renew automatically and can be cancelled at any time. See the{" "}
+        <Link
+          href="/refunds"
+          className="text-accent underline-offset-2 hover:underline"
+        >
+          refund policy
+        </Link>{" "}
+        for cancellations and refunds. Payments are processed by Paddle as merchant of
+        record.
+      </p>
     </div>
   );
 }
