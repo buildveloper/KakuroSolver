@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { UserMenu } from "@/components/auth/UserMenu";
 
 const NAV_ITEMS = [
   { href: "/", key: "solver" },
@@ -60,12 +61,7 @@ export function SiteHeader({ locale }: { locale: string }) {
           >
             {t("pricing")}
           </Link>
-          <Link
-            href="/signup"
-            className="hidden rounded-control bg-accent px-4 py-2 text-sm font-medium text-surface transition-colors hover:bg-accent-hover sm:block"
-          >
-            {t("signUp")}
-          </Link>
+          <UserMenu />
           <button
             type="button"
             className="rounded-control border border-line p-2 md:hidden"

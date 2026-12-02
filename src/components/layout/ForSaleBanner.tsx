@@ -6,21 +6,26 @@ const STORAGE_KEY = "kks:forsale-dismissed";
 const CONTACT_EMAIL = "kakurosolver@gmail.com";
 
 /**
- * Slim, dismissible acquisition notice. Rendered as a bottom bar so it never
- * pushes the solver grid down on first paint, and hidden immediately for
- * anyone who has already closed it.
+ * Slim, dismissible acquisition notice.
+ *
+ * Off by default and gated by NEXT_PUBLIC_FORSALE_BANNER. Payment providers
+ * review the live domain, and a "this platform is for sale" banner reads as
+ * selling the business rather than a product — it got the domain rejected as
+ * "not a digital product or service". Enable only if you accept that trade-off.
  */
 export function ForSaleBanner() {
+  const enabled = process.env.NEXT_PUBLIC_FORSALE_BANNER === "true";
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (!enabled) return;
     try {
       if (window.localStorage.getItem(STORAGE_KEY) === "1") return;
     } catch {
       // Storage can throw in private modes; showing the banner is still fine.
     }
     setVisible(true);
-  }, []);
+  }, [enabled]);
 
   function dismiss() {
     setVisible(false);
@@ -31,7 +36,7 @@ export function ForSaleBanner() {
     }
   }
 
-  if (!visible) return null;
+  if (!enabled || !visible) return null;
 
   return (
     <div

@@ -63,6 +63,11 @@ export function SiteFooter({ locale }: { locale: string }) {
             <h2 className="text-sm font-semibold text-ink">{t("company")}</h2>
             <ul className="mt-3 flex flex-col gap-2">
               <li>
+                <Link href="/contact" className="text-sm text-ink-muted hover:text-ink">
+                  {t("contact")}
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy" className="text-sm text-ink-muted hover:text-ink">
                   {t("privacy")}
                 </Link>

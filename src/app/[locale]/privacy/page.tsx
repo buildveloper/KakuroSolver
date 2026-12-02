@@ -63,7 +63,7 @@ export default async function PrivacyPage({
 
       <h2>Contact</h2>
       <p>
-        Questions about this policy can be sent to the address on the contact page.
+        Questions about this policy can be sent to <a href="mailto:kakurosolver@gmail.com">kakurosolver@gmail.com</a>.
       </p>
     </article>
   );

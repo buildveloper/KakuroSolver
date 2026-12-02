@@ -90,6 +90,15 @@ export function AuthForm({ mode }: { mode: Mode }) {
   if (recoveryCode) {
     return (
       <Card className="mx-auto max-w-md p-6">
+        <div
+          role="status"
+          className="mb-4 rounded-control border border-ok/30 bg-ok/[0.06] px-3 py-2"
+        >
+          <p className="text-sm font-medium text-ok">
+            Account created — you are signed in as {email.trim().toLowerCase()}.
+          </p>
+        </div>
+
         <h1 className="font-display text-xl font-semibold text-ink">{t("recoveryTitle")}</h1>
         <p className="mt-3 text-sm text-ink-muted">{t("recoveryBody")}</p>
         <pre className="mt-4 select-all rounded-control border border-line bg-raised px-4 py-3 text-center font-mono text-base tracking-widest text-ink">

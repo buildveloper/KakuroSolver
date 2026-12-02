@@ -32,21 +32,26 @@ export default async function PricingPage({
   const schema = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: "Kakuro Solver Premium",
-    description: t("subtitle"),
+    name: "KakuroSolver Premium",
+    description:
+      "A digital subscription that unlocks the full step-by-step solver, larger grids, unlimited saved puzzles and an ad-free experience on kakurosolver.com.",
+    category: "Software as a service",
+    brand: { "@type": "Brand", name: "KakuroSolver" },
     offers: [
       {
         "@type": "Offer",
         price: "4.99",
         priceCurrency: "USD",
-        name: "Monthly",
+        name: "Monthly subscription",
+        description: "Recurring monthly access to KakuroSolver Premium.",
         availability: "https://schema.org/InStock",
       },
       {
         "@type": "Offer",
         price: "39.00",
         priceCurrency: "USD",
-        name: "Yearly",
+        name: "Yearly subscription",
+        description: "Recurring annual access to KakuroSolver Premium.",
         availability: "https://schema.org/InStock",
       },
     ],

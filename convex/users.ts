@@ -45,9 +45,13 @@ export async function ensureAppUser(ctx: MutationCtx, authUserId: string) {
   }
 
   const now = Date.now();
+  // The local part of the email makes a friendlier first name than the
+  // sanitised handle, which may carry a numeric suffix.
+  const emailLocal = base.includes("@") ? base.split("@")[0] : base;
   const userId = await ctx.db.insert("appUsers", {
     authUserId,
     handle,
+    displayName: emailLocal,
     role: "user",
     createdAt: now,
   });
