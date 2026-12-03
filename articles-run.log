@@ -1,0 +1,24 @@
+﻿node : (node:7628) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of 
+file:///C:/KakuroSolver/scripts/i18n/translate-articles.ts is not specified and it doesn't parse as CommonJS.
+At line:2 char:79
++ ... Q8rRfjbGi"; node --experimental-strip-types scripts/i18n/translate-ar ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:7628) [MO...se as CommonJS.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\KakuroSolver\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  es/how-to-solve-kakuro: 57/62
+  es/how-to-solve-kakuro: 62/62
+  es/kakuro-combinations: 59/59
+  es/kakuro-techniques: 62/69
+  es/kakuro-techniques: retrying — rate limited
+  es/kakuro-techniques: skipped 7 segments — rate limited
+  es/kakuro-techniques: not saved, will retry on the next run
+  es/kakuro-rules: retrying — rate limited
+  es/kakuro-rules: 64/65
+  es/kakuro-rules: 65/65
+  es/choosing-kakuro-puzzles: 56/64
+  es/choosing-kakuro-puzzles: 64/64
+  es/two-cell-combinations: 50/50

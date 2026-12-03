@@ -1,20 +1,27 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getArticle, getRelated, getPillarFor, CLUSTER_KEYS } from "@content/articles";
+import { getRelated, getPillarFor, CLUSTER_KEYS } from "@content/articles";
+import { getLocalizedArticle, getLocalizedArticles, isArticleTranslated } from "@/lib/articles-i18n";
 import { Markdown } from "@/components/content/Markdown";
 import { JsonLd } from "@/components/content/JsonLd";
 import { ArticleFooter } from "@/components/content/ArticleFooter";
 import { absoluteUrl, siteUrl, alternatesFor } from "@/lib/seo";
 
-export function articleMetadata(slug: string, locale: string) {
-  const article = getArticle(slug);
+export async function articleMetadata(slug: string, locale: string) {
+  const article = await getLocalizedArticle(slug, locale);
   if (!article) return null;
+
+  // An untranslated article is byte-identical to its English original. Serving
+  // it indexable at /ja/learn/... is duplicate content, so it stays reachable
+  // but out of the index until a translation exists.
+  const translated = await isArticleTranslated(slug, locale);
 
   return {
     title: article.titleTag,
     description: article.metaDescription,
     keywords: [article.primaryKeyword, ...article.secondary],
     alternates: alternatesFor(`/learn/${slug}`, locale),
+    ...(translated ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       type: "article" as const,
       title: article.titleTag,
@@ -31,13 +38,18 @@ export async function ArticleView({
   slug: string;
   locale: string;
 }) {
-  const article = getArticle(slug);
+  const article = await getLocalizedArticle(slug, locale);
   if (!article) return null;
 
   const t = await getTranslations({ locale, namespace: "articles" });
   const site = await getTranslations({ locale, namespace: "site" });
   const related = getRelated(slug);
   const pillar = getPillarFor(slug);
+
+  // Linked titles are visible prose, so they need the same locale treatment as
+  // the article itself.
+  const localized = await getLocalizedArticles(locale);
+  const titleOf = (target: string) => localized.find((item) => item.slug === target)?.title ?? "";
   const clusterLabel = t(CLUSTER_KEYS[article.cluster] ?? "clusterFundamentals");
 
   const articleSchema = {
@@ -138,7 +150,7 @@ export async function ArticleView({
               <>
                 {" · "}
                 <Link href={`/learn/${pillar.slug}`} className="text-accent hover:underline">
-                  {t("partOf", { title: pillar.title })}
+                  {t("partOf", { title: titleOf(pillar.slug) || pillar.title })}
                 </Link>
               </>
             )}
@@ -191,7 +203,10 @@ export async function ArticleView({
           ctaBody={t("ctaBody")}
           ctaButton={t("ctaButton")}
           relatedTitle={t("related")}
-          related={related.map((item) => ({ slug: item.slug, title: item.title }))}
+          related={related.map((item) => ({
+            slug: item.slug,
+            title: titleOf(item.slug) || item.title,
+          }))}
         />
       </article>
     </>

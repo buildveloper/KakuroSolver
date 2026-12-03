@@ -1,0 +1,112 @@
+﻿▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.production.local, .env.local
+✓ Running next.config.ts took 176ms
+- Experiments (use with caution):
+  · optimizePackageImports
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 10.9s
+  Running TypeScript ...
+  Finished TypeScript in 20.6s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/1085) ...
+  Generating static pages using 3 workers (271/1085) 
+  Generating static pages using 3 workers (542/1085) 
+  Generating static pages using 3 workers (813/1085) 
+✓ Generating static pages using 3 workers (1085/1085) in 2.3min
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├   /[locale]
+│ ├ ● /en
+│ ├ ● /es
+│ ├ ● /fr
+│ └ ● [+21 more paths]
+├   /[locale]/contact
+│ ├ ● /en/contact
+│ ├ ● /es/contact
+│ ├ ● /fr/contact
+│ └ ● [+21 more paths]
+├   /[locale]/daily-kakuro
+│ ├ ● /en/daily-kakuro
+│ ├ ● /es/daily-kakuro
+│ ├ ● /fr/daily-kakuro
+│ └ ● [+21 more paths]
+├   /[locale]/how-to-solve-kakuro
+│ ├ ● /en/how-to-solve-kakuro
+│ ├ ● /es/how-to-solve-kakuro
+│ ├ ● /fr/how-to-solve-kakuro
+│ └ ● [+21 more paths]
+├   /[locale]/kakuro-combinations
+│ ├ ● /en/kakuro-combinations
+│ ├ ● /es/kakuro-combinations
+│ ├ ● /fr/kakuro-combinations
+│ └ ● [+21 more paths]
+├   /[locale]/kakuro-techniques
+│ ├ ● /en/kakuro-techniques
+│ ├ ● /es/kakuro-techniques
+│ ├ ● /fr/kakuro-techniques
+│ └ ● [+21 more paths]
+├   /[locale]/leaderboards
+│ ├ ● /en/leaderboards
+│ ├ ● /es/leaderboards
+│ ├ ● /fr/leaderboards
+│ └ ● [+21 more paths]
+├   /[locale]/learn
+│ ├ ● /en/learn
+│ ├ ● /es/learn
+│ ├ ● /fr/learn
+│ └ ● [+21 more paths]
+├   /[locale]/learn/[slug]
+│ ├ ● /en/learn/how-to-solve-kakuro
+│ ├ ● /en/learn/kakuro-combinations
+│ ├ ● /en/learn/kakuro-techniques
+│ └ ● [+717 more paths]
+├   /[locale]/login
+│ ├ ● /en/login
+│ ├ ● /es/login
+│ ├ ● /fr/login
+│ └ ● [+21 more paths]
+├   /[locale]/pricing
+│ ├ ● /en/pricing
+│ ├ ● /es/pricing
+│ ├ ● /fr/pricing
+│ └ ● [+21 more paths]
+├   /[locale]/privacy
+│ ├ ● /en/privacy
+│ ├ ● /es/privacy
+│ ├ ● /fr/privacy
+│ └ ● [+21 more paths]
+├ ƒ /[locale]/puzzle/[code]
+├   /[locale]/refunds
+│ ├ ● /en/refunds
+│ ├ ● /es/refunds
+│ ├ ● /fr/refunds
+│ └ ● [+21 more paths]
+├   /[locale]/signup
+│ ├ ● /en/signup
+│ ├ ● /es/signup
+│ ├ ● /fr/signup
+│ └ ● [+21 more paths]
+├   /[locale]/stats
+│ ├ ● /en/stats
+│ ├ ● /es/stats
+│ ├ ● /fr/stats
+│ └ ● [+21 more paths]
+├   /[locale]/terms
+│ ├ ● /en/terms
+│ ├ ● /es/terms
+│ ├ ● /fr/terms
+│ └ ● [+21 more paths]
+├ ○ /icon.svg
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

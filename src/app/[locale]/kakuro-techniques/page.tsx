@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArticleView } from "@/components/content/ArticleView";
-import { getArticle } from "@content/articles";
+import { getLocalizedArticle } from "@/lib/articles-i18n";
 import { alternatesFor } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
@@ -14,7 +14,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const article = getArticle(SLUG);
+  const article = await getLocalizedArticle(SLUG, locale);
   if (!article) return {};
 
   const seo = await getTranslations({ locale, namespace: "seo" });
@@ -39,6 +39,6 @@ export default async function TechniquesPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
-  if (!getArticle(SLUG)) notFound();
+  if (!(await getLocalizedArticle(SLUG, locale))) notFound();
   return <ArticleView slug={SLUG} locale={locale} />;
 }

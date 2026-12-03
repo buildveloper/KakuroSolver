@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { articlesByCluster, CLUSTER_KEYS } from "@content/articles";
+import { getLocalizedArticles } from "@/lib/articles-i18n";
 import { alternatesFor } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
@@ -29,6 +30,17 @@ export default async function LearnIndex({
   const t = await getTranslations({ locale, namespace: "articles" });
   const grouped = articlesByCluster();
 
+  // Replace each entry with its localized prose while keeping the English
+  // grouping and ordering, so the index reads in the visitor's language.
+  const localized = await getLocalizedArticles(locale);
+  const bySlug = new Map(localized.map((article) => [article.slug, article]));
+  const items = Object.fromEntries(
+    Object.entries(grouped).map(([cluster, list]) => [
+      cluster,
+      list.map((article) => bySlug.get(article.slug) ?? article),
+    ]),
+  );
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
       <header className="mb-12 max-w-[46rem]">
@@ -39,13 +51,13 @@ export default async function LearnIndex({
       </header>
 
       <div className="flex flex-col gap-12">
-        {Object.entries(grouped).map(([cluster, items]) => (
+        {Object.entries(items).map(([cluster, list]) => (
           <section key={cluster}>
             <h2 className="mb-4 font-display text-xl font-semibold text-ink">
               {CLUSTER_KEYS[cluster] ? t(CLUSTER_KEYS[cluster]) : cluster}
             </h2>
             <ul className="flex flex-col divide-y divide-line border-y border-line">
-              {items.map((article) => (
+              {list.map((article) => (
                 <li key={article.slug}>
                   <Link
                     href={`/learn/${article.slug}`}

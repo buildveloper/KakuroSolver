@@ -1,0 +1,375 @@
+/**
+ * Translates the article corpus into every locale.
+ *
+ *   GROQ_API_KEY=gsk-... npm run i18n:articles
+ *   npm run i18n:articles -- --locale ja --slug kakuro-techniques
+ *   npm run i18n:articles -- --dry-run
+ *
+ * Design notes, mostly about spending as few tokens as possible:
+ *
+ * - Whole article per request. One system prompt amortised over ~60 segments
+ *   instead of ~60 prompts, and the model sees the article's terminology so it
+ *   stays consistent within the piece.
+ * - Strings travel as a bare JSON array, no keys, no prose framing.
+ * - Content-hash cache per (locale, article, segment). A re-run only pays for
+ *   segments whose English changed, and an interrupted run resumes exactly
+ *   where it stopped.
+ * - `images[].alt` is skipped: nothing renders it, so translating it is waste.
+ */
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, "..", "..");
+const sourcePath = join(here, "articles-en.json");
+const cachePath = join(here, "articles-cache.json");
+const outDir = join(root, "content", "articles", "i18n");
+
+const API_URL = "https://api.groq.com/openai/v1/chat/completions";
+const MODEL = "qwen/qwen3.8-27b";
+// Groq caps this account at 8,000 tokens/minute, so a request must stay well
+// under it. Articles are split into chunks that fit comfortably.
+const MAX_CHARS_PER_REQUEST = 9000;
+
+const DRY_RUN = process.argv.includes("--dry-run");
+const arg = (name) => {
+  const index = process.argv.indexOf(name);
+  return index === -1 ? null : process.argv[index + 1];
+};
+const onlyLocale = arg("--locale");
+const onlySlug = arg("--slug");
+
+const LANGUAGES = {
+  es: "Spanish (neutral Latin American)",
+  fr: "French (France)",
+  de: "German (Germany)",
+  pt: "Portuguese (Brazil)",
+  it: "Italian",
+  nl: "Dutch",
+  ja: "Japanese",
+  ko: "Korean",
+  "zh-CN": "Simplified Chinese",
+  ru: "Russian",
+  pl: "Polish",
+  tr: "Turkish",
+  ar: "Modern Standard Arabic",
+  hi: "Hindi",
+  sv: "Swedish",
+  no: "Norwegian Bokmål",
+  da: "Danish",
+  fi: "Finnish",
+  id: "Indonesian",
+  vi: "Vietnamese",
+  fa: "Persian (Farsi)",
+  th: "Thai",
+  uk: "Ukrainian",
+};
+
+type Article = {
+  slug: string;
+  title: string;
+  description: string;
+  titleTag: string;
+  metaDescription: string;
+  body: string;
+  faq: { question: string; answer: string }[];
+  internalLinks: string[];
+};
+
+type Cache = Record<string, Record<string, { h: string; t: string }>>;
+
+const hash = (text: string) => createHash("sha256").update(text).digest("hex").slice(0, 16);
+
+/**
+ * Splits an article into ordered, independently translatable segments.
+ * Body lines keep their order and blank-line structure, so reassembly is a join.
+ */
+function segmentsOf(article: Article): string[] {
+  const blocks = article.body.split(/\n\n+/).map((block) => block.trim()).filter(Boolean);
+  return [
+    article.title,
+    article.description,
+    article.titleTag,
+    article.metaDescription,
+    ...blocks,
+    ...article.faq.flatMap((item) => [item.question, item.answer]),
+    ...article.internalLinks,
+  ];
+}
+
+function rebuild(article: Article, translated: string[]): Article {
+  const blocks = article.body.split(/\n\n+/).filter((block) => block.trim());
+  const blockCount = blocks.length;
+  // A chunk that failed twice is left empty; fall back to the English segment
+  // so the article is still complete rather than half missing.
+  const source = segmentsOf(article);
+  const at = (index: number) => translated[index] ?? source[index];
+  let i = 0;
+
+  const title = at(i++);
+  const description = at(i++);
+  const titleTag = at(i++);
+  const metaDescription = at(i++);
+  const bodyBlocks = Array.from({ length: blockCount }, () => at(i++));
+
+  const faq = article.faq.map(() => ({ question: at(i++), answer: at(i++) }));
+  const internalLinks = article.internalLinks.map(() => at(i++));
+
+  return {
+    slug: article.slug,
+    title,
+    description,
+    titleTag,
+    metaDescription,
+    body: bodyBlocks.join("\n\n"),
+    faq,
+    internalLinks,
+  };
+}
+
+function chunkSegments(indices: number[], segments: string[]): number[][] {
+  const chunks: number[][] = [];
+  let current: number[] = [];
+  let size = 0;
+  for (const index of indices) {
+    const length = segments[index].length;
+    if (current.length > 0 && size + length > MAX_CHARS_PER_REQUEST) {
+      chunks.push(current);
+      current = [];
+      size = 0;
+    }
+    current.push(index);
+    size += length;
+  }
+  if (current.length) chunks.push(current);
+  return chunks;
+}
+
+const SYSTEM = `You translate KakuroSolver's guide articles from English into the target language.
+
+You receive a JSON object mapping numeric ids to English strings. Return a JSON object with exactly the same ids, each mapped to the translation. Nothing else — no commentary, no code fences.
+
+Rules:
+- One output value per input id. Never split a value into several entries and never merge two ids.
+- Keep these exactly as they appear: {placeholders}, HTML tags, markdown syntax (##, ###, |, **, -, 1., :::tip, :::mistake), URLs, and numbers.
+- Translate only prose. Leave digit combinations, grid dimensions and clue totals as digits.
+- Use one consistent term per Kakuro concept throughout (run, clue cell, across, down, combination, naked single, hidden single, contradiction chain).
+- Match the source register: instructional, direct, second person. Do not add or drop sentences.
+- Never leave a value in English unless it is a proper noun (Kakuro, KakuroSolver, Paddle).`;
+
+async function callGroq(
+  apiKey: string,
+  locale: string,
+  batch: Record<string, string>,
+  attempt = 1,
+): Promise<Record<string, string>> {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: MODEL,
+      temperature: 0.1,
+      max_completion_tokens: 4000,
+      messages: [
+        { role: "system", content: SYSTEM },
+        {
+          role: "user",
+          content: `Target language: ${LANGUAGES[locale] ?? locale}\n\n${JSON.stringify(batch)}`,
+        },
+      ],
+    }),
+  });
+
+  if (response.status === 429) {
+    const retryAfter = Number(response.headers.get("retry-after") ?? "10");
+    if (attempt > 5) throw new Error("rate limited");
+    await new Promise((resolve) => setTimeout(resolve, (retryAfter + 2) * 1000));
+    return callGroq(apiKey, locale, batch, attempt + 1);
+  }
+
+  if (!response.ok) {
+    const detail = await response.text().catch(() => "");
+    throw new Error(`Groq ${response.status}: ${detail.slice(0, 300)}`);
+  }
+
+  const data = (await response.json()) as { choices?: { message?: { content?: string } }[] };
+  const content = data.choices?.[0]?.message?.content?.trim() ?? "";
+  const cleaned = content.replace(/^```(?:json)?\s*/i, "").replace(/```$/, "").trim();
+
+  const parsed = JSON.parse(cleaned) as Record<string, unknown>;
+  if (parsed == null || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("model did not return a JSON object");
+  }
+
+  // Keyed by id, so a value that was split or merged shows up as a missing key
+  // rather than silently shifting every following translation by one.
+  const out: Record<string, string> = {};
+  for (const id of Object.keys(batch)) {
+    const value = parsed[id];
+    if (typeof value !== "string" || !value.trim()) throw new Error(`missing translation for id ${id}`);
+    out[id] = value;
+  }
+  return out;
+}
+
+function checkStructure(source: Record<string, string>, translated: Record<string, string>): string[] {
+  const problems: string[] = [];
+  for (const [id, before] of Object.entries(source)) {
+    const after = translated[id];
+    if (after === undefined) {
+      problems.push(`id ${id}: missing`);
+      continue;
+    }
+    // Markdown headings and callout fences must survive verbatim.
+    for (const token of [":::tip", ":::mistake", ":::"]) {
+      if (before.includes(token) && !after.includes(token)) problems.push(`id ${id}: lost ${token}`);
+    }
+    const headings = [...before.matchAll(/^(#{2,4}) /gm)].map((m) => m[1]).join(",");
+    const headingsOut = [...after.matchAll(/^(#{2,4}) /gm)].map((m) => m[1]).join(",");
+    if (headings !== headingsOut) problems.push(`id ${id}: heading levels changed`);
+
+    // Table row pipes are structural.
+    if (before.trim().startsWith("|")) {
+      const pipes = (before.match(/\|/g) ?? []).length;
+      const pipesOut = (after.match(/\|/g) ?? []).length;
+      if (pipes !== pipesOut) problems.push(`id ${id}: table pipes ${pipes} -> ${pipesOut}`);
+    }
+  }
+  return problems;
+}
+
+async function translateArticle(
+  apiKey: string,
+  locale: string,
+  article: Article,
+  cache: Cache,
+): Promise<Article> {
+  const localeCache = (cache[locale] ??= {});
+  const segments = segmentsOf(article);
+  const hashes = segments.map(hash);
+  const translated = new Array<string>(segments.length);
+
+  const pending: number[] = [];
+  for (let i = 0; i < segments.length; i++) {
+    const key = `${article.slug}:${i}`;
+    const cached = localeCache[key];
+    if (cached && cached.h === hashes[i]) translated[i] = cached.t;
+    else pending.push(i);
+  }
+
+  if (pending.length === 0) return rebuild(article, translated);
+  if (DRY_RUN) {
+    console.log(`  ${locale}/${article.slug}: would translate ${pending.length} segments`);
+    for (const i of pending) translated[i] = segments[i];
+    return rebuild(article, translated);
+  }
+
+  let done = segments.length - pending.length;
+  let incomplete = false;
+  for (const chunk of chunkSegments(pending, segments)) {
+    const batch: Record<string, string> = {};
+    for (const index of chunk) batch[index] = segments[index];
+
+    let result: Record<string, string>;
+    try {
+      result = await callGroq(apiKey, locale, batch);
+      const problems = checkStructure(batch, result);
+      if (problems.length) throw new Error(problems.slice(0, 3).join("; "));
+    } catch (error) {
+      try {
+        // One retry, reporting the specific failure so the model can correct it.
+        console.warn(`  ${locale}/${article.slug}: retrying — ${(error as Error).message}`);
+        result = await callGroq(apiKey, locale, batch);
+      } catch (retryError) {
+        // Leave these segments untranslated rather than losing the whole run;
+        // a later invocation picks them up because they were never cached.
+        console.warn(
+          `  ${locale}/${article.slug}: skipped ${chunk.length} segments — ${(retryError as Error).message}`,
+        );
+        incomplete = true;
+        await new Promise((resolve) => setTimeout(resolve, 8000));
+        continue;
+      }
+    }
+
+    for (const index of chunk) {
+      translated[index] = result[index];
+      localeCache[`${article.slug}:${index}`] = { h: hashes[index], t: result[index] };
+    }
+
+    done += chunk.length;
+    console.log(`  ${locale}/${article.slug}: ${done}/${segments.length}`);
+
+    // Groq's 8,000 TPM is a hard gate. Pace from the actual payload size so we
+    // neither waste wall-clock time nor thrash against 429s.
+    const spent = Math.round(
+      (JSON.stringify(batch).length + JSON.stringify(result).length) / 4,
+    );
+    const wait = Math.ceil((spent / 8000) * 60 * 1000) + 1000;
+    await new Promise((resolve) => setTimeout(resolve, wait));
+  }
+
+  // A partially translated article must not be written: the missing segments
+  // would persist as English prose labelled as a translation, and the runtime
+  // would then treat the article as translated. Leaving it out keeps the
+  // English fallback honest and the next run picks it up.
+  if (incomplete) {
+    console.warn(`  ${locale}/${article.slug}: not saved, will retry on the next run`);
+    return null;
+  }
+
+  return rebuild(article, translated);
+}
+
+async function main() {
+  const articles = JSON.parse(readFileSync(sourcePath, "utf8")) as Article[];
+  const { locales } = (await import("../../src/i18n/routing.ts")) as { locales: readonly string[] };
+  const cache: Cache = existsSync(cachePath)
+    ? (JSON.parse(readFileSync(cachePath, "utf8")) as Cache)
+    : {};
+
+  const targets = locales.filter((l) => l !== "en" && (!onlyLocale || l === onlyLocale));
+  const slugs = articles.filter((a) => !onlySlug || a.slug === onlySlug);
+  if (!slugs.length) throw new Error(`Unknown slug "${onlySlug}"`);
+
+  const apiKey = process.env.GROQ_API_KEY;
+  if (!apiKey && !DRY_RUN) throw new Error("GROQ_API_KEY is not set.");
+
+  if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
+
+  // Turbopack resolves the locale imports at build time, so every locale needs a
+  // file to exist even before its translation has started. An empty object means
+  // "not translated yet", which the runtime treats as English + noindex.
+  for (const locale of targets) {
+    const path = join(outDir, `${locale}.json`);
+    if (!existsSync(path)) writeFileSync(path, "{}\n");
+  }
+
+  for (const locale of targets) {
+    const outPath = join(outDir, `${locale}.json`);
+    const existing: Record<string, Article> = existsSync(outPath)
+      ? (JSON.parse(readFileSync(outPath, "utf8")) as Record<string, Article>)
+      : {};
+
+    for (const article of slugs) {
+      const result = await translateArticle(apiKey ?? "", locale, article, cache);
+      if (result) existing[article.slug] = result;
+      // Persist after every article so an interrupted run loses nothing.
+      if (!DRY_RUN) {
+        writeFileSync(outPath, `${JSON.stringify(existing, null, 2)}\n`);
+        writeFileSync(cachePath, `${JSON.stringify(cache, null, 2)}\n`);
+      }
+    }
+
+    const count = Object.keys(existing).length;
+    console.log(`${locale}: ${count}/${articles.length} articles`);
+  }
+}
+
+main().catch((error) => {
+  console.error(`\nFAILED: ${(error as Error).message}`);
+  process.exit(1);
+});

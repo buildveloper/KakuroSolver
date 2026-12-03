@@ -94,9 +94,12 @@ Paddle → Events → Notifications → your destination → delivery logs.
 verified against the sandbox, so the "Manage subscription" button may fail. Test
 it once you have `PADDLE_API_KEY` set.
 
-**Article translations** — the 30 articles exist in English only. All UI strings,
-legal pages, page metadata and solver step explanations are translated into 24
-locales; article bodies are not.
+**Article translations** — all 30 articles are translated into every locale by
+`npm run i18n:articles`, which writes `content/articles/i18n/<locale>.json`
+against a content-hash cache. Re-run it after editing English article source;
+only changed paragraphs are re-requested. An article with any untranslated
+paragraph is never written, so a locale never serves partial English labelled
+as a translation. Check progress with `npm run i18n:article-status`.
 
 **UI translation coverage** — 100% of the 506 message keys are translated into
 all 24 locales (`npm run i18n:check` enforces it). Regenerate after editing

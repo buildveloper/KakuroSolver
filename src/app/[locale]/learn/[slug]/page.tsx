@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { allArticles } from "@content/articles";
 import { ArticleView, articleMetadata } from "@/components/content/ArticleView";
-import { alternatesFor } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
 export function generateStaticParams() {
@@ -16,13 +15,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const meta = articleMetadata(slug, locale);
+  const meta = await articleMetadata(slug, locale);
   if (!meta) return {};
 
-  return {
-    ...meta,
-    alternates: alternatesFor(`/learn/${slug}`, locale),
-  };
+  // `articleMetadata` already returns hreflang + an index/robots flag, so it is
+  // used as-is rather than being rebuilt here.
+  return meta;
 }
 
 export default async function ArticlePage({

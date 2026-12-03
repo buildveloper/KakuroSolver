@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArticleView } from "@/components/content/ArticleView";
 import { CombinationExplorer } from "@/components/combinations/CombinationExplorer";
 import { JsonLd } from "@/components/content/JsonLd";
-import { getArticle } from "@content/articles";
+import { getLocalizedArticle } from "@/lib/articles-i18n";
 import { alternatesFor } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
@@ -16,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const article = getArticle(SLUG);
+  const article = await getLocalizedArticle(SLUG, locale);
   if (!article) return {};
 
   const seo = await getTranslations({ locale, namespace: "seo" });
@@ -42,7 +42,7 @@ export default async function CombinationsPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
-  const article = getArticle(SLUG);
+  const article = await getLocalizedArticle(SLUG, locale);
   if (!article) notFound();
 
   const t = await getTranslations({ locale, namespace: "articles" });

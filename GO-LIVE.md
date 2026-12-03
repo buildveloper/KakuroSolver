@@ -143,7 +143,7 @@ people who have not signed up yet.
 | Paddle domain approval | Checkout does nothing on live domain | Step 4 above |
 | Customer portal untested | "Manage subscription" may fail | Test during step 6 |
 | OCR accuracy untested | Correction UI is the safety net | Try real photos |
-| Articles English only | 24 locales have translated UI, legal pages and metadata | Content work |
+| Article translations | Per-locale JSON, content-hash cached; run `npm run i18n:articles` | Finish the corpus, then re-run IndexNow |
 | UI translations | 100% of 506 keys across 24 locales | Native-speaker review of legal text |
 | Affiliate links placeholders | No affiliate revenue | Replace in `content/affiliates.ts` |
 | No password reset | Users rely on the recovery code | Needs email infrastructure |
