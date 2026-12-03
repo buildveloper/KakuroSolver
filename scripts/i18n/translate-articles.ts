@@ -28,11 +28,33 @@ const sourcePath = join(here, "articles-en.json");
 const cachePath = join(here, "articles-cache.json");
 const outDir = join(root, "content", "articles", "i18n");
 
-const API_URL = "https://api.groq.com/openai/v1/chat/completions";
-const MODEL = "qwen/qwen3.8-27b";
-// Groq caps this account at 8,000 tokens/minute, so a request must stay well
-// under it. Articles are split into chunks that fit comfortably.
-const MAX_CHARS_PER_REQUEST = 9000;
+/**
+ * Provider selection.
+ *
+ * Groq's free tier is capped at 8,000 tokens/minute, which puts the whole corpus
+ * at roughly sixteen hours. DeepSeek allows far more throughput and costs about
+ * $0.40 per locale for this volume, so `--provider deepseek` is the way to get
+ * the corpus finished in one sitting. The default stays on Groq because that is
+ * the key that exists without billing set up.
+ */
+const PROVIDERS = {
+  groq: {
+    url: "https://api.groq.com/openai/v1/chat/completions",
+    model: "qwen/qwen3.8-27b",
+    keyEnv: "GROQ_API_KEY",
+    tpm: 8000,
+    maxChars: 9000,
+  },
+  deepseek: {
+    url: "https://api.deepseek.com/chat/completions",
+    model: "deepseek-flash",
+    keyEnv: "DEEPSEEK_API_KEY",
+    tpm: 200_000,
+    maxChars: 24_000,
+  },
+} as const;
+
+type ProviderName = keyof typeof PROVIDERS;
 
 const DRY_RUN = process.argv.includes("--dry-run");
 const arg = (name) => {
@@ -41,6 +63,13 @@ const arg = (name) => {
 };
 const onlyLocale = arg("--locale");
 const onlySlug = arg("--slug");
+
+const providerName = (arg("--provider") ?? "groq") as ProviderName;
+if (!(providerName in PROVIDERS)) {
+  throw new Error(`Unknown provider "${providerName}" — use groq or deepseek`);
+}
+const PROVIDER = PROVIDERS[providerName];
+const MAX_CHARS_PER_REQUEST = PROVIDER.maxChars;
 
 const LANGUAGES = {
   es: "Spanish (neutral Latin American)",
@@ -168,7 +197,7 @@ async function callGroq(
 ): Promise<Record<string, string>> {
   let response: Response;
   try {
-    response = await fetch(API_URL, {
+    response = await fetch(PROVIDER.url, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
@@ -179,7 +208,7 @@ async function callGroq(
         Connection: "close",
       },
       body: JSON.stringify({
-        model: MODEL,
+        model: PROVIDER.model,
         temperature: 0.1,
         max_completion_tokens: 4000,
         messages: [
@@ -247,7 +276,7 @@ async function callGroq(
  * English. Under-estimating causes 429s and lost chunks; over-estimating only
  * costs a little wall-clock time.
  */
-const TPM = 8000;
+const TPM = PROVIDER.tpm;
 const SPENT: { at: number; tokens: number }[] = [];
 
 function estimateTokens(text: string, locale: string): number {
@@ -326,7 +355,14 @@ async function translateArticle(
 
   let done = segments.length - pending.length;
   const failed: number[] = [];
-  for (const chunk of chunkSegments(pending, segments)) {
+  const chunks = chunkSegments(pending, segments);
+
+  // Chunks are independent, so issue several at once. Serially, a four-chunk
+  // article costs four round trips end to end; the token budget is not the
+  // constraint at this size, latency is.
+  const CHUNK_CONCURRENCY = Number(arg("--chunk-concurrency") ?? 4);
+
+  async function runChunk(chunk: number[]): Promise<void> {
     const batch: Record<string, string> = {};
     for (const index of chunk) batch[index] = segments[index];
 
@@ -337,18 +373,14 @@ async function translateArticle(
       if (problems.length) throw new Error(problems.slice(0, 3).join("; "));
     } catch (error) {
       try {
-        // One retry, reporting the specific failure so the model can correct it.
         console.warn(`  ${locale}/${article.slug}: retrying — ${(error as Error).message}`);
         result = await callGroq(apiKey, locale, batch);
       } catch (retryError) {
-        // Record the range and keep going: the surrounding segments are still
-        // worth keeping, and a later pass retries only what is missing.
         console.warn(
           `  ${locale}/${article.slug}: ${chunk.length} segments failed — ${(retryError as Error).message}`,
         );
         failed.push(...chunk);
-        await pace(TPM);
-        continue;
+        return;
       }
     }
 
@@ -360,11 +392,17 @@ async function translateArticle(
     done += chunk.length;
     console.log(`  ${locale}/${article.slug}: ${done}/${segments.length}`);
 
-    // Reserve an over-estimate of what this request consumed before the next
-    // one goes out, so the rolling window is respected rather than chased.
     const tokens =
       estimateTokens(JSON.stringify(batch), locale) + estimateTokens(JSON.stringify(result), locale);
+    const t0 = Date.now();
     await pace(tokens);
+    if (Date.now() - t0 > 2000) {
+      console.log(`  ${locale}/${article.slug}: paced ${Math.round((Date.now() - t0) / 1000)}s`);
+    }
+  }
+
+  for (let i = 0; i < chunks.length; i += CHUNK_CONCURRENCY) {
+    await Promise.all(chunks.slice(i, i + CHUNK_CONCURRENCY).map(runChunk));
   }
 
   // One more pass over whatever still failed, after the tokens from this run
@@ -404,6 +442,23 @@ async function translateArticle(
   return rebuild(article, translated);
 }
 
+/**
+ * Serialises writes to the shared cache file.
+ *
+ * Locales run concurrently and each owns its own `cache[locale]` subtree, so the
+ * in-memory object needs no locking. The file does: two saves interleaving would
+ * truncate each other. Every write goes through this queue.
+ */
+let writeQueue: Promise<void> = Promise.resolve();
+
+function save(cache: Cache): Promise<void> {
+  writeQueue = writeQueue.then(async () => {
+    if (DRY_RUN) return;
+    writeFileSync(cachePath, `${JSON.stringify(cache, null, 2)}\n`);
+  });
+  return writeQueue;
+}
+
 async function main() {
   const articles = JSON.parse(readFileSync(sourcePath, "utf8")) as Article[];
   const { locales } = (await import("../../src/i18n/routing.ts")) as { locales: readonly string[] };
@@ -415,8 +470,8 @@ async function main() {
   const slugs = articles.filter((a) => !onlySlug || a.slug === onlySlug);
   if (!slugs.length) throw new Error(`Unknown slug "${onlySlug}"`);
 
-  const apiKey = process.env.GROQ_API_KEY;
-  if (!apiKey && !DRY_RUN) throw new Error("GROQ_API_KEY is not set.");
+  const apiKey = process.env[PROVIDER.keyEnv];
+  if (!apiKey && !DRY_RUN) throw new Error(`${PROVIDER.keyEnv} is not set.`);
 
   if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
 
@@ -428,24 +483,34 @@ async function main() {
     if (!existsSync(path)) writeFileSync(path, "{}\n");
   }
 
-  for (const locale of targets) {
-    const outPath = join(outDir, `${locale}.json`);
-    const existing: Record<string, Article> = existsSync(outPath)
-      ? (JSON.parse(readFileSync(outPath, "utf8")) as Record<string, Article>)
-      : {};
+  // Locales are independent — separate output files, separate cache subtrees —
+  // so run several at once. Groq's 8k TPM makes that pointless there, but
+  // DeepSeek has room for real parallelism.
+  const CONCURRENCY = Number(arg("--concurrency") ?? (providerName === "deepseek" ? 4 : 1));
 
-    for (const article of slugs) {
-      const result = await translateArticle(apiKey ?? "", locale, article, cache);
-      if (result) existing[article.slug] = result;
-      // Persist after every article so an interrupted run loses nothing.
-      if (!DRY_RUN) {
-        writeFileSync(outPath, `${JSON.stringify(existing, null, 2)}\n`);
-        writeFileSync(cachePath, `${JSON.stringify(cache, null, 2)}\n`);
-      }
-    }
+  for (let i = 0; i < targets.length; i += CONCURRENCY) {
+    const slice = targets.slice(i, i + CONCURRENCY);
+    await Promise.all(
+      slice.map(async (locale) => {
+        const outPath = join(outDir, `${locale}.json`);
+        const existing: Record<string, Article> = existsSync(outPath)
+          ? (JSON.parse(readFileSync(outPath, "utf8")) as Record<string, Article>)
+          : {};
 
-    const count = Object.keys(existing).length;
-    console.log(`${locale}: ${count}/${articles.length} articles`);
+        for (const article of slugs) {
+          if (existing[article.slug]) continue;
+          const result = await translateArticle(apiKey ?? "", locale, article, cache);
+          if (result) existing[article.slug] = result;
+          // Persist after every article so an interrupted run loses nothing.
+          if (!DRY_RUN) {
+            writeFileSync(outPath, `${JSON.stringify(existing, null, 2)}\n`);
+            await save(cache);
+          }
+        }
+
+        console.log(`${locale}: ${Object.keys(existing).length}/${articles.length} articles`);
+      }),
+    );
   }
 }
 
