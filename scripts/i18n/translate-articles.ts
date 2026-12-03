@@ -166,27 +166,48 @@ async function callGroq(
   batch: Record<string, string>,
   attempt = 1,
 ): Promise<Record<string, string>> {
-  const response = await fetch(API_URL, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: MODEL,
-      temperature: 0.1,
-      max_completion_tokens: 4000,
-      messages: [
-        { role: "system", content: SYSTEM },
-        {
-          role: "user",
-          content: `Target language: ${LANGUAGES[locale] ?? locale}\n\n${JSON.stringify(batch)}`,
-        },
-      ],
-    }),
-  });
+  let response: Response;
+  try {
+    response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+        // A long-lived process reuses keep-alive sockets, and a stale one shows
+        // up as an opaque "fetch failed" that fails the whole chunk. Closing
+        // per request costs a handshake but removes that failure mode.
+        Connection: "close",
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        temperature: 0.1,
+        max_completion_tokens: 4000,
+        messages: [
+          { role: "system", content: SYSTEM },
+          {
+            role: "user",
+            content: `Target language: ${LANGUAGES[locale] ?? locale}\n\n${JSON.stringify(batch)}`,
+          },
+        ],
+      }),
+    });
+  } catch (error) {
+    // Undici hides the useful part in `cause`; surface it and retry, because a
+    // dropped socket says nothing about whether the request was valid.
+    const cause = (error as { cause?: { code?: string; message?: string } }).cause;
+    const detail = cause?.code ?? cause?.message ?? (error as Error).message;
+    if (attempt > 6) throw new Error(`network: ${detail}`);
+    await new Promise((resolve) => setTimeout(resolve, Math.min(30_000, 2000 * attempt)));
+    return callGroq(apiKey, locale, batch, attempt + 1);
+  }
 
   if (response.status === 429) {
-    const retryAfter = Number(response.headers.get("retry-after") ?? "10");
-    if (attempt > 5) throw new Error("rate limited");
-    await new Promise((resolve) => setTimeout(resolve, (retryAfter + 2) * 1000));
+    if (attempt > 6) throw new Error("rate limited");
+    // Honour the server's hint when given, otherwise back off geometrically so a
+    // saturated window has time to drain instead of being hammered.
+    const retryAfter = Number(response.headers.get("retry-after") ?? "0");
+    const wait = retryAfter > 0 ? (retryAfter + 2) * 1000 : Math.min(60_000, 5000 * attempt);
+    await new Promise((resolve) => setTimeout(resolve, wait));
     return callGroq(apiKey, locale, batch, attempt + 1);
   }
 
@@ -213,6 +234,33 @@ async function callGroq(
     out[id] = value;
   }
   return out;
+}
+
+/**
+ * Groq enforces 8,000 tokens per rolling minute. Waiting a fixed interval after
+ * each request does not respect a rolling window — several small chunks can
+ * still add up past the ceiling and the next request 429s. This tracks what was
+ * actually spent in the last minute and waits only as long as necessary.
+ */
+const TPM = 8000;
+const spent: { at: number; tokens: number }[] = [];
+
+async function pace(tokens: number): Promise<void> {
+  const now = Date.now();
+  while (spent.length && now - spent[0].at > 60_000) spent.shift();
+  spent.push({ at: now, tokens });
+
+  for (;;) {
+    const total = spent.reduce((sum, entry) => sum + entry.tokens, 0);
+    if (total <= TPM) return;
+
+    // Sleep until the oldest request leaves the window, then re-check.
+    const oldest = spent[0];
+    const waitMs = Math.max(1000, 60_000 - (Date.now() - oldest.at) + 500);
+    await new Promise((resolve) => setTimeout(resolve, waitMs));
+    const cutoff = Date.now();
+    while (spent.length && cutoff - spent[0].at > 60_000) spent.shift();
+  }
 }
 
 function checkStructure(source: Record<string, string>, translated: Record<string, string>): string[] {
@@ -303,13 +351,11 @@ async function translateArticle(
     done += chunk.length;
     console.log(`  ${locale}/${article.slug}: ${done}/${segments.length}`);
 
-    // Groq's 8,000 TPM is a hard gate. Pace from the actual payload size so we
-    // neither waste wall-clock time nor thrash against 429s.
-    const spent = Math.round(
+    // Reserve the tokens just spent before the next request goes out.
+    const tokens = Math.ceil(
       (JSON.stringify(batch).length + JSON.stringify(result).length) / 4,
     );
-    const wait = Math.ceil((spent / 8000) * 60 * 1000) + 1000;
-    await new Promise((resolve) => setTimeout(resolve, wait));
+    await pace(tokens);
   }
 
   // A partially translated article must not be written: the missing segments

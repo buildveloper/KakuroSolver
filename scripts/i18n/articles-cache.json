@@ -1447,6 +1447,1830 @@
     "two-cell-combinations:49": {
       "h": "34c098edb95a8c2b",
       "t": "cómo resolver Kakuro"
+    },
+    "four-cell-combinations:0": {
+      "h": "8cc51ea1de85311a",
+      "t": "Combinaciones de cuatro celdas en Kakuro: todas las sumas de 10 a 30"
+    },
+    "four-cell-combinations:1": {
+      "h": "f31b740511d2a127",
+      "t": "Todos los totales de cuatro celdas con sus recuentos de combinaciones, además de cómo utilizar los totales intermedios donde existen muchas combinaciones pero los dígitos individuales siguen estando forzados."
+    },
+    "four-cell-combinations:2": {
+      "h": "b6417b8b5d116a2c",
+      "t": "Combinaciones de cuatro celdas en Kakuro: sumas de 10 a 30"
+    },
+    "four-cell-combinations:3": {
+      "h": "38c4b28537191cfb",
+      "t": "Combinaciones de cuatro celdas en Kakuro de 10 a 30, por qué los totales intermedios resisten la enumeración y la comprobación por sustracción que sustituye a la memorización."
+    },
+    "four-cell-combinations:4": {
+      "h": "efd76986c9fda6ca",
+      "t": "Las secuencias de cuatro celdas son donde memorizar combinaciones deja de ser rentable y empezar a leer exclusiones hace el trabajo. Los recuentos son lo suficientemente altos como para que la mayoría de los totales tengan varias posibilidades, pero los rangos de dígitos siguen siendo lo suficientemente estrechos como para ser realmente útiles en una intersección."
+    },
+    "four-cell-combinations:5": {
+      "h": "e387cde835da52b2",
+      "t": "Aquí tienes el rango completo de 10 a 30, además de una forma práctica de trabajar con totales que no has memorizado."
+    },
+    "four-cell-combinations:6": {
+      "h": "d0a6dff7943afe8e",
+      "t": "## La tabla de cuatro celdas"
+    },
+    "four-cell-combinations:7": {
+      "h": "a9362d71c3561060",
+      "t": "| Total | Recuento | Total | Recuento |\n|-------|-------|-------|-------|\n| 10 | 1 | 20 | 12 |\n| 11 | 1 | 21 | 12 |\n| 12 | 2 | 22 | 10 |\n| 13 | 3 | 23 | 8 |\n| 14 | 4 | 24 | 6 |\n| 15 | 6 | 25 | 4 |\n| 16 | 7 | 26 | 4 |\n| 17 | 9 | 27 | 3 |\n| 18 | 10 | 28 | 2 |\n| 19 | 11 | 29 | 1 |\n|  |  | 30 | 1 |"
+    },
+    "four-cell-combinations:8": {
+      "h": "dd60b9800347374e",
+      "t": "El pico se sitúa en 21 y 22, con doce combinaciones cada uno. Los extremos tienen uno cada uno. Todo lo demás cae en medio."
+    },
+    "four-cell-combinations:9": {
+      "h": "d3af2475f0b10473",
+      "t": "## Los cuatro totales que vale la pena conocer"
+    },
+    "four-cell-combinations:10": {
+      "h": "f823260980074e06",
+      "t": "Solo cuatro totales de cuatro celdas admiten una única combinación:"
+    },
+    "four-cell-combinations:11": {
+      "h": "44ddb92adc6ae365",
+      "t": "- **10** = 1,2,3,4\n- **11** = 1,2,3,5\n- **29** = 5,7,8,9\n- **30** = 6,7,8,9"
+    },
+    "four-cell-combinations:12": {
+      "h": "aeb0113690cc961c",
+      "t": "Fíjate en que 11 es el interesante aquí. No es un extremo en el sentido obvio — una secuencia de cuatro celdas podría sumar desde 10 hasta 30 —, pero como el mínimo es 10, añadir uno es extremadamente restrictivo. Ese patrón de \"uno por encima del mínimo\" merece ser internalizado: hace que los totales cercanos a los extremos sean valiosos."
+    },
+    "four-cell-combinations:13": {
+      "h": "ecc008db333d10be",
+      "t": "Lo mismo aplica en la parte superior: 29 es uno por debajo del máximo de 30."
+    },
+    "four-cell-combinations:14": {
+      "h": "001dff080dd207ba",
+      "t": "## Leer exclusiones de un total intermedio"
+    },
+    "four-cell-combinations:15": {
+      "h": "ed963ade06ec0d48",
+      "t": "Toma una secuencia de cuatro celdas que suma 20. Doce combinaciones son demasiadas para listarlas mientras resuelves, pero aún puedes extraer hechos útiles rápidamente."
+    },
+    "four-cell-combinations:16": {
+      "h": "5e21a8ef401e2241",
+      "t": "**Dígito más bajo posible.** Las otras tres celdas deben sumar al menos 1+2+3 = 6, por lo que el dígito más bajo de la secuencia puede ser como máximo 14 — no es útil por sí solo."
+    },
+    "four-cell-combinations:17": {
+      "h": "485a82c6714e63a7",
+      "t": "**Dígito más alto posible.** Las otras tres deben sumar al menos 6, por lo que un 9 requiere que el resto sume 11, lo cual es fácil. Tampoco hay una exclusión nítida desde arriba."
+    },
+    "four-cell-combinations:18": {
+      "h": "038e8bc86ab5c3c9",
+      "t": "**Lo que sí ayuda** es la intersección. Una secuencia de cuatro celdas que suma 20 no puede contener un 1 junto a un 9 en la *misma* celda, pero más prácticamente: si una celda de esa secuencia ya está restringida a {1,2} por su secuencia vertical, las tres celdas restantes deben sumar 18 o 19 — lo cual está cerca del máximo para tres dígitos distintos y las restringe inmediatamente."
+    },
+    "four-cell-combinations:19": {
+      "h": "8e7a8a74ceceffb8",
+      "t": "La técnica aquí es la sustracción en lugar de la enumeración. Calcula lo que deben sumar las celdas restantes y luego comprueba si ese total es siquiera alcanzable."
+    },
+    "four-cell-combinations:20": {
+      "h": "a7016bf32b5cea60",
+      "t": "### La comprobación por sustracción"
+    },
+    "four-cell-combinations:21": {
+      "h": "fd42d12ee858ba29",
+      "t": "Este es el hábito más útil para las secuencias largas, y funciona en todas las longitudes:"
+    },
+    "four-cell-combinations:22": {
+      "h": "65b1a8c16cbc0e83",
+      "t": "1. Suma los dígitos ya colocados en la secuencia.\n2. Resta del total de la pista para obtener el resto.\n3. Cuenta las celdas vacías.\n4. Comprueba que el resto se sitúe entre el mínimo y el máximo para esa cantidad de dígitos distintos."
+    },
+    "four-cell-combinations:23": {
+      "h": "8825d8f8340908eb",
+      "t": "Si no es así, algo está mal — ya sea un dígito colocado o la propia pista. Esa comprobación toma cinco segundos y detecta el error más común en las secuencias largas."
+    },
+    "four-cell-combinations:24": {
+      "h": "15e6a7e05f8961a3",
+      "t": ":::mistake\nIntentar retener doce combinaciones en la cabeza para una secuencia de cuatro celdas que suma 20 es una estrategia perdedora. Usa sustracción y exclusión en su lugar. Si puedes calcular el resto y comprobarlo contra el rango mínimo/máximo, no necesitas la lista de combinaciones en absoluto.\n:::"
+    },
+    "four-cell-combinations:25": {
+      "h": "ff3ff77783086f82",
+      "t": "## Un ejemplo resuelto"
+    },
+    "four-cell-combinations:26": {
+      "h": "907519135aa8553e",
+      "t": "Una secuencia horizontal de cuatro celdas imprime 11. Una secuencia vertical de dos celdas cruza su segunda celda e imprime 5."
+    },
+    "four-cell-combinations:27": {
+      "h": "6a1f1445e87c0083",
+      "t": "**Paso uno:** el 11 horizontal está forzado — 1, 2, 3 y 5."
+    },
+    "four-cell-combinations:28": {
+      "h": "e8fdabd5ad161aed",
+      "t": "**Paso dos:** el 5 vertical es o bien 1,4 o bien 2,3."
+    },
+    "four-cell-combinations:29": {
+      "h": "e16765fcba00bfcf",
+      "t": "**Paso tres:** intersecciona en la celda compartida. Sus candidatos horizontales son {1,2,3,5} y sus candidatos verticales son {1,2,3,4}. La celda es 1, 2 o 3 — el 5 se elimina."
+    },
+    "four-cell-combinations:30": {
+      "h": "a0b02dc019c1cbe7",
+      "t": "**Paso cuatro:** la secuencia horizontal tiene un 5 en algún lugar, y no está en la segunda celda. Debe estar en la primera, tercera o cuarta celda. Si alguna de esas celdas está restringida en otro lugar para excluir el 5, ahora sabes exactamente dónde se sitúa y toda la secuencia se resuelve."
+    },
+    "four-cell-combinations:31": {
+      "h": "f97839eca5cb368b",
+      "t": "Ese patrón — totales forzados que canalizan un dígito hacia un subconjunto de celdas — es la forma más común en que una secuencia de cuatro celdas contribuye a la resolución."
+    },
+    "four-cell-combinations:32": {
+      "h": "54748f63b0632e04",
+      "t": "## Cuando las secuencias de cuatro celdas ayudan más"
+    },
+    "four-cell-combinations:33": {
+      "h": "cd65b16d9dec8608",
+      "t": "Son lo suficientemente largas como para abarcar una región y lo suficientemente cortas como para que las exclusiones sigan mordiendo. En una cuadrícula de 9×9, las secuencias de cuatro celdas a menudo forman el esqueleto: las usas para eliminar en áreas amplias y luego resuelves con las secuencias cortas que las cruzan."
+    },
+    "four-cell-combinations:34": {
+      "h": "d8e20f9ebdb99356",
+      "t": "Eso hace que la tabla de cuatro celdas sea menos sobre la memoria y más sobre responder rápidamente a una pregunta: *¿qué dígitos pueden aparecer aquí en absoluto?*"
+    },
+    "four-cell-combinations:35": {
+      "h": "4dbf18776b7dfa93",
+      "t": "## Qué llevarse"
+    },
+    "four-cell-combinations:36": {
+      "h": "bf035f389c2e4bd7",
+      "t": "Las secuencias de cuatro celdas tienen cuatro totales forzados (10, 11, 29, 30) y muchos totales intermedios que se manejan mejor con sustracción que con memorización. Aprende las cuatro entradas forzadas y luego confía en la comprobación del resto para todo lo demás."
+    },
+    "four-cell-combinations:37": {
+      "h": "a46198932b02f9b2",
+      "t": "El [asistente de combinaciones](/kakuro-combinations) muestra las doce combinaciones de un total intermedio con un solo clic cuando necesitas verlas, y el [Kakuro Solver gratuito](/kakuro-combinations) demostrará la técnica de sustracción en cualquier cuadrícula que ingreses.\n### Qué totales de cuatro celdas se repiten más"
+    },
+    "four-cell-combinations:38": {
+      "h": "6ad0db08df7fca67",
+      "t": "- **10 y 11** aparecen como aperturas, ambos forzados, por lo que dan un punto de apoyo\n- **20 y 21** aparecen como obstáculos, con doce combinaciones cada uno\n- **29 y 30** aparecen como cierres, forzados cerca del máximo\n- **14 y 17** aparecen en el medio, útiles principalmente para exclusiones"
+    },
+    "four-cell-combinations:39": {
+      "h": "6ff7acff1ea1ff74",
+      "t": "Reconocer qué papel juega un total te dice si debes dedicar tiempo ahora o más tarde."
+    },
+    "four-cell-combinations:40": {
+      "h": "057f3cd8578cd043",
+      "t": ":::tip\nCuando te encuentres con una secuencia de cuatro celdas que suma 20 o 21, no te detengas en ella. Anótala y pasa a la secuencia corta más cercana, porque la información proviene de la intersección.\n:::"
+    },
+    "four-cell-combinations:41": {
+      "h": "7e0d76711a03478f",
+      "t": ":::mistake\nSuponer que la tabla de cuatro celdas vale la pena memorizar por completo. Veintiún totales con un pico de doce combinaciones está más allá de la memoria útil.\n:::\n### El hábito que hace útiles las secuencias de cuatro celdas"
+    },
+    "four-cell-combinations:42": {
+      "h": "5b4036527cdb25ef",
+      "t": "Sustracción. Coloca un dígito, réstalo del total de la pista y comprueba lo que deben producir las celdas vacías."
+    },
+    "four-cell-combinations:43": {
+      "h": "96064a555b3b22e7",
+      "t": "Ese único hábito convierte una secuencia de cuatro celdas de una lista de combinaciones ininteligible en un solo número sobre el que puedes razonar. Vale la pena practicarlo a propósito durante una semana, porque es la técnica que escala a todas las secuencias más largas también."
+    },
+    "four-cell-combinations:44": {
+      "h": "acf758403c974d1d",
+      "t": "¿Por qué los totales de cuatro celdas tienen más combinaciones?"
+    },
+    "four-cell-combinations:45": {
+      "h": "ffd3f19b515c8a45",
+      "t": "Porque más dígitos pueden reorganizarse dentro de la misma suma. Una secuencia de cuatro celdas que suma 20 tiene 12 combinaciones, mientras que una de dos celdas que suma 10 tiene solo 4."
+    },
+    "four-cell-combinations:46": {
+      "h": "e7ccf2acc7c5addb",
+      "t": "¿Cuál es el total de cuatro celdas con una sola combinación?"
+    },
+    "four-cell-combinations:47": {
+      "h": "6c5ad44248a8f651",
+      "t": "Solo 10 (1+2+3+4) y 30 (6+7+8+9) son únicos para cuatro celdas."
+    },
+    "four-cell-combinations:48": {
+      "h": "6bb81a225e5131ed",
+      "t": "combinaciones de cinco celdas"
+    },
+    "four-cell-combinations:49": {
+      "h": "ec715bc1d4f9d309",
+      "t": "la referencia completa de combinaciones"
+    },
+    "four-cell-combinations:50": {
+      "h": "19446d5558971a8a",
+      "t": "resolviendo cuadrículas grandes de Kakuro"
+    },
+    "kakuro-techniques:62": {
+      "h": "6467c86dc0c08de7",
+      "t": "Busca siempre secuencias cuya pista corresponda a una única combinación, como un 3 en dos celdas o un 7 en tres celdas. Esos casos fuerzan los dígitos directamente antes de que se necesite trabajar con candidatos."
+    },
+    "kakuro-techniques:63": {
+      "h": "709b06d6e46249fd",
+      "t": "¿Cuándo debería empezar a adivinar?"
+    },
+    "kakuro-techniques:64": {
+      "h": "4d9fca1aa0f7f056",
+      "t": "Casi nunca. Si todas las técnicas fallan, elige la celda con menos candidatos y registra la rama que estás probando para poder deshacerla limpiamente. En acertijos bien formados, una cadena de contradicciones suele resolverlo sin necesidad de una adivinanza real."
+    },
+    "kakuro-techniques:65": {
+      "h": "050e89fb1fbb172b",
+      "t": "singles ocultos explicados"
+    },
+    "kakuro-techniques:66": {
+      "h": "2367e7ae70fc466a",
+      "t": "lógica de intersección en cruces"
+    },
+    "kakuro-techniques:67": {
+      "h": "76c06e6a9ec85a53",
+      "t": "cadenas de contradicciones"
+    },
+    "kakuro-techniques:68": {
+      "h": "a0958bc9cd4e88a0",
+      "t": "la referencia de combinaciones"
+    },
+    "three-cell-combinations:0": {
+      "h": "dd2f4f3b99a6403b",
+      "t": "Combinaciones de tres celdas en Kakuro: todas las sumas de 6 a 24"
+    },
+    "three-cell-combinations:1": {
+      "h": "ee4436fdc26ec1b5",
+      "t": "Las diecinueve sumas totales de tres celdas en Kakuro, sus conteos de tripletes y las sumas que eliminan dígitos por completo: la tabla de mayor valor después de las de dos celdas."
+    },
+    "three-cell-combinations:2": {
+      "h": "797aa31046293eef",
+      "t": "Combinaciones de tres celdas en Kakuro: sumas de 6 a 24"
+    },
+    "three-cell-combinations:3": {
+      "h": "0434c68c495fd906",
+      "t": "Combinaciones de tres celdas en Kakuro para cada suma total de 6 a 24, con conteos de combinaciones, dígitos universales y las sumas que determinan una sola celda."
+    },
+    "three-cell-combinations:4": {
+      "h": "b685940096a45665",
+      "t": "Las secuencias de tres celdas son la base del Kakuro. Son lo suficientemente largas para tener sumas interesantes y lo suficientemente cortas para que la lista de combinaciones no se dispare. Si estás construyendo tu memoria de combinaciones, esta es la tabla que debes aprender en segundo lugar."
+    },
+    "three-cell-combinations:5": {
+      "h": "a223b6c43f315577",
+      "t": "Aquí hay dos sumas totalmente forzadas, varias casi forzadas y la mayoría te da al menos un dígito universal. Eso es mucho valor de nueve celdas."
+    },
+    "three-cell-combinations:6": {
+      "h": "4d03de92de09f5ff",
+      "t": "## La tabla completa de tres celdas"
+    },
+    "three-cell-combinations:7": {
+      "h": "f61551168b01ac4d",
+      "t": "| Suma | Combinaciones | Conteo |\n|-------|--------------|-------|\n| 6 | 1,2,3 | 1 |\n| 7 | 1,2,4 | 1 |\n| 8 | 1,2,5 · 1,3,4 | 2 |\n| 9 | 1,2,6 · 1,3,5 · 2,3,4 | 3 |\n| 10 | 1,2,7 · 1,3,6 · 1,4,5 · 2,3,5 | 4 |\n| 11 | 1,2,8 · 1,3,7 · 1,4,6 · 2,3,6 · 2,4,5 | 5 |\n| 12 | 1,2,9 · 1,3,8 · 1,4,7 · 1,5,6 · 2,3,7 · 2,4,6 · 3,4,5 | 7 |\n| 13 | 1,3,9 · 1,4,8 · 1,5,7 · 2,3,8 · 2,4,7 · 2,5,6 · 3,4,6 | 7 |\n| 14 | 1,4,9 · 1,5,8 · 2,3,9 · 2,4,8 · 2,5,7 · 3,4,7 · 3,5,6 | 7 |\n| 15 | 1,5,9 · 1,6,8 · 2,4,9 · 2,5,8 · 2,6,7 · 3,4,8 · 3,5,7 · 4,5,6 | 8 |\n| 16 | 1,6,9 · 1,7,8 · 2,5,9 · 2,6,8 · 3,4,9 · 3,5,8 · 3,6,7 · 4,5,7 | 8 |\n| 17 | 1,7,9 · 2,6,9 · 2,7,8 · 3,5,9 · 3,6,8 · 4,5,8 · 4,6,7 | 7 |\n| 18 | 2,7,9 · 3,6,9 · 3,7,8 · 4,5,9 · 4,6,8 · 5,6,7 | 6 |\n| 19 | 3,7,9 · 4,6,9 · 4,7,8 · 5,6,8 | 4 |\n| 20 | 3,8,9 · 4,7,9 · 5,6,9 · 5,7,8 | 4 |\n| 21 | 4,8,9 · 5,7,9 · 6,7,8 | 3 |\n| 22 | 5,8,9 · 6,7,9 | 2 |\n| 23 | 6,8,9 | 1 |\n| 24 | 7,8,9 | 1 |"
+    },
+    "three-cell-combinations:8": {
+      "h": "4e0edd2502fa3b52",
+      "t": "## Las sumas forzadas y las casi forzadas"
+    },
+    "three-cell-combinations:9": {
+      "h": "8e40d674b14a2641",
+      "t": "Solo el 6 y el 24 son realmente únicos: el 6 siempre es 1,2,3 y el 24 siempre es 7,8,9."
+    },
+    "three-cell-combinations:10": {
+      "h": "e75aac9324e1fa7b",
+      "t": "Pero dos más están efectivamente forzadas en la práctica:"
+    },
+    "three-cell-combinations:11": {
+      "h": "29f6d1ae23b989f2",
+      "t": "- **7** = 1,2,4 — solo un paso por encima del mínimo\n- **23** = 6,8,9 — solo un paso por debajo del máximo"
+    },
+    "three-cell-combinations:12": {
+      "h": "b638cefe1c851b9d",
+      "t": "Estas cuatro aparecen regularmente en puzzles publicados, y un creador que quiera darte un punto de apoyo suele elegir de este grupo en lugar de los extremos absolutos."
+    },
+    "three-cell-combinations:13": {
+      "h": "72bef161b0c80afd",
+      "t": "### El truco del dígito universal"
+    },
+    "three-cell-combinations:14": {
+      "h": "0443b22b299f397b",
+      "t": "Mira una secuencia de tres celdas con suma 8: las posibilidades son 1,2,5 y 1,3,4. El dígito 1 está en **ambas**."
+    },
+    "three-cell-combinations:15": {
+      "h": "64da3cd4155bb1f7",
+      "t": "Eso te dice algo específico y útil: un 1 debe ocupar una de esas tres celdas, y nada en la secuencia puede ser 7, 8 o 9. Dos piezas de información de una sola pista, sin colocar nada."
+    },
+    "three-cell-combinations:16": {
+      "h": "4091125ecf128c13",
+      "t": "Ahora mira una secuencia de tres celdas con suma 9: 1,2,6 · 1,3,5 · 2,3,4. Ningún dígito es universal, pero ningún dígito mayor que 6 aparece en absoluto. Eso sigue siendo una exclusión de cinco dígitos en toda la secuencia."
+    },
+    "three-cell-combinations:17": {
+      "h": "dd34fb0b5c6f3220",
+      "t": ":::tip\nPara cualquier suma de tres celdas, hazte dos preguntas antes de intentar colocar algo: ¿qué dígitos aparecen en **todas** las combinaciones y qué dígitos aparecen en **ninguna**? Las respuestas toman unos segundos y a menudo deciden una intersección.\n:::"
+    },
+    "three-cell-combinations:18": {
+      "h": "ff3ff77783086f82",
+      "t": "## Un ejemplo resuelto"
+    },
+    "three-cell-combinations:19": {
+      "h": "4b9f4cda72cb2df7",
+      "t": "Aquí hay una intersección que muestra la técnica en su totalidad."
+    },
+    "three-cell-combinations:20": {
+      "h": "d31c585590f43e63",
+      "t": "Una celda blanca se encuentra en la intersección de:"
+    },
+    "three-cell-combinations:21": {
+      "h": "3ad816a5e49985c6",
+      "t": "- Una **secuencia horizontal de tres celdas con suma 8** — posibilidades 1,2,5 o 1,3,4\n- Una **secuencia vertical de tres celdas con suma 7** — forzada 1,2,4"
+    },
+    "three-cell-combinations:22": {
+      "h": "1a26f46df37ee3ab",
+      "t": "**Paso uno:** la secuencia horizontal excluye por completo el 6, 7, 8 y 9. Sus dígitos candidatos son 1, 2, 3, 4 y 5."
+    },
+    "three-cell-combinations:23": {
+      "h": "d85900a4e20254d8",
+      "t": "**Paso dos:** la secuencia vertical es única: 1, 2 y 4."
+    },
+    "three-cell-combinations:24": {
+      "h": "d0bcb1d8b016f6c5",
+      "t": "**Paso tres:** intersección. La celda debe estar en {1,2,3,4,5} y en {1,2,4}. Es 1, 2 o 4 — nunca 3 y nunca 5."
+    },
+    "three-cell-combinations:25": {
+      "h": "540fb4c5d3308c7b",
+      "t": "Ahora añade un hecho más. Supón que otra celda en la secuencia horizontal ya contiene un 2. Las combinaciones de la secuencia horizontal deben contener 2, lo que descarta 1,3,4 y deja solo 1,2,5. La secuencia ahora se conoce completamente como conjunto, y combinada con la secuencia vertical, normalmente puedes colocar las tres celdas."
+    },
+    "three-cell-combinations:26": {
+      "h": "47241ec6c866b2d9",
+      "t": "Esa cascada — una pista que restringe a una segunda, que resuelve a una tercera — es el ritmo estándar de una resolución de tres celdas."
+    },
+    "three-cell-combinations:27": {
+      "h": "6699a5e4688e2dcc",
+      "t": "## Por qué vale la pena aprender bien las secuencias de tres celdas"
+    },
+    "three-cell-combinations:28": {
+      "h": "d0ae20dbb49a337a",
+      "t": "Las secuencias de cuatro celdas o más tienen conteos de combinaciones que aumentan rápidamente, lo que las hace mejores para eliminaciones que para colocaciones. Las secuencias de tres celdas están en el punto óptimo: la lista es lo suficientemente corta para tenerla en mente, pero lo suficientemente larga para que la mayoría de las sumas te den un dígito universal o una exclusión nítida."
+    },
+    "three-cell-combinations:29": {
+      "h": "e23461224968a143",
+      "t": "Si dedicas tu tiempo de práctica a una tabla más allá de las bases de dos celdas, que sea esta."
+    },
+    "three-cell-combinations:30": {
+      "h": "4dbf18776b7dfa93",
+      "t": "## Qué llevarse"
+    },
+    "three-cell-combinations:31": {
+      "h": "c7e7891ff6b5e574",
+      "t": "Las secuencias de tres celdas te dan dos sumas forzadas (6 y 24), dos casi forzadas (7 y 23) y un dígito universal o una fuerte exclusión en casi todo lo demás. Aprende esas cuatro sumas de memoria y acostúmbrate a preguntar qué dígitos son universales o imposibles."
+    },
+    "three-cell-combinations:32": {
+      "h": "9e68b31205478e1a",
+      "t": "Puedes verificar cualquier suma al instante con el [asistente de combinaciones](/kakuro-combinations), y el [Kakuro Solver gratuito](/kakuro-combinations) etiqueta cada paso con la lógica de combinación que lo forzó, que es la forma más rápida de ver estas tablas funcionando en una cuadrícula real.\n### Referencia rápida: nueve sumas dignas de memorizar"
+    },
+    "three-cell-combinations:33": {
+      "h": "9ba21ccd5bc0dea2",
+      "t": "- **6** = 1,2,3\n- **7** = 1,2,4\n- **8** = 1,2,5 o 1,3,4, con un 1 universal\n- **9** = nada mayor que 6 aparece\n- **23** = 6,8,9\n- **24** = 7,8,9\n- **12, 13, 14** — siete combinaciones cada una, útiles para exclusiones"
+    },
+    "three-cell-combinations:34": {
+      "h": "28cd276cc5587e46",
+      "t": "Eso cubre las sumas forzadas, la suma con dígito universal, el rango de exclusión más fuerte y los tres valores comunes de rango medio."
+    },
+    "three-cell-combinations:35": {
+      "h": "37221cdd27e8f6e7",
+      "t": ":::tip\nLa regla del complemento reduce el trabajo a la mitad: una secuencia de tres celdas con suma 7 se refleja en 23, y una de 8 se refleja en 22. Aprende la mitad baja y deriva la mitad alta restando cada dígito de diez.\n:::"
+    },
+    "three-cell-combinations:36": {
+      "h": "90eb8f235ca7b9b9",
+      "t": ":::mistake\nUsar una secuencia de tres celdas con suma 15 como si fuera informativa. Ocho combinaciones casi nunca decidirán nada por sí solas; su valor está en una intersección.\n:::\n### Una cosa más que vale la pena notar"
+    },
+    "three-cell-combinations:37": {
+      "h": "7dff2e8db233bd97",
+      "t": "Mira dónde alcanzan su pico los conteos de combinaciones: 12, 13 y 14, con siete combinaciones cada una. Esas son las sumas de tres celdas menos informativas de la tabla, y aparecen a menudo en los puzzles precisamente porque no son útiles."
+    },
+    "three-cell-combinations:38": {
+      "h": "5019d6a29d439ef1",
+      "t": "Cuando te encuentres con una, no pierdas tiempo con ella de forma aislada. Su valor está enteramente en las exclusiones que crea en las intersecciones, y la intersección es donde deberías estar mirando."
+    },
+    "three-cell-combinations:39": {
+      "h": "7803e33511b6e31b",
+      "t": "¿Cuántas combinaciones de tres celdas tiene el Kakuro?"
+    },
+    "three-cell-combinations:40": {
+      "h": "6b3a6c2740941da5",
+      "t": "Hay 19 sumas válidas de 6 a 24, que contienen 49 tripletes de dígitos distintos en total."
+    },
+    "three-cell-combinations:41": {
+      "h": "a9148d24981468bc",
+      "t": "¿Qué suma de tres celdas es la más común en los puzzles?"
+    },
+    "three-cell-combinations:42": {
+      "h": "94e25e130894a6bc",
+      "t": "Las sumas de 7, 8, 22 y 23 aparecen a menudo porque limitan drásticamente qué dígitos pueden aparecer, lo que las convierte en buenos puntos de partida."
+    },
+    "three-cell-combinations:43": {
+      "h": "8d0ef6ed7fb78c03",
+      "t": "combinaciones de dos celdas"
+    },
+    "three-cell-combinations:44": {
+      "h": "08d94e7bef547bca",
+      "t": "combinaciones de cuatro celdas"
+    },
+    "three-cell-combinations:45": {
+      "h": "79919931fd1a1d1b",
+      "t": "sumas únicas en Kakuro"
+    },
+    "printable-kakuro-puzzles:0": {
+      "h": "c7811890a8836716",
+      "t": "Puzzles de Kakuro imprimibles: cómo obtener buenas impresiones"
+    },
+    "printable-kakuro-puzzles:1": {
+      "h": "f7a675064a16b5ad",
+      "t": "Qué hace que una cuadrícula de Kakuro se imprima bien: tamaño de celda, legibilidad de las pistas, espacio en los márgenes para marcas a lápiz y cómo escalar una cuadrícula a A4 o Carta."
+    },
+    "printable-kakuro-puzzles:2": {
+      "h": "e6e05acdd0f912ab",
+      "t": "Puzzles de Kakuro imprimibles: tamaño e impresión"
+    },
+    "printable-kakuro-puzzles:3": {
+      "h": "94a561e8bc51c923",
+      "t": "Puzzles de Kakuro imprimibles bien hechos: tamaños de celda que mantienen legibles los dígitos de las pistas, espacio en los márgenes para marcas a lápiz y ajustes de impresión que funcionan."
+    },
+    "printable-kakuro-puzzles:4": {
+      "h": "c62922645036122f",
+      "t": "Una cuadrícula de Kakuro que se imprime mal es una cuadrícula que abandonarás. La diferencia entre una buena impresión y una mala es casi por completo el tamaño de la celda y el espacio en los márgenes, y ambos son controlables."
+    },
+    "printable-kakuro-puzzles:5": {
+      "h": "e656a5f104da544d",
+      "t": "Aquí están los números que importan y cómo alcanzarlos."
+    },
+    "printable-kakuro-puzzles:6": {
+      "h": "4f7bd409d02af59e",
+      "t": "## Los números que importan"
+    },
+    "printable-kakuro-puzzles:7": {
+      "h": "8dacff205161e6d0",
+      "t": "**Tamaño de celda.** De 22 a 26 mm por celda es cómodo para el trabajo a lápiz de adultos. Por debajo de 18 mm, la legibilidad de las pistas y el espacio para candidatos sufren notablemente. Por debajo de 15 mm, la mayoría de los resolutores comienzan a cometer errores de transcripción."
+    },
+    "printable-kakuro-puzzles:8": {
+      "h": "9d0a2d215f89977a",
+      "t": "**Tamaño de fuente de las pistas.** Los dígitos de las pistas deben ser legibles de un vistazo mientras se escanea. Si tienes que inclinarte para leer un total, la impresión es demasiado pequeña, un problema común con cuadrículas densas escaladas para caber en una página."
+    },
+    "printable-kakuro-puzzles:9": {
+      "h": "5ee6cb3af7ef2892",
+      "t": "**Espacio en los márgenes.** Deja al menos 15 mm de margen en blanco alrededor de la cuadrícula. Los candidatos van dentro de las celdas, pero el trabajo de borrador también necesita un lugar."
+    },
+    "printable-kakuro-puzzles:10": {
+      "h": "df2938bc98cf8924",
+      "t": "## Ajustar una cuadrícula al papel"
+    },
+    "printable-kakuro-puzzles:11": {
+      "h": "9e6b00b19578f866",
+      "t": "A4 y Carta de EE. UU. ofrecen aproximadamente 190 mm de ancho útil con márgenes estándar. Eso establece el tamaño práctico de la celda:"
+    },
+    "printable-kakuro-puzzles:12": {
+      "h": "3bb78e43ef21ef29",
+      "t": "| Cuadrícula | Tamaño de celda a 190 mm | ¿Cómodo? |\n|------|---------------------|--------------|\n| 5×5 | 38 mm | Muy |\n| 7×7 | 27 mm | Sí |\n| 9×9 | 21 mm | Sí |\n| 11×11 | 17 mm | Marginal |\n| 15×15 | 12.5 mm | No |"
+    },
+    "printable-kakuro-puzzles:13": {
+      "h": "0dba895d48da1b73",
+      "t": "La implicación es clara: cualquier cosa superior a 11×11 necesita orientación horizontal, márgenes reducidos o una hoja más grande. Un 15×15 en vertical en A4 no será cómodo, sin importar lo que afirmen los ajustes de impresión."
+    },
+    "printable-kakuro-puzzles:14": {
+      "h": "5fae286bdc776652",
+      "t": "## Horizontal para cuadrículas grandes"
+    },
+    "printable-kakuro-puzzles:15": {
+      "h": "140a6dc412adb7d9",
+      "t": "Rotar a horizontal ofrece aproximadamente 260 mm de ancho útil en A4, lo que lleva una cuadrícula de 15×15 a unos 17 mm por celda, aún ajustado, pero viable."
+    },
+    "printable-kakuro-puzzles:16": {
+      "h": "0922884d9fbf662b",
+      "t": "Muchos libros publicados de cuadrículas grandes usan formato horizontal o de sobremedida precisamente por esta razón."
+    },
+    "printable-kakuro-puzzles:17": {
+      "h": "c794f2bf702a62ed",
+      "t": "## Impresión de puzzles digitales"
+    },
+    "printable-kakuro-puzzles:18": {
+      "h": "9cd7ac954e414edb",
+      "t": "Si estás imprimiendo una cuadrícula desde una herramienta web, verifica esto antes de imprimir:"
+    },
+    "printable-kakuro-puzzles:19": {
+      "h": "88fbda3b349667d6",
+      "t": "1. **Desactiva encabezados y pies de página.** Los encabezados del navegador consumen margen y a menudo se superponen con la cuadrícula.\n2. **Establece la escala al 100 %, no a \"ajustar a página\".** Ajustar a página encoge las cuadrículas en silencio.\n3. **Usa líneas de cuadrícula ligeras.** Los bordes negros pesados se difuminan en tamaños pequeños y hacen que las celdas de pistas sean más difíciles de leer.\n4. **Imprime primero en escala de grises** para verificar que los dígitos de las pistas permanezcan legibles sin color."
+    },
+    "printable-kakuro-puzzles:20": {
+      "h": "3eced6614755a6e0",
+      "t": ":::tip\nImprime una página de prueba antes de imprimir un conjunto de veinte puzzles. Verifica que los dígitos de las pistas sean legibles a distancia de brazo y que puedas escribir un pequeño dígito de candidato en la esquina de una celda sin cubrir la pista. Esas dos verificaciones detectan casi todas las malas impresiones.\n:::"
+    },
+    "printable-kakuro-puzzles:21": {
+      "h": "c784c40eb227b81d",
+      "t": "## Papel frente a pantalla para la práctica"
+    },
+    "printable-kakuro-puzzles:22": {
+      "h": "fe3aeef0c1417714",
+      "t": "Las ventajas del papel son reales y específicas:"
+    },
+    "printable-kakuro-puzzles:23": {
+      "h": "cb2ffc322b61a2a6",
+      "t": "- Sin notificaciones que interrumpan una cadena de candidatos\n- Espacio de borrador ilimitado\n- Escribir candidatos a mano construye el recuerdo más rápido que tocar"
+    },
+    "printable-kakuro-puzzles:24": {
+      "h": "e9549b7a6988feb0",
+      "t": "Las ventajas de la pantalla son igualmente específicas:"
+    },
+    "printable-kakuro-puzzles:25": {
+      "h": "89234bc0f9fded5d",
+      "t": "- Validación antes de invertir tiempo\n- Deshacer en lugar de borrar\n- Una pista en la celda específica donde estás atascado"
+    },
+    "printable-kakuro-puzzles:26": {
+      "h": "7c248c5278cf0dd5",
+      "t": "La combinación práctica: imprime para práctica ininterrumpida, usa un solver para aprender y verificar. Intentar aprender una nueva técnica en papel es más lento porque no puedes ver dónde divergió tu razonamiento."
+    },
+    "printable-kakuro-puzzles:27": {
+      "h": "b7166d8b5abaa860",
+      "t": ":::mistake\nImprimir un puzzle sin verificar que las celdas de pistas sean distinguibles de las celdas de juego en el contraste impreso. En una impresora láser monocroma barata, una celda de pista gris oscuro puede imprimirse casi negra mientras que una clara se imprime casi blanca, y el límite entre ellas desaparece. Verifica una página primero.\n:::"
+    },
+    "printable-kakuro-puzzles:28": {
+      "h": "c16d5755e95c3f5f",
+      "t": "## Crear tus propios imprimibles"
+    },
+    "printable-kakuro-puzzles:29": {
+      "h": "49b8d65d7c3dbd9f",
+      "t": "Si quieres un conjunto para un aula o unas vacaciones:"
+    },
+    "printable-kakuro-puzzles:30": {
+      "h": "8125d62378cf7c8c",
+      "t": "- Cuatro cuadrículas de 5×5 por página A4 es cómodo\n- Dos cuadrículas de 9×9 por página requieren horizontal\n- Un 15×15 por página, horizontal, con márgenes reducidos"
+    },
+    "printable-kakuro-puzzles:31": {
+      "h": "05f2c6e8231182df",
+      "t": "Incluye el número del puzzle en una esquina y una pequeña sección de soluciones al final. La numeración importa más de lo que parece, querrás referirte a \"cuadrícula 14\" en lugar de \"la que tiene el 24 horizontal\"."
+    },
+    "printable-kakuro-puzzles:32": {
+      "h": "bd232909cac51cea",
+      "t": "## Consideraciones de accesibilidad"
+    },
+    "printable-kakuro-puzzles:33": {
+      "h": "7df62fafe07bdee1",
+      "t": "Para resolutores con visión reducida o control motor, la letra grande no es una conveniencia, cambia lo que es posible. Una cuadrícula de 9×9 a 26 mm por celda cabe en A3, y ese formato funciona genuinamente donde A4 no."
+    },
+    "printable-kakuro-puzzles:34": {
+      "h": "5e8fb5e39fbe4f28",
+      "t": "Si estás produciendo cuadrículas para un grupo, ofrecer dos tamaños no cuesta nada y es la diferencia entre la participación y la exclusión para algunos resolutores."
+    },
+    "printable-kakuro-puzzles:35": {
+      "h": "d3e8986bd70e4f57",
+      "t": "## Un ejemplo de tamaño trabajado"
+    },
+    "printable-kakuro-puzzles:36": {
+      "h": "f8db7b2be8d84ece",
+      "t": "Quieres imprimir una cuadrícula de 7×7 en A4 vertical con márgenes de 15 mm a cada lado."
+    },
+    "printable-kakuro-puzzles:37": {
+      "h": "a8f68d727fabe5f0",
+      "t": "Ancho útil: 210 − 30 = 180 mm. Eso da 180 ÷ 7 ≈ 25.7 mm por celda, justo en el rango cómodo. En ese tamaño puedes imprimir dos puzzles por página apilados verticalmente con espacio para un encabezado."
+    },
+    "printable-kakuro-puzzles:38": {
+      "h": "8bb31a8106f4c108",
+      "t": "Ahora intenta un 11×11 en la misma página: 180 ÷ 11 ≈ 16.4 mm por celda. Eso está por debajo del umbral de 18 mm. O rota a horizontal (el ancho útil se convierte en aproximadamente 267 − 30 = 237 mm, dando 21.5 mm por celda) o usa papel más grande."
+    },
+    "printable-kakuro-puzzles:39": {
+      "h": "c32137b5a3c68904",
+      "t": "Esa aritmética vale la pena hacerla antes de imprimir veinte páginas."
+    },
+    "printable-kakuro-puzzles:40": {
+      "h": "4dbf18776b7dfa93",
+      "t": "## Qué llevarse"
+    },
+    "printable-kakuro-puzzles:41": {
+      "h": "6aa7fc177cc92462",
+      "t": "El tamaño de la celda impulsa la usabilidad: 22–26 mm para adultos, y nunca por debajo de 18 mm si quieres un trabajo a lápiz limpio. Cualquier cosa superior a 11×11 necesita horizontal o papel más grande. Verifica el contraste y la legibilidad en una página de prueba antes de comprometerte con un conjunto."
+    },
+    "printable-kakuro-puzzles:42": {
+      "h": "67dcece160717685",
+      "t": "El [asistente de combinaciones](/kakuro-combinations) vale la pena mantener abierto en un navegador mientras resuelves en papel, responde \"¿qué puede contener esta corrida?\" más rápido que cualquier tabla impresa. Y el [Kakuro Solver gratuito](/kakuro-combinations) te permite verificar un puzzle impreso por errores de transcripción antes de comenzar.\n## Imprimir un lote sin desperdiciar papel"
+    },
+    "printable-kakuro-puzzles:43": {
+      "h": "c9f37e828073fbf5",
+      "t": "**Imprime una página de prueba primero.** Verifica la legibilidad de las pistas a distancia de brazo, verifica que puedes escribir un dígito de candidato en la esquina de una celda sin cubrir la pista, y verifica que las celdas negras y blancas sean distinguibles en el modo en que imprimiste."
+    },
+    "printable-kakuro-puzzles:44": {
+      "h": "465f48e48631f5b8",
+      "t": "**Luego imprime el lote.** Veinte cuadrículas de 9×9 a cuatro por página horizontal son cinco páginas más soluciones."
+    },
+    "printable-kakuro-puzzles:45": {
+      "h": "e65a518182230f93",
+      "t": "**Numera las cuadrículas**, en la página y en las soluciones. Querrás la cuadrícula 14, no la que tiene el 24 horizontal."
+    },
+    "printable-kakuro-puzzles:46": {
+      "h": "f5a8d1bfba51112f",
+      "t": "### La cuestión de las soluciones"
+    },
+    "printable-kakuro-puzzles:47": {
+      "h": "7a2bd47d107c168c",
+      "t": "Una sección de soluciones es útil solo si muestra el diseño de la cuadrícula. Una cadena de dígitos no puede decirte dónde divergió tu razonamiento. Si estás produciendo cuadrículas para una clase, incluye soluciones de cuadrícula completa o ninguna."
+    },
+    "printable-kakuro-puzzles:48": {
+      "h": "b52adb4201dbc1b2",
+      "t": ":::tip\nImprime en escala de grises incluso si tienes una impresora a color. La escala de grises revela problemas de contraste que el color oculta, y los libros de puzzles se imprimen en monocromo de todos modos.\n:::"
+    },
+    "printable-kakuro-puzzles:49": {
+      "h": "5c72a61287bc9025",
+      "t": ":::mistake\nEscalar para ajustar a página. Encoge la cuadrícula en silencio, a menudo por debajo de 18 mm, y no lo notarás hasta que te sientes a resolver. Imprime siempre al 100 por ciento.\n:::\n### Una última nota sobre el tamaño"
+    },
+    "printable-kakuro-puzzles:50": {
+      "h": "eda2ebe45dd299c4",
+      "t": "Si un puzzle impreso se siente más difícil que su etiqueta, verifica el tamaño de la celda antes de culparte a ti mismo. Una cuadrícula impresa a 16 mm por celda fuerza una escritura más pequeña, lo que produce más errores de transcripción, lo que hace que el puzzle se sienta más difícil de lo que es."
+    },
+    "printable-kakuro-puzzles:51": {
+      "h": "c965944fd2d8e669",
+      "t": "Reimprimir el mismo puzzle a 24 mm a menudo reduce el tiempo de resolución notablemente. Eso no es un cambio de habilidad, es un cambio de legibilidad."
+    },
+    "printable-kakuro-puzzles:52": {
+      "h": "60f47c9241bf7180",
+      "t": "¿Qué tamaño de celda se imprime mejor?"
+    },
+    "printable-kakuro-puzzles:53": {
+      "h": "95f812bf3476d066",
+      "t": "Alrededor de 22 a 26 mm por celda para marcas a lápiz cómodas. Por debajo de 18 mm, la mayoría de los resolutores comienzan a cometer errores de transcripción."
+    },
+    "printable-kakuro-puzzles:54": {
+      "h": "d50d684614ce17f2",
+      "t": "elegir puzzles de Kakuro"
+    },
+    "printable-kakuro-puzzles:55": {
+      "h": "e36792e911797689",
+      "t": "Kakuro para niños"
+    },
+    "printable-kakuro-puzzles:56": {
+      "h": "4c259999f5a6e2d6",
+      "t": "Tabla de combinaciones de Kakuro"
+    },
+    "kakuro-for-kids:0": {
+      "h": "d0f19a966f8b4762",
+      "t": "Kakuro para niños: una introducción adecuada a la edad"
+    },
+    "kakuro-for-kids:1": {
+      "h": "0a9ca3aadbd9f566",
+      "t": "Kakuro enseña fluidez aritmética y razonamiento cuidadoso. Aquí te mostramos cómo introducirlo en diferentes edades, con cuadrículas más pequeñas y rangos de dígitos reducidos."
+    },
+    "kakuro-for-kids:2": {
+      "h": "bcdbd39a99a3a15b",
+      "t": "Kakuro para niños: edades, tamaños de cuadrícula y primeros pasos"
+    },
+    "kakuro-for-kids:3": {
+      "h": "a3fbfb46e8a2b923",
+      "t": "Kakuro para niños: la edad de inicio adecuada, cuadrículas con dígitos restringidos, un guion para la primera lección y cómo evitar el error de enseñanza más común."
+    },
+    "kakuro-for-kids:4": {
+      "h": "642687ff2e636c7d",
+      "t": "Kakuro es genuinamente bueno para los niños: desarrolla la fluidez aritmética y el razonamiento cuidadoso al mismo tiempo, pero solo si el tamaño de la cuadrícula y el rango de dígitos se ajustan a su nivel. Una cuadrícula estándar de 9×9 derrotará a la mayoría de los niños de ocho años, y ese es un problema de diseño, no un problema del niño."
+    },
+    "kakuro-for-kids:5": {
+      "h": "82873929d04f7b19",
+      "t": "Así es como puedes introducirlo con éxito."
+    },
+    "kakuro-for-kids:6": {
+      "h": "47626f660f4655b8",
+      "t": "## Por qué Kakuro funciona como rompecabezas didáctico"
+    },
+    "kakuro-for-kids:7": {
+      "h": "53c75ce511f8e08f",
+      "t": "**Recompensa la verificación.** Un dígito incorrecto produce una contradicción, no una marca de un maestro. Los niños descubren por sí mismos que comprobar da sus frutos."
+    },
+    "kakuro-for-kids:8": {
+      "h": "b074028eb573d013",
+      "t": "**Construye enlaces numéricos.** La exposición repetida a «¿qué dos dígitos suman 7?» desarrolla la fluidez en la adición mucho más agradablemente que las hojas de ejercicios."
+    },
+    "kakuro-for-kids:9": {
+      "h": "bf98a44a05c1f87f",
+      "t": "**Enseña el pensamiento sistemático.** Listar posibilidades, eliminar lo que no puede funcionar y confirmar un resultado son hábitos transferibles."
+    },
+    "kakuro-for-kids:10": {
+      "h": "a3f3fed412054d3f",
+      "t": "**Tiene una condición de éxito clara.** El rompecabezas se resuelve o no. Esa claridad se adapta a los niños que encuentran frustrantes las tareas abiertas."
+    },
+    "kakuro-for-kids:11": {
+      "h": "526c6519d8972658",
+      "t": "## Rangos de edad y tamaños de cuadrícula"
+    },
+    "kakuro-for-kids:12": {
+      "h": "ef4e9922c27e55fd",
+      "t": "**Edades 6–7:** aún no. Espera hasta que la adición dentro de 20 sea fluida. Antes de eso, la carga aritmética ahoga la lógica y la actividad se convierte en práctica aritmética con pasos adicionales."
+    },
+    "kakuro-for-kids:13": {
+      "h": "d5cb4701bbdaf59e",
+      "t": "**Edades 8–9:** cuadrículas de 4×4 usando solo los dígitos del 1 al 5. Restringir el rango de dígitos es la modificación clave: reduce las sumas mínimas y máximas y encoge los conjuntos de combinaciones."
+    },
+    "kakuro-for-kids:14": {
+      "h": "b1f53014a4a0e57d",
+      "t": "**Edades 10–11:** cuadrículas estándar de 5×5 a 6×6 con dígitos del 1 al 9. La mayoría de los niños manejan estas con una breve explicación."
+    },
+    "kakuro-for-kids:15": {
+      "h": "2d295a23a4eebd64",
+      "t": "**Edades 12+:** rango completo de dificultad, según preferencia."
+    },
+    "kakuro-for-kids:16": {
+      "h": "9a19425b082a898a",
+      "t": "## Cómo introducirlo"
+    },
+    "kakuro-for-kids:17": {
+      "h": "1e184765ec8d79f2",
+      "t": "1. **Comienza con una sola secuencia.** Muestra una secuencia de tres celdas que suma 6 y pregunta qué dígitos podrían funcionar. Déjalos descubrir que solo funciona 1-2-3.\n2. **Agrega la regla de no repetir.** Muestra por qué 2-2-2 no está permitido. Esta es la regla que los niños olvidan con más frecuencia.\n3. **Resuelve una cuadrícula pequeña juntos**, pensando en voz alta. El valor está en que el razonamiento sea visible.\n4. **Entrega una cuadrícula de 4×4.** Déjalos trabajar solos y resiste el impulso de corregir. La contradicción es el maestro."
+    },
+    "kakuro-for-kids:18": {
+      "h": "5d9064bde92169d9",
+      "t": "## Un ejemplo resuelto para la primera sesión"
+    },
+    "kakuro-for-kids:19": {
+      "h": "b4346a532b72ca4b",
+      "t": "Usa una cuadrícula de 4×4 con los dígitos restringidos al 1–5."
+    },
+    "kakuro-for-kids:20": {
+      "h": "30b0977f2c2add72",
+      "t": "Coloca una secuencia horizontal de dos celdas que suma 3 y una secuencia vertical de dos celdas que suma 4, cruzándose en la celda de juego superior izquierda."
+    },
+    "kakuro-for-kids:21": {
+      "h": "10c5d7964795d54b",
+      "t": "- La secuencia horizontal de 3 debe ser 1 y 2.\n- La secuencia vertical de 4 debe ser 1 y 3.\n- La celda compartida está en ambos conjuntos, por lo que es 1."
+    },
+    "kakuro-for-kids:22": {
+      "h": "5b9e8e8d334f68ac",
+      "t": "Esa única deducción es una lección completa: la regla de no repetir, la idea de una suma forzada y la idea de intersectar dos restricciones. Un niño que resuelve esa celda ha realizado un razonamiento real."
+    },
+    "kakuro-for-kids:23": {
+      "h": "8e5038f66055ecd6",
+      "t": ":::tip\nHaz la primera cuadrícula juntos y di tu razonamiento en voz alta, incluidos los callejones sin salida. Los niños aprenden más viendo a un adulto considerar y rechazar una idea incorrecta que viendo una resolución limpia.\n:::"
+    },
+    "kakuro-for-kids:24": {
+      "h": "2abea2cd40a3192e",
+      "t": "## Las modificaciones que más ayudan"
+    },
+    "kakuro-for-kids:25": {
+      "h": "6904da38c6d630ec",
+      "t": "**Restringe el rango de dígitos.** Una cuadrícula de 4×4 que usa solo del 1 al 5 tiene combinaciones mucho más amigables. Este es el ajuste individualmente más efectivo."
+    },
+    "kakuro-for-kids:26": {
+      "h": "2900251ed34257b2",
+      "t": "**Precarga dos o tres celdas.** Reduce la ansiedad de la página en blanco sin eliminar el razonamiento."
+    },
+    "kakuro-for-kids:27": {
+      "h": "4228a50fef3400b1",
+      "t": "**Usa celdas más grandes.** La escritura de los niños es más grande; 26–30 mm por celda es apropiado, lo que significa que una cuadrícula de 4×4 cabe fácilmente en una página."
+    },
+    "kakuro-for-kids:28": {
+      "h": "0ab9363aaab7381f",
+      "t": "**Permite el lápiz.** Borrar es parte de la resolución. El bolígrafo convierte los pequeños errores en desorden desalentador."
+    },
+    "kakuro-for-kids:29": {
+      "h": "b02127c1c95a6dc9",
+      "t": ":::mistake\nResolver la celda atascada por ellos. Se siente útil, pero elimina la única parte de la actividad que enseña algo. Haz una pregunta en su lugar: «¿en qué secuencia está esa celda y qué necesita aún esa secuencia?»\n:::"
+    },
+    "kakuro-for-kids:30": {
+      "h": "b6207b940b6e75ee",
+      "t": "## Qué observar"
+    },
+    "kakuro-for-kids:31": {
+      "h": "9873763992ad2a3d",
+      "t": "**Frustración ante la primera contradicción.** Los niños a menudo interpretan una contradicción como fracaso. Recuadralo: el rompecabezas te está diciendo dónde está el error, lo cual es información útil."
+    },
+    "kakuro-for-kids:32": {
+      "h": "42e7c57d28b76430",
+      "t": "**Saltarse la verificación de la suma.** Los niños quieren naturalmente avanzar rápido. El hábito de comprobar la suma de una secuencia antes de pasar a la siguiente vale la pena establecerlo temprano."
+    },
+    "kakuro-for-kids:33": {
+      "h": "8d4dc71dcce9be8e",
+      "t": "**Ayudar demasiado.** El error más común de los adultos, cubierto anteriormente."
+    },
+    "kakuro-for-kids:34": {
+      "h": "f061daf22b1f5cd5",
+      "t": "## El beneficio aritmético"
+    },
+    "kakuro-for-kids:35": {
+      "h": "c5d8f712a4974b80",
+      "t": "Un niño que resuelve tres cuadrículas pequeñas al día está realizando de sesenta a ochenta sumas diarias, en un contexto donde la precisión importa. Ese es un volumen significativo y se tolera mucho mejor que una hoja de ejercicios porque el rompecabezas proporciona la motivación."
+    },
+    "kakuro-for-kids:36": {
+      "h": "ed6143404bc824d7",
+      "t": "El efecto es específicamente sobre los enlaces numéricos: el recuerdo automático de pares que suman un objetivo, que es la base para la aritmética posterior."
+    },
+    "kakuro-for-kids:37": {
+      "h": "4dbf18776b7dfa93",
+      "t": "## Qué llevarse"
+    },
+    "kakuro-for-kids:38": {
+      "h": "bd4bcd4872ef4bef",
+      "t": "Comienza a los ocho o nueve años con una cuadrícula de 4×4 usando dígitos del 1 al 5. Introduce una secuencia a la vez, haz explícita la regla de no repetir y resiste el impulso de resolver las celdas atascadas por ellos. Restringe el rango de dígitos antes de aumentar el tamaño de la cuadrícula."
+    },
+    "kakuro-for-kids:39": {
+      "h": "5b0fa6f42504777b",
+      "t": "La [guía de aula](/learn/kakuro-in-the-classroom) cubre el uso grupal y la [guía imprimible](/learn/printable-kakuro-puzzles) cubre el tamaño. Cuando un niño esté listo para pasar a cuadrículas más grandes, el [Kakuro Solver gratuito](/kakuro-combinations) es un buen lugar para intentar una cuadrícula de 7×7 juntos, ya que explica cada paso a medida que avanza.\n## Un guion para la primera lección"
+    },
+    "kakuro-for-kids:40": {
+      "h": "a8cde9cb39ab7350",
+      "t": "**Minuto uno.** Muestra una secuencia de tres celdas impresa con 6. Pregunta qué tres números diferentes suman 6. Déjalos intentar 2, 2, 2 y descubrir la regla de repetición por sí mismos."
+    },
+    "kakuro-for-kids:41": {
+      "h": "32449e114d25ed78",
+      "t": "**Minuto dos.** Muestra una secuencia de dos celdas impresa con 3. Eso es 1 y 2, lo cual es rápido y genera confianza."
+    },
+    "kakuro-for-kids:42": {
+      "h": "1de48fbcfb9cb6a7",
+      "t": "**Minuto tres.** Muestra las dos secuencias cruzándose en una celda. Trabaja a través de qué dígito está forzado, guiando en lugar de decir."
+    },
+    "kakuro-for-kids:43": {
+      "h": "e76cec5d4a7d4a33",
+      "t": "**Minutos cuatro a quince.** Entrega una cuadrícula de 4×4 con dígitos restringidos del 1 al 5. Siéntate cerca, responde preguntas con preguntas y no toques el lápiz."
+    },
+    "kakuro-for-kids:44": {
+      "h": "96b8b0baa17a32c2",
+      "t": "### Cómo se ve el progreso"
+    },
+    "kakuro-for-kids:45": {
+      "h": "51133ec228e1ff83",
+      "t": "La primera cuadrícula toma veinte minutos con guía. La segunda toma diez. Para la quinta, la mayoría de los niños de ocho años trabajan de forma independiente durante largos períodos y la aritmética ha dejado de ser el cuello de botella."
+    },
+    "kakuro-for-kids:46": {
+      "h": "4bd9842fbc39beba",
+      "t": ":::tip\nRestringe el rango de dígitos antes de aumentar el tamaño de la cuadrícula. Una cuadrícula de 6×6 usando dígitos del 1 al 5 es mucho más fácil que una de 4×4 usando del 1 al 9, porque las cantidades de combinaciones determinan la dificultad.\n:::"
+    },
+    "kakuro-for-kids:47": {
+      "h": "daf2659e08797188",
+      "t": ":::mistake\nCorregir directamente un dígito incorrecto. Elimina el razonamiento. Pregunta a qué debe sumar esa fila, porque la contradicción es un mejor maestro que tú.\n:::\n### Cuándo subir de nivel"
+    },
+    "kakuro-for-kids:48": {
+      "h": "2a6f18a4fc35dfdc",
+      "t": "Pasa a un niño de 4×4 a 5×5 cuando termina una cuadrícula sin guía y puede explicar al menos una deducción. No subas de nivel porque terminaron rápido: la velocidad en una cuadrícula fácil significa que la aritmética es fluida, no que el razonamiento lo es."
+    },
+    "kakuro-for-kids:49": {
+      "h": "d1f59f185bebd227",
+      "t": "Explicar una deducción es la señal real. Un niño que puede decir «no puede ser 4 porque la fila ya tiene un 4» está listo para una cuadrícula más grande."
+    },
+    "kakuro-for-kids:50": {
+      "h": "772961dade60e250",
+      "t": "¿A qué edad puede un niño empezar Kakuro?"
+    },
+    "kakuro-for-kids:51": {
+      "h": "845b531639097a0c",
+      "t": "Alrededor de los ocho o nueve años, una vez que la adición dentro de 20 sea fluida. Comienza con cuadrículas de 4×4 usando solo dígitos del 1 al 5."
+    },
+    "kakuro-for-kids:52": {
+      "h": "de5bdef28f28dd64",
+      "t": "Kakuro en el aula"
+    },
+    "kakuro-for-kids:53": {
+      "h": "06b2ef8921d570a0",
+      "t": "rompecabezas de Kakuro imprimibles"
+    },
+    "kakuro-for-kids:54": {
+      "h": "34c098edb95a8c2b",
+      "t": "cómo resolver Kakuro"
+    },
+    "kakuro-in-the-classroom:0": {
+      "h": "5eb4785a21f6ce2c",
+      "t": "Uso de Kakuro en el aula"
+    },
+    "kakuro-in-the-classroom:1": {
+      "h": "b0f14381a36c06be",
+      "t": "Formas listas para usar en clase para practicar aritmética, deducción y perseverancia con Kakuro, incluyendo diferenciación por tamaño de cuadrícula y formatos con límite de tiempo."
+    },
+    "kakuro-in-the-classroom:2": {
+      "h": "0168dec06cd4aaeb",
+      "t": "Uso de Kakuro en el aula: formatos de lección"
+    },
+    "kakuro-in-the-classroom:3": {
+      "h": "9ada3576ee33ae85",
+      "t": "Uso de Kakuro en el aula: un plan de lección de diez minutos, diferenciación por tamaño de cuadrícula y evaluación a través de la explicación en lugar de las respuestas."
+    },
+    "kakuro-in-the-classroom:4": {
+      "h": "8789e63338ca2070",
+      "t": "Kakuro ocupa un nicho específico en la enseñanza de las matemáticas: hace que la práctica aritmética se sienta como un rompecabezas en lugar de un ejercicio. Esta guía cubre formatos que funcionan en un aula real y la diferenciación que realmente importa."
+    },
+    "kakuro-in-the-classroom:5": {
+      "h": "805dae0d93d28ce9",
+      "t": "## Qué enseña Kakuro"
+    },
+    "kakuro-in-the-classroom:6": {
+      "h": "09ec4817fa63b81d",
+      "t": "**Sumas numéricas.** El uso constante de «¿qué dígitos suman este total?» construye un recuerdo automático de los hechos de la adición."
+    },
+    "kakuro-in-the-classroom:7": {
+      "h": "72ea876ad216f06d",
+      "t": "**Listado sistemático.** Enumerar las combinaciones para un total es una introducción concreta al conteo organizado."
+    },
+    "kakuro-in-the-classroom:8": {
+      "h": "d58f4fcaffae663d",
+      "t": "**Eliminación lógica.** Descartar lo que no puede funcionar, y entender por qué, es la base de la demostración."
+    },
+    "kakuro-in-the-classroom:9": {
+      "h": "ad49523c0a708d74",
+      "t": "**Hábitos de verificación.** Una secuencia que no suma correctamente es una señal de autocorrección. Los estudiantes aprenden a verificar sin que se lo digan."
+    },
+    "kakuro-in-the-classroom:10": {
+      "h": "f260fa6e00c50d72",
+      "t": "**Perseverancia.** Kakuro recompensa mantenerse con un problema más allá del punto en que deja de ser inmediatamente fácil."
+    },
+    "kakuro-in-the-classroom:11": {
+      "h": "4bc838f85a2f6a69",
+      "t": "## Cuatro formatos que funcionan"
+    },
+    "kakuro-in-the-classroom:12": {
+      "h": "ca0a3e4255361b91",
+      "t": "### El calentamiento de diez minutos"
+    },
+    "kakuro-in-the-classroom:13": {
+      "h": "e5c2dbb91aa7428b",
+      "t": "Una cuadrícula de 5×5 al inicio de la lección. Los estudiantes trabajan individualmente durante ocho minutos y luego comparan enfoques durante dos minutos."
+    },
+    "kakuro-in-the-classroom:14": {
+      "h": "26ea100437aa1e31",
+      "t": "La comparación es la parte valiosa. Diferentes estudiantes encuentran diferentes primeros movimientos, y articular por qué un movimiento es válido es donde el razonamiento se vuelve explícito."
+    },
+    "kakuro-in-the-classroom:15": {
+      "h": "b0701cde80c22ecc",
+      "t": "### La resolución en parejas"
+    },
+    "kakuro-in-the-classroom:16": {
+      "h": "30286a9bb8d319b4",
+      "t": "Dos estudiantes comparten una cuadrícula, alternando colocaciones y explicando cada una en voz alta antes de escribirla. El requisito de verbalización obliga a que el razonamiento sea consciente."
+    },
+    "kakuro-in-the-classroom:17": {
+      "h": "7dd500d0ed8295c2",
+      "t": "Este formato es particularmente efectivo para estudiantes que pueden resolver pero no pueden explicar."
+    },
+    "kakuro-in-the-classroom:18": {
+      "h": "d74a7180ae746184",
+      "t": "### El conjunto diferenciado"
+    },
+    "kakuro-in-the-classroom:19": {
+      "h": "dc2a097b864f0c95",
+      "t": "Prepara tres cuadrículas en diferentes niveles de dificultad sobre el mismo concepto. Los estudiantes eligen un nivel inicial y suben cuando estén listos."
+    },
+    "kakuro-in-the-classroom:20": {
+      "h": "604caddb94a3d439",
+      "t": "La diferenciación por tamaño de cuadrícula funciona mejor que la diferenciación por número de pistas, porque el tamaño afecta la carga de registro en lugar de la dificultad del razonamiento."
+    },
+    "kakuro-in-the-classroom:21": {
+      "h": "979c940e4de33c54",
+      "t": "### La caza de errores"
+    },
+    "kakuro-in-the-classroom:22": {
+      "h": "9c06552675b956aa",
+      "t": "Da a los estudiantes una cuadrícula completada con exactamente un error y pídeles que encuentren qué secuencia está mal. Esto enseña la verificación directamente y es más rápido que una resolución completa."
+    },
+    "kakuro-in-the-classroom:23": {
+      "h": "62ee37fc34da11c1",
+      "t": "## Un ejemplo de aula trabajado"
+    },
+    "kakuro-in-the-classroom:24": {
+      "h": "d6fc7f7e13ba5ea2",
+      "t": "Da a un grupo una cuadrícula de 4×4 que usa los dígitos 1–5, con una secuencia horizontal de dos celdas de 5 que cruza una secuencia vertical de dos celdas de 6."
+    },
+    "kakuro-in-the-classroom:25": {
+      "h": "c047273ebb13979f",
+      "t": "Pregunta: «¿qué puede ser la celda compartida?»"
+    },
+    "kakuro-in-the-classroom:26": {
+      "h": "c91ef442507fec63",
+      "t": "- La horizontal de 5 es 1,4 o 2,3 — por lo tanto, la celda compartida es 1, 2, 3 o 4.\n- La vertical de 6 es 1,5 o 2,4 — por lo tanto, la celda compartida es 1, 2, 4 o 5.\n- Intersección: 1, 2 o 4."
+    },
+    "kakuro-in-the-classroom:27": {
+      "h": "6316db9e04a05bd9",
+      "t": "Luego pregunta qué pasaría si la celda compartida fuera un 5. La secuencia horizontal no puede contener un 5, por lo que es imposible. Esa es una eliminación completa y rigurosa que un niño de nueve años puede producir."
+    },
+    "kakuro-in-the-classroom:28": {
+      "h": "01bc0fce8980aa5f",
+      "t": ":::tip\nPregunta «¿qué NO puede ser?» en lugar de «¿qué es?» durante los primeros minutos. La eliminación es más fácil de articular que la colocación, y es el razonamiento que el rompecabezas realmente recompensa.\n:::"
+    },
+    "kakuro-in-the-classroom:29": {
+      "h": "02791408844adede",
+      "t": "## Diferenciación por nivel"
+    },
+    "kakuro-in-the-classroom:30": {
+      "h": "886f4474c3358d88",
+      "t": "| Nivel | Formato | Rango de dígitos |\n|-------|--------|-------------|\n| Principiante | 4×4 | 1–5 |\n| En desarrollo | 5×5 | 1–9 |\n| Seguro | 6×6–7×7 | 1–9 |\n| Extensión | 9×9 | 1–9 |"
+    },
+    "kakuro-in-the-classroom:31": {
+      "h": "2547a5a233623160",
+      "t": "Restringir el rango de dígitos para principiantes es la modificación individual más efectiva. Reduce tanto la carga aritmética como las cantidades de combinaciones."
+    },
+    "kakuro-in-the-classroom:32": {
+      "h": "8b0b1bc78fbd6988",
+      "t": "## Oportunidades de evaluación"
+    },
+    "kakuro-in-the-classroom:33": {
+      "h": "5a2d542c4bf60cb9",
+      "t": "Kakuro produce razonamiento observable, lo cual es inusual para tareas aritméticas. Dos cosas por las que vale la pena buscar:"
+    },
+    "kakuro-in-the-classroom:34": {
+      "h": "2d6513f0ab5060bb",
+      "t": "**¿El estudiante verifica las sumas antes de avanzar?** Los hábitos de verificación se transfieren a todos los demás temas de matemáticas."
+    },
+    "kakuro-in-the-classroom:35": {
+      "h": "1126dd19ce063c3a",
+      "t": "**¿Puede el estudiante explicar por qué un dígito no puede ir en algún lugar?** La capacidad de justificar una eliminación es una señal más fuerte que obtener la respuesta correcta."
+    },
+    "kakuro-in-the-classroom:36": {
+      "h": "b3c384fef2b9fa74",
+      "t": "Ambas son visibles en una resolución en parejas de una manera en que no lo son en el trabajo escrito."
+    },
+    "kakuro-in-the-classroom:37": {
+      "h": "e2d69447fedc2434",
+      "t": ":::mistake\nUsar Kakuro solo como recompensa para los que terminan rápido. Los estudiantes que más se benefician de la práctica del razonamiento sistemático suelen ser los que terminan el otro trabajo lentamente. Rota la actividad en toda la clase en lugar de reservarla para los rápidos.\n:::"
+    },
+    "kakuro-in-the-classroom:38": {
+      "h": "55ccf82524caee76",
+      "t": "## Problemas comunes en el aula"
+    },
+    "kakuro-in-the-classroom:39": {
+      "h": "18428204ea8c05bc",
+      "t": "**«Estoy atascado».** Responde con una pregunta en lugar de un dígito: «¿en qué secuencia está esa celda y qué dígitos podría usar esa secuencia?» Nueve de cada diez veces, el estudiante encuentra el movimiento."
+    },
+    "kakuro-in-the-classroom:40": {
+      "h": "fee80aafe27211d2",
+      "t": "**Estudiantes que llenan celdas adivinando.** Redirige explícitamente a las combinaciones. Pregunta qué totales podría tener la secuencia."
+    },
+    "kakuro-in-the-classroom:41": {
+      "h": "3e7822204e859b3c",
+      "t": "**Niveles mixtos en una sola aula.** Usa el conjunto de tres cuadrículas. Los que terminan rápido suben de nivel; los estudiantes con dificultades no están visiblemente atrasados."
+    },
+    "kakuro-in-the-classroom:42": {
+      "h": "6df9214fcc6a38e3",
+      "t": "**Presión de tiempo.** Kakuro no se comprime bien. Una cuadrícula interrumpida a la mitad es frustrante en lugar de instructiva, por lo que dimensiona el rompecabezas al tiempo disponible en lugar de al revés."
+    },
+    "kakuro-in-the-classroom:43": {
+      "h": "f4adb04167a3caeb",
+      "t": "## Materiales que necesitarás"
+    },
+    "kakuro-in-the-classroom:44": {
+      "h": "8211f6897dbae2ae",
+      "t": "Imprime cuadrículas de 22–26 mm por celda. Cualquier cosa más pequeña produce errores de transcripción que oscurecen el razonamiento. Lápiz, no bolígrafo: borrar es parte del proceso."
+    },
+    "kakuro-in-the-classroom:45": {
+      "h": "44d6566d48f5af3a",
+      "t": "Una referencia de combinaciones visible ayuda al principio. Una tabla proyectada funciona mejor que la memorización para las primeras sesiones."
+    },
+    "kakuro-in-the-classroom:46": {
+      "h": "9cb263b2c4d890a4",
+      "t": "## Adecuación por edad y currículo"
+    },
+    "kakuro-in-the-classroom:47": {
+      "h": "368d86399dbdcb5d",
+      "t": "El punto óptimo es aproximadamente entre las edades de 9 y 13 años, donde la adición es fluida pero el razonamiento algebraico aún está en desarrollo. El sistema de restricciones y eliminaciones de Kakuro es un precursor concreto útil para ese razonamiento."
+    },
+    "kakuro-in-the-classroom:48": {
+      "h": "4dbf18776b7dfa93",
+      "t": "## Qué llevarse"
+    },
+    "kakuro-in-the-classroom:49": {
+      "h": "91d0c880f92e21e6",
+      "t": "Kakuro funciona mejor como un elemento recurrente de diez minutos — un calentamiento, una actividad de rotación, una caza de errores — en lugar de como el contenido principal de una lección. Restringe el rango de dígitos antes de aumentar el tamaño de la cuadrícula, y evalúa el razonamiento en lugar de la respuesta."
+    },
+    "kakuro-in-the-classroom:50": {
+      "h": "e000d4af135e5656",
+      "t": "La [guía para niños](/learn/kakuro-for-kids) cubre la introducción adecuada a la edad y la [guía imprimible](/learn/printable-kakuro-puzzles) cubre el dimensionamiento para impresión en grupo. Si quieres una cuadrícula para una demostración, el [Kakuro Solver gratuito](/kakuro-combinations) generará el razonamiento paso a paso que puedes mostrar a una clase, y el [asistente de combinaciones](/kakuro-combinations) hace visible la aritmética.\n## Un plan de lección que cabe en diez minutos"
+    },
+    "kakuro-in-the-classroom:51": {
+      "h": "3aecc22f50dff23a",
+      "t": "**0 a 1 min:** proyecta una secuencia de tres celdas impresa con 6. Toma una votación a mano alzada sobre los dígitos posibles. Establece la regla de no repetir."
+    },
+    "kakuro-in-the-classroom:52": {
+      "h": "9195773780295fbb",
+      "t": "**1 a 3 min:** proyecta una cuadrícula de 4×4 con dígitos de 1 a 5 y dos secuencias resueltas. Pide la siguiente celda forzada. Toma dos respuestas y pide a cada estudiante que justifique la suya."
+    },
+    "kakuro-in-the-classroom:53": {
+      "h": "7cda285a4fdc64a5",
+      "t": "**3 a 9 min:** resolución individual. Circula y haz preguntas en lugar de dar dígitos."
+    },
+    "kakuro-in-the-classroom:54": {
+      "h": "f8382add448e3bd3",
+      "t": "**9 a 10 min:** un estudiante explica una deducción. La explicación, no la respuesta, es la evaluación."
+    },
+    "kakuro-in-the-classroom:55": {
+      "h": "9443b9b67e680c4f",
+      "t": "### Por qué la justificación importa"
+    },
+    "kakuro-in-the-classroom:56": {
+      "h": "5bbbf8585f1c22b4",
+      "t": "Dos estudiantes pueden llegar al mismo dígito correcto, uno por razonamiento y otro por adivinanza. La única manera de distinguirlos es preguntar por qué. Esa es una pregunta de cinco segundos y la parte de mayor valor de la lección."
+    },
+    "kakuro-in-the-classroom:57": {
+      "h": "1226eaf71ce38b61",
+      "t": ":::tip\nPregunta qué NO puede ser antes de preguntar qué es. La eliminación es más fácil de articular y es el razonamiento que el rompecabezas recompensa.\n:::"
+    },
+    "kakuro-in-the-classroom:58": {
+      "h": "48e093bac1d33fe0",
+      "t": ":::mistake\nUsar Kakuro solo como relleno para los que terminan temprano. Los estudiantes que más se benefician de la práctica del razonamiento sistemático suelen ser los que terminan el otro trabajo lentamente.\n:::\n### Una nota sobre el tiempo y la frustración"
+    },
+    "kakuro-in-the-classroom:59": {
+      "h": "7f3fb645e92d6d4d",
+      "t": "Kakuro no se comprime bien. Una cuadrícula interrumpida a la mitad es frustrante en lugar de instructiva, por lo que dimensiona el rompecabezas al tiempo disponible en lugar de estirar el tiempo para que quepa el rompecabezas."
+    },
+    "kakuro-in-the-classroom:60": {
+      "h": "99635f7532692312",
+      "t": "Una cuadrícula de 4×4 que termina en ocho minutos enseña más que una de 7×7 abandonada a los doce minutos. Elige la cuadrícula más pequeña."
+    },
+    "kakuro-in-the-classroom:61": {
+      "h": "e3e12458916e701a",
+      "t": "¿Qué habilidades matemáticas refuerza Kakuro?"
+    },
+    "kakuro-in-the-classroom:62": {
+      "h": "d48c7c5bfff0f98d",
+      "t": "Sumas numéricas, conmutatividad, listado sistemático de posibilidades y el hábito de verificar un resultado en lugar de asumirlo."
+    },
+    "kakuro-in-the-classroom:63": {
+      "h": "e36792e911797689",
+      "t": "Kakuro para niños"
+    },
+    "kakuro-in-the-classroom:64": {
+      "h": "06b2ef8921d570a0",
+      "t": "rompecabezas de Kakuro imprimibles"
+    },
+    "kakuro-in-the-classroom:65": {
+      "h": "a097c926b7fa1e3b",
+      "t": "Reglas de Kakuro"
+    },
+    "kakuro-intersection-technique:0": {
+      "h": "2a23bdada1f72dfc",
+      "t": "Lógica de intersección: combinar candidatos de horizontal y vertical"
+    },
+    "kakuro-intersection-technique:1": {
+      "h": "d0b8d1466bc046f4",
+      "t": "Cada celda blanca se encuentra en la intersección de dos series. Intersectar sus conjuntos de candidatos es la operación más productiva en Kakuro; aquí te explicamos cómo hacerlo mentalmente."
+    },
+    "kakuro-intersection-technique:2": {
+      "h": "eb3c60168f6375a4",
+      "t": "Lógica de intersección en Kakuro: cruzar candidatos"
+    },
+    "kakuro-intersection-technique:3": {
+      "h": "064e757fcb6e65f2",
+      "t": "Lógica de intersección en Kakuro: intersecta los conjuntos de candidatos de horizontal y vertical en una intersección, prioriza las series cortas y elimina varios dígitos a la vez."
+    },
+    "kakuro-intersection-technique:4": {
+      "h": "60497fe196f7126c",
+      "t": "Cada celda blanca se encuentra en la intersección de dos series. Intersectar sus conjuntos de candidatos es la operación más productiva en Kakuro, y es lo que distingue a los resolutores cómodos de los que luchan."
+    },
+    "kakuro-intersection-technique:5": {
+      "h": "f393346ae4411e84",
+      "t": "Aquí tienes la operación, por qué funciona tan bien y cómo priorizar qué intersecciones revisar."
+    },
+    "kakuro-intersection-technique:6": {
+      "h": "17c10c8cf86e1b5a",
+      "t": "## La operación"
+    },
+    "kakuro-intersection-technique:7": {
+      "h": "070ae24b35b6836b",
+      "t": "Para una celda que forma parte de una serie horizontal y una serie vertical:"
+    },
+    "kakuro-intersection-technique:8": {
+      "h": "3d77e9abd1125b01",
+      "t": "1. Determina el conjunto de dígitos que podrían aparecer en cualquier parte de la serie horizontal.\n2. Haz lo mismo para la serie vertical.\n3. Los candidatos de la celda son la intersección."
+    },
+    "kakuro-intersection-technique:9": {
+      "h": "633ee88897e29690",
+      "t": "Si la intersección tiene un solo dígito, colócalo. Si tiene dos, has eliminado todo lo demás, lo cual a menudo vale tanto."
+    },
+    "kakuro-intersection-technique:10": {
+      "h": "b63c1d4fb732d575",
+      "t": "## Por qué es tan efectivo"
+    },
+    "kakuro-intersection-technique:11": {
+      "h": "f35f1f90b8f3d41f",
+      "t": "Las dos series son restricciones independientes. Las restricciones independientes se intersectan multiplicativamente: dos series con seis candidatos cada una no dan doce posibilidades, dan la superposición, que frecuentemente es de dos o tres."
+    },
+    "kakuro-intersection-technique:12": {
+      "h": "daedbe79116a80a8",
+      "t": "Por eso las intersecciones cortas son tan poderosas. Una serie de dos celdas (cuatro a seis dígitos candidatos) que cruza con una serie de tres celdas (cuatro a ocho) suele superponerse en tres o cuatro dígitos. Dos series cortas que se cruzan pueden superponerse en uno."
+    },
+    "kakuro-intersection-technique:13": {
+      "h": "d3fcfbf48a2a3fe9",
+      "t": "## Un ejemplo resuelto, incluyendo un fallo"
+    },
+    "kakuro-intersection-technique:14": {
+      "h": "f2441b4d976911ab",
+      "t": "Una celda cruza:"
+    },
+    "kakuro-intersection-technique:15": {
+      "h": "3bc2a6d1f71232f6",
+      "t": "- **Horizontal:** cuatro celdas con total 30. Único: 6, 7, 8, 9.\n- **Vertical:** tres celdas con total 7. Único: 1, 2, 4."
+    },
+    "kakuro-intersection-technique:16": {
+      "h": "c88ee27cf45a5f93",
+      "t": "Intersección: vacía."
+    },
+    "kakuro-intersection-technique:17": {
+      "h": "88232bf87538f4e4",
+      "t": "Eso no es una celda difícil, es una contradicción. La cuadrícula tal como se introdujo no se puede resolver. Este es exactamente el tipo de error que un solver de validación detecta antes de buscar, y por eso revisar la entrada de tus pistas es más importante que revisar tus dígitos."
+    },
+    "kakuro-intersection-technique:18": {
+      "h": "0e5cbd67256811f6",
+      "t": "Ahora una versión válida:"
+    },
+    "kakuro-intersection-technique:19": {
+      "h": "ffaf74d1b6138c7a",
+      "t": "- **Horizontal:** cuatro celdas con total 11. Único: 1, 2, 3, 5.\n- **Vertical:** dos celdas con total 5. Ya sea 1,4 o 2,3, por lo que los candidatos son 1, 2, 3, 4.\n- **Intersección:** {1, 2, 3}. La celda no puede ser 4 ni 5."
+    },
+    "kakuro-intersection-technique:20": {
+      "h": "b49e869af8e3c4de",
+      "t": "Eso son dos dígitos eliminados en un solo paso. Añade un segundo hecho, digamos que la otra celda de la serie vertical ya es 1, y la serie vertical debe ser 1,4, por lo que sus candidatos se vuelven {1,4}. Intersecta con {1,2,3,5} y la celda es 1. Colocada."
+    },
+    "kakuro-intersection-technique:21": {
+      "h": "67b3e9a863a79fef",
+      "t": "### El orden que importa"
+    },
+    "kakuro-intersection-technique:22": {
+      "h": "4bf7b86c352b4131",
+      "t": "Aplica las exclusiones primero, luego intersecta. Hacerlo al revés desperdicia esfuerzo porque estás intersectando con conjuntos que de todos modos están a punto de volverse más pequeños."
+    },
+    "kakuro-intersection-technique:23": {
+      "h": "e228c5d51cd9710d",
+      "t": ":::tip\nIntersecta en orden de prioridad: elige intersecciones donde al menos una serie sea única primero, luego donde una serie tenga solo dos combinaciones, y luego todo lo demás. Salta las intersecciones largo-largo hasta el final, rara vez dan frutos al principio.\n:::"
+    },
+    "kakuro-intersection-technique:24": {
+      "h": "7e7c27ac885e2a90",
+      "t": "## Cómo escanear sin calcular todo"
+    },
+    "kakuro-intersection-technique:25": {
+      "h": "a9394ee4126b5dc7",
+      "t": "No deberías intentar la intersección para las 81 celdas. En su lugar, trabaja desde las series que ya entiendes."
+    },
+    "kakuro-intersection-technique:26": {
+      "h": "8fa31ce13d936491",
+      "t": "Si acabas de reconocer que una serie es única 1,2,4, mira cada celda de esa serie y pregunta qué permite su serie perpendicular. Tres celdas, tres intersecciones rápidas, y a menudo una se coloca."
+    },
+    "kakuro-intersection-technique:27": {
+      "h": "2b3e891ea693b443",
+      "t": "Eso es mucho más rápido que escanear celdas en orden de lectura, porque empiezas desde una serie que ya has caracterizado."
+    },
+    "kakuro-intersection-technique:28": {
+      "h": "80935524778d2eed",
+      "t": "## Cuando la intersección no te da nada"
+    },
+    "kakuro-intersection-technique:29": {
+      "h": "7f031d5f7f4091d3",
+      "t": "Si la intersección está vacía, o bien la cuadrícula es contradictoria o tu transcripción está mal. Revisa los totales de las pistas involucradas antes de asumir un puzzle difícil."
+    },
+    "kakuro-intersection-technique:30": {
+      "h": "dd9fc85025c258ee",
+      "t": "Si la intersección es todo, sin ninguna reducción, ambas series están sin restricciones y deberías moverte a otro lugar. Eso suele significar que la región necesita información de otra parte de la cuadrícula."
+    },
+    "kakuro-intersection-technique:31": {
+      "h": "b815673fdda8015e",
+      "t": ":::mistake\nQuedarse en una intersección improductiva e intentar más duro es el mayor desperdicio de tiempo en Kakuro. Si dos series largas se intersectan sin reducción, esa celda no se resolverá hasta que algo cambie en otro lugar. Sigue adelante y vuelve después.\n:::"
+    },
+    "kakuro-intersection-technique:32": {
+      "h": "5d583596b63fe9ab",
+      "t": "## La lección más amplia"
+    },
+    "kakuro-intersection-technique:33": {
+      "h": "c2f7f4b6ea8a6ef5",
+      "t": "Kakuro no se trata realmente de dígitos. Se trata de la intersección de restricciones. Los totales de las pistas son una forma compacta de codificar conjuntos de restricciones, y una resolución es una secuencia de intersecciones que se estrechan hasta que todo está determinado."
+    },
+    "kakuro-intersection-technique:34": {
+      "h": "ea846898e20b7a0c",
+      "t": "Una vez que ese marco mental encaja, la escalera de técnicas deja de sentirse arbitraria: cada técnica es una forma de hacer los conjuntos de candidatos más pequeños para que las intersecciones puedan hacer su trabajo."
+    },
+    "kakuro-intersection-technique:35": {
+      "h": "4dbf18776b7dfa93",
+      "t": "## Qué llevarse"
+    },
+    "kakuro-intersection-technique:36": {
+      "h": "2504fc01bdca6448",
+      "t": "La intersección es la técnica de mayor rendimiento en Kakuro. Calcula los conjuntos de candidatos de ambas series, intersecta y prioriza intersecciones donde al menos una serie sea corta o cercana a un extremo."
+    },
+    "kakuro-intersection-technique:37": {
+      "h": "d95258407d81dc35",
+      "t": "La [guía de técnicas](/kakuro-techniques) muestra dónde se ubica la intersección en la escalera completa, el [asistente de combinaciones](/kakuro-combinations) te da los conjuntos de candidatos para cualquier serie al instante, y el [Kakuro Solver gratuito](/kakuro-combinations) te mostrará intersecciones aplicadas paso a paso en tu propia cuadrícula.\n### Intersección usando dígitos ya colocados"
+    },
+    "kakuro-intersection-technique:38": {
+      "h": "7a21fe0ec70d23a2",
+      "t": "Una celda cruza una serie horizontal de cuatro celdas con total 11, única 1, 2, 3 y 5, y una serie vertical de tres celdas con total 15 con ocho combinaciones y candidatos del 1 al 9."
+    },
+    "kakuro-intersection-technique:39": {
+      "h": "8034e9d18eb1b7ba",
+      "t": "Una intersección cruda elimina solo cuatro dígitos, lo cual no es útil."
+    },
+    "kakuro-intersection-technique:40": {
+      "h": "32bac1b7f2da0869",
+      "t": "Pero si la serie vertical de tres celdas con total 15 ya contiene un 1 y un 3 en sus otras celdas, aún necesita un 2 y un 5. La celda compartida puede ser 2 o 5, que son dos candidatos de lo que parecía ocho."
+    },
+    "kakuro-intersection-technique:41": {
+      "h": "65c635f62b563696",
+      "t": "La lección: recalcula los candidatos de una serie después de tener en cuenta los dígitos colocados. La intersección es tan precisa como los conjuntos que le proporciones."
+    },
+    "kakuro-intersection-technique:42": {
+      "h": "826cce21bb9cdea3",
+      "t": ":::tip\nAntes de intersectar, escribe lo que cada serie aún necesita, es decir, su conjunto de combinaciones menos los dígitos ya colocados. Dos conjuntos de requisitos restantes se intersectan mucho más afiladamente.\n:::"
+    },
+    "kakuro-intersection-technique:43": {
+      "h": "4223c09a799b5ea7",
+      "t": ":::mistake\nIntersectar dos series largas sin restricciones y concluir que la celda es indecidible. Puede ser indecidible ahora pero resoluble más tarde, así que sigue adelante en lugar de insistir.\n:::\n### Practicar la intersección deliberadamente"
+    },
+    "kakuro-intersection-technique:44": {
+      "h": "fb25681ab49b7323",
+      "t": "Elige una cuadrícula que ya hayas resuelto y recórrela buscando solo intersecciones donde al menos una serie sea corta. Para cada una, calcula la intersección antes de verificar lo que hizo el solver."
+    },
+    "kakuro-intersection-technique:45": {
+      "h": "723a0dcf856416c2",
+      "t": "Diez minutos de ese ejercicio enseñan más que una semana de resolver sin prestar atención a las intersecciones. Es lo más parecido a un ejercicio de práctica que tiene Kakuro."
+    },
+    "kakuro-intersection-technique:46": {
+      "h": "e0b827969c1e0e75",
+      "t": "### Intersección después de una cascada"
+    },
+    "kakuro-intersection-technique:47": {
+      "h": "345bac237e2a8d39",
+      "t": "El momento más productivo para intersectar es inmediatamente después de que una colocación haya aterrizado, porque ambas series que cruzan esa celda acaban de volverse más restringidas."
+    },
+    "kakuro-intersection-technique:48": {
+      "h": "741ca88f906959c9",
+      "t": "Digamos que colocas un 3 en una celda que pertenece a una serie horizontal de cuatro celdas con total 11 y una serie vertical de tres celdas con total 15. Ambas series han perdido el dígito 3 y ambas han ganado información sobre lo que queda. Cada otra celda en esas dos series ahora tiene un conjunto de candidatos más afilado."
+    },
+    "kakuro-intersection-technique:49": {
+      "h": "e68dbea5f0f0df1c",
+      "t": "Así que antes de seguir adelante, mira las otras celdas en esas dos series e intersecta cada una contra su serie perpendicular. En una cuadrícula ocupada, esto típicamente produce una o dos nuevas colocaciones, que a su vez afilan a sus vecinas."
+    },
+    "kakuro-intersection-technique:50": {
+      "h": "285e0c4b8d7bfd3c",
+      "t": "Esa es la cascada, y la intersección es su motor. Los resolutores que colocan un dígito y luego buscan una nueva región están dejando la cascada sin usar."
+    },
+    "kakuro-intersection-technique:51": {
+      "h": "9e9e7689177921ea",
+      "t": "### Cuándo dejar de seguir una cascada"
+    },
+    "kakuro-intersection-technique:52": {
+      "h": "7610051d42f66f67",
+      "t": "Síguela hasta que dos intersecciones consecutivas no produzcan nada. Ese es el final natural de una cascada, y continuar más allá es solo insistir con pasos extra."
+    },
+    "kakuro-intersection-technique:53": {
+      "h": "4e7743ad926b2164",
+      "t": "¿Con qué frecuencia ayuda la lógica de intersección?"
+    },
+    "kakuro-intersection-technique:54": {
+      "h": "ec1a9593b266bb1e",
+      "t": "En la mayoría de las cuadrículas de dificultad media, es responsable de la mayoría de las colocaciones. Dos series moderadamente restringidas a menudo se intersectan en un solo dígito."
+    },
+    "kakuro-intersection-technique:55": {
+      "h": "ed19b8680af5d095",
+      "t": "simples desnudos"
+    },
+    "kakuro-intersection-technique:56": {
+      "h": "ce9bf3d6654b4432",
+      "t": "simples ocultos"
+    },
+    "kakuro-intersection-technique:57": {
+      "h": "34c098edb95a8c2b",
+      "t": "cómo resolver Kakuro"
+    },
+    "kakuro-practice-guide:0": {
+      "h": "c7632ec94e739e24",
+      "t": "Un plan de práctica diaria de Kakuro que desarrolla habilidades reales"
+    },
+    "kakuro-practice-guide:1": {
+      "h": "fcfab22f09016cd7",
+      "t": "Veinte minutos al día son suficientes para pasar de principiante a resueltor confiado. Un plan de cuatro semanas con tamaños de cuadrícula específicos, objetivos de dificultad y qué revisar."
+    },
+    "kakuro-practice-guide:2": {
+      "h": "8106654d1428bcb2",
+      "t": "Un plan de práctica diaria de Kakuro que funciona"
+    },
+    "kakuro-practice-guide:3": {
+      "h": "d34db786f0f43c05",
+      "t": "Un plan de práctica diaria de Kakuro de cuatro semanas: tamaños de cuadrícula semana a semana, qué revisar después de cada resolución y cómo superar los estancamientos comunes."
+    },
+    "kakuro-practice-guide:4": {
+      "h": "bfc5d84b541ffccd",
+      "t": "Veinte minutos al día son suficientes para pasar de principiante dubitativo a resueltor confiado en aproximadamente un mes. La estructura importa más que el tiempo total."
+    },
+    "kakuro-practice-guide:5": {
+      "h": "ff0528e965489a97",
+      "t": "Aquí tienes un plan de cuatro semanas, qué revisar después de cada sesión y los estancamientos que encontrarás."
+    },
+    "kakuro-practice-guide:6": {
+      "h": "c595bd392638c4f7",
+      "t": "## Por qué lo diario supera a lo semanal"
+    },
+    "kakuro-practice-guide:7": {
+      "h": "73a299fd70984067",
+      "t": "La recuperación de combinaciones es el cuello de botella para la mayoría de los principiantes, y la recuperación mejora con la repetición espaciada en lugar del volumen."
+    },
+    "kakuro-practice-guide:8": {
+      "h": "efef7cbc6345c1e4",
+      "t": "Cuatro sesiones semanales de noventa minutos cada una producen una recuperación notablemente peor que veinte minutos diarios. El mecanismo es simple: vuelves a encontrar los mismos totales en más días separados, que es exactamente lo que construye la recuperación automática."
+    },
+    "kakuro-practice-guide:9": {
+      "h": "17ee6ea821827f17",
+      "t": "## El plan de cuatro semanas"
+    },
+    "kakuro-practice-guide:10": {
+      "h": "d9770531498b9a8e",
+      "t": "### Semana uno: 5×5 y 6×6, sin cronómetro"
+    },
+    "kakuro-practice-guide:11": {
+      "h": "2da5da469a6e2d71",
+      "t": "**Objetivo:** reconstruir el hábito de escanear en busca de combinaciones únicas antes que nada más."
+    },
+    "kakuro-practice-guide:12": {
+      "h": "7f270f315e815993",
+      "t": "- Dos cuadrículas al día, pequeñas.\n- Sin cronómetro.\n- Después de cada una, anota qué técnica resolvió la mayor cantidad de celdas."
+    },
+    "kakuro-practice-guide:13": {
+      "h": "767c9d75174f03d0",
+      "t": "El punto de la semana uno no es la velocidad. Es hacer que el barrido de únicas sea automático. Si terminas la semana y aún te encuentras empezando \"en algún lugar\", repítela."
+    },
+    "kakuro-practice-guide:14": {
+      "h": "41488282d6517673",
+      "t": "### Semana dos: 7×7, cronometraje ligero"
+    },
+    "kakuro-practice-guide:15": {
+      "h": "db5122a3fd15e904",
+      "t": "**Objetivo:** agregar únicas ocultas a tu escaneo."
+    },
+    "kakuro-practice-guide:16": {
+      "h": "3bd79ce246f68132",
+      "t": "- Dos cuadrículas al día, 7×7.\n- Anota el tiempo, pero no optimices para ello.\n- Cuando te atasques, detente e identifica qué técnica *habría* funcionado en lugar de mirar la solución inmediatamente."
+    },
+    "kakuro-practice-guide:17": {
+      "h": "08f14c497cc01814",
+      "t": "La semana dos es donde la mayoría de los resueltos hacen su mayor salto, porque las únicas ocultas desbloquean el medio de los acertijos que la semana uno no pudo terminar."
+    },
+    "kakuro-practice-guide:18": {
+      "h": "f2a173e5e1ff423c",
+      "t": "### Semana tres: 9×9, alternando fácil y medio"
+    },
+    "kakuro-practice-guide:19": {
+      "h": "17331de9c7c2d6c2",
+      "t": "**Objetivo:** construir intuición de intersección."
+    },
+    "kakuro-practice-guide:20": {
+      "h": "2343f059be19d844",
+      "t": "- Una cuadrícula al día, 9×9.\n- Alterna la dificultad para no estar siempre en el mismo modo.\n- En cuadrículas medias, anota cuántas colocaciones vinieron de la intersección."
+    },
+    "kakuro-practice-guide:21": {
+      "h": "9315c6cba55ac857",
+      "t": "### Semana cuatro: mixto, incluyendo una cuadrícula grande"
+    },
+    "kakuro-practice-guide:22": {
+      "h": "33890e8f05b0a328",
+      "t": "**Objetivo:** consolidar y probar la resistencia."
+    },
+    "kakuro-practice-guide:23": {
+      "h": "9d1cc5f2120e71fd",
+      "t": "- 9×9 en días laborables, una 11×11 o mayor en el fin de semana.\n- Cronometra solo las cuadrículas de días laborables."
+    },
+    "kakuro-practice-guide:24": {
+      "h": "82b1edbedca56ee3",
+      "t": "La cuadrícula grande no se trata de dificultad; se trata de descubrir si tu disciplina de notación se mantiene."
+    },
+    "kakuro-practice-guide:25": {
+      "h": "cdf04b87cb24fab5",
+      "t": ":::tip\nDos cuadrículas al día es el límite. Un plan que requiere cuatro cuadrículas se abandona en la semana dos; un plan que requiere dos sobrevive. La finalización importa mucho más que el volumen.\n:::"
+    },
+    "kakuro-practice-guide:26": {
+      "h": "852ab15f3b0fec2d",
+      "t": "## Qué revisar después de cada sesión"
+    },
+    "kakuro-practice-guide:27": {
+      "h": "7d00eec2b4359e7b",
+      "t": "Una pregunta vale más que la propia resolución:"
+    },
+    "kakuro-practice-guide:28": {
+      "h": "b0c6a38c33b409b5",
+      "t": "**\"¿Dónde me atascué por primera vez y qué técnica me habría desatascado?\"**"
+    },
+    "kakuro-practice-guide:29": {
+      "h": "f6010f2fc38f41f5",
+      "t": "Comprobar un registro de pasos contra tu propio intento responde a esto con precisión. Puedes ver si te perdiste una combinación única, una única oculta o una intersección, y ese patrón, repetido a lo largo de las sesiones, te dice exactamente qué practicar."
+    },
+    "kakuro-practice-guide:30": {
+      "h": "bb74591d8f9787a1",
+      "t": "La mayoría de los resueltos descubren que tienen un punto ciego específico en lugar de una debilidad general. Encontrarlo vale más que otros diez acertijos."
+    },
+    "kakuro-practice-guide:31": {
+      "h": "fbb74173f4632bef",
+      "t": "## Un ejemplo de revisión trabajado"
+    },
+    "kakuro-practice-guide:32": {
+      "h": "ddcd997069af98ec",
+      "t": "Gastas once minutos en un 9×9 y te atascas con seis celdas vacías."
+    },
+    "kakuro-practice-guide:33": {
+      "h": "51ebbaed4f77df13",
+      "t": "Mirando el registro de pasos, encuentras que el siguiente movimiento del resueltor fue una única oculta en una secuencia de tres celdas con una celda vacía, un dígito que no encajaba en ningún otro lugar."
+    },
+    "kakuro-practice-guide:34": {
+      "h": "6819d11e8625cc50",
+      "t": "Habías estado escaneando celdas en busca de únicas desnudas. El punto ciego son \"únicas ocultas en secuencias casi completas\"."
+    },
+    "kakuro-practice-guide:35": {
+      "h": "78d3e6b0fe70076b",
+      "t": "Ese es un hallazgo específico y accionable. Tus próximas tres sesiones deberían implicar revisar deliberadamente cada secuencia casi completa antes de tocar cualquier celda."
+    },
+    "kakuro-practice-guide:36": {
+      "h": "7772496d7e209ccf",
+      "t": ":::mistake\nRevisar mirando la solución en lugar del razonamiento. Ver la cuadrícula terminada no te dice nada sobre por qué te atascaste. El registro de pasos te dice exactamente qué técnica te faltaba en el momento exacto.\n:::"
+    },
+    "kakuro-practice-guide:37": {
+      "h": "d5975d14cc1accd9",
+      "t": "## Estancamientos comunes"
+    },
+    "kakuro-practice-guide:38": {
+      "h": "a2680f8b5b706229",
+      "t": "**Estancamiento uno: puedes terminar cuadrículas fáciles pero no medias.** Casi siempre son únicas ocultas. Practica escanear secuencias en lugar de celdas."
+    },
+    "kakuro-practice-guide:39": {
+      "h": "9293b0f4302bf743",
+      "t": "**Estancamiento dos: puedes terminar medias pero lentamente.** Casi siempre es el orden de escaneo. Practica el hábito de barrido primero y deja de desgastar regiones estancadas."
+    },
+    "kakuro-practice-guide:40": {
+      "h": "07de80fad4354bad",
+      "t": "**Estancamiento tres: puedes terminar medias pero no difíciles.** Usualmente es la disciplina de intersección, específicamente, no priorizar cruces cortos sobre largos."
+    },
+    "kakuro-practice-guide:41": {
+      "h": "e19c675f8b07a2e0",
+      "t": "**Estancamiento cuatro: las cuadrículas grandes toman una eternidad.** Notación. Empieza a escribir candidatos en cualquier cosa mayor que 9×9."
+    },
+    "kakuro-practice-guide:42": {
+      "h": "100a54401a9b8a3b",
+      "t": "## Construir un hábito que sobrevive"
+    },
+    "kakuro-practice-guide:43": {
+      "h": "1d59c4c155d1fa1e",
+      "t": "El modo de fallo para los planes de práctica es la ambición. Un plan que requiere cuarenta minutos diarios se abandona en la semana dos."
+    },
+    "kakuro-practice-guide:44": {
+      "h": "c7832411c733ac34",
+      "t": "Tres restricciones que ayudan:"
+    },
+    "kakuro-practice-guide:45": {
+      "h": "74e0783cfff5c9de",
+      "t": "- **Mismo tiempo a diario.** La formación de hábitos supera a la motivación.\n- **Máximo dos cuadrículas.** La finalización importa más que el volumen.\n- **Detente mientras aún sea agradable.** Terminar frustrado te entrena para evitar la actividad."
+    },
+    "kakuro-practice-guide:46": {
+      "h": "93a3ea829cacf49f",
+      "t": "## Después del primer mes"
+    },
+    "kakuro-practice-guide:47": {
+      "h": "4d9144bb05aba07d",
+      "t": "Una vez que el plan de cuatro semanas está completo, la estructura útil cambia. En lugar de un plan fijo, trabaja en una debilidad a la vez:"
+    },
+    "kakuro-practice-guide:48": {
+      "h": "1dc8c9eb31ef6a71",
+      "t": "- Una semana de cuadrículas grandes para mejorar la contabilidad\n- Una semana de acertijos difíciles para practicar cadenas de contradicción\n- Una semana de carreras de velocidad en cuadrículas fáciles para afilar el escaneo"
+    },
+    "kakuro-practice-guide:49": {
+      "h": "07e087e4523dc202",
+      "t": "La rotación supera al desgaste de la misma dificultad, porque cada modo ejercita una parte diferente de la habilidad."
+    },
+    "kakuro-practice-guide:50": {
+      "h": "4dbf18776b7dfa93",
+      "t": "## Qué llevarse"
+    },
+    "kakuro-practice-guide:51": {
+      "h": "471dc592b4f8b174",
+      "t": "Las sesiones diarias cortas superan a las semanales largas. Empieza sin cronómetro, agrega únicas ocultas en la semana dos, construye intuición de intersección en la semana tres y prueba la resistencia en la semana cuatro. Revisa el paso donde te atascaste, no la respuesta."
+    },
+    "kakuro-practice-guide:52": {
+      "h": "f1d247893d01c77a",
+      "t": "El [resueltor de Kakuro gratuito](/kakuro-combinations) está diseñado exactamente para este tipo de revisión, cada paso está etiquetado con su técnica, por lo que la respuesta a \"¿qué debería haber visto?\" siempre está disponible. El [asistente de combinaciones](/kakuro-combinations) cubre el lado de la recuperación, que es lo que realmente entrenan las primeras dos semanas.\n## Qué hacer cuando te estancas"
+    },
+    "kakuro-practice-guide:53": {
+      "h": "fa829497b99678e9",
+      "t": "Cada resueltor llega a un punto donde más acertijos dejan de producir mejora. La solución casi nunca son más acertijos; es un tipo diferente de acertijo."
+    },
+    "kakuro-practice-guide:54": {
+      "h": "ade6403360d2252c",
+      "t": "**Diagnostica primero.** Toma una cuadrícula que no pudiste terminar y recorre la solución paso a paso. Identifica el movimiento exacto que te habría desatascado y nombra la técnica. Ese único punto de datos te dice qué practicar."
+    },
+    "kakuro-practice-guide:55": {
+      "h": "4e25b23f43a925ac",
+      "t": "**Luego especialízate durante una semana.** ¿Te perdiste una única oculta? Gasta una semana escaneando primero secuencias casi completas. ¿Te perdiste una intersección? Prioriza cruces cortos. ¿Te quedaste sin contabilidad? Pasa a 11×11 con notación estricta."
+    },
+    "kakuro-practice-guide:56": {
+      "h": "bde18707b73ff81d",
+      "t": "**Luego vuelve a la práctica mixta.** La especialización rompe un estancamiento; no es para uso permanente."
+    },
+    "kakuro-practice-guide:57": {
+      "h": "3620a2d4ef5212c9",
+      "t": "### Una línea de tiempo realista"
+    },
+    "kakuro-practice-guide:58": {
+      "h": "302b7e4dc33adb74",
+      "t": "La mayoría de los resueltos pasan de terminar cuadrículas fáciles a terminar medias en tres a cuatro semanas de sesiones diarias de veinte minutos. De media a difícil suele tomar de dos a tres meses, porque necesita disciplina de ramas en lugar de una nueva técnica."
+    },
+    "kakuro-practice-guide:59": {
+      "h": "089d0158b552a870",
+      "t": ":::tip\nPractica en el límite de tu capacidad. Veinte cuadrículas fáciles a la semana te mejorarán menos que cinco medias. La incomodidad es donde ocurre el aprendizaje.\n:::"
+    },
+    "kakuro-practice-guide:60": {
+      "h": "6e91f6bb50f02166",
+      "t": ":::mistake\nPracticar solo la dificultad que disfrutas. Las cuadrículas fáciles se resuelven limpiamente y esa es exactamente la razón por la que dejan de enseñarte algo después de unas pocas semanas.\n:::\n### Cómo se siente una buena sesión"
+    },
+    "kakuro-practice-guide:61": {
+      "h": "450ac3b037fee165",
+      "t": "Una sesión útil te deja ligeramente cansado y ligeramente más claro sobre una cosa específica. Si terminas y no puedes decir qué aprendiste, la sesión fue práctica sin retroalimentación, y no se acumulará."
+    },
+    "kakuro-practice-guide:62": {
+      "h": "dd192c9c3be51db8",
+      "t": "Por eso el paso de revisión importa más que la resolución. Veinte minutos de resolución más dos minutos de revisión superan a veintidós minutos de resolución, cada vez."
+    },
+    "kakuro-practice-guide:63": {
+      "h": "01c903f3f32ab488",
+      "t": "¿Con qué frecuencia debo practicar Kakuro?"
+    },
+    "kakuro-practice-guide:64": {
+      "h": "9050275c4d2935fa",
+      "t": "Las sesiones diarias cortas superan a las semanales largas. Quince a veinte minutos al día retienen la recuperación de combinaciones mucho mejor que una maratón ocasional."
+    },
+    "kakuro-practice-guide:65": {
+      "h": "fe3b88af086006ce",
+      "t": "el acertijo diario de Kakuro"
+    },
+    "kakuro-practice-guide:66": {
+      "h": "d13c0dff43cbf019",
+      "t": "consejos de velocidad para Kakuro"
+    },
+    "kakuro-practice-guide:67": {
+      "h": "34c098edb95a8c2b",
+      "t": "cómo resolver Kakuro"
+    },
+    "five-cell-combinations:0": {
+      "h": "9fc52819d547ccb1",
+      "t": "Combinaciones de cinco celdas en Kakuro y cuándo importan"
+    },
+    "five-cell-combinations:1": {
+      "h": "030c6ba1b82f5069",
+      "t": "Sumas de cinco celdas de 15 a 35, por qué rara vez fuerzan dígitos por sí solas y cómo combinarlas con secuencias cortas para avanzar."
+    },
+    "five-cell-combinations:2": {
+      "h": "03205fb3e8f28084",
+      "t": "Combinaciones de cinco celdas en Kakuro y cómo usarlas"
+    },
+    "five-cell-combinations:3": {
+      "h": "8714598686e6d8a1",
+      "t": "Explicación de las combinaciones de cinco celdas en Kakuro: por qué la resta supera a la enumeración, cómo probar un solo dígito y dónde las secuencias largas realmente dan resultados."
+    },
+    "five-cell-combinations:4": {
+      "h": "e53ead96447752f4",
+      "t": "Las secuencias de cinco celdas parecen intimidantes y suelen ser más fáciles de manejar de lo que parecen. El truco es dejar de pensar en combinaciones y empezar a pensar en a cuánto deben sumar las celdas restantes."
+    },
+    "five-cell-combinations:5": {
+      "h": "71aab043b84603a3",
+      "t": "Aquí tienes el rango completo, por qué las cuentas se comportan de esa manera y la única técnica que hace que las secuencias largas sean manejables."
+    },
+    "five-cell-combinations:6": {
+      "h": "420491ea5e094e5f",
+      "t": "## La tabla de cinco celdas"
+    },
+    "five-cell-combinations:7": {
+      "h": "d7c8857e6df6f754",
+      "t": "| Total | Cantidad | Total | Cantidad |\n|-------|-------|-------|-------|\n| 15 | 1 | 25 | 12 |\n| 16 | 1 | 26 | 13 |\n| 17 | 2 | 27 | 12 |\n| 18 | 3 | 28 | 10 |\n| 19 | 5 | 29 | 8 |\n| 20 | 7 | 30 | 6 |\n| 21 | 9 | 31 | 4 |\n| 22 | 10 | 32 | 3 |\n| 23 | 11 | 33 | 2 |\n| 24 | 12 | 34 | 1 |\n|  |  | 35 | 1 |"
+    },
+    "five-cell-combinations:8": {
+      "h": "33191134635763e0",
+      "t": "## Por qué las secuencias largas están más restringidas de lo que parecen"
+    },
+    "five-cell-combinations:9": {
+      "h": "a6f862dcb6b81068",
+      "t": "Con cinco celdas solo hay 21 totales posibles, y la cantidad sube hasta un pico de trece en 26 antes de caer de nuevo. Compara eso con dos celdas, donde hay quince totales, y recuerda que una secuencia de cinco celdas toca cinco secuencias perpendiculares diferentes en las intersecciones."
+    },
+    "five-cell-combinations:10": {
+      "h": "ce402e96f79786b3",
+      "t": "Ese es el punto clave. Una secuencia larga te da menos información por celda, pero *interactúa* con más partes de la cuadrícula. Incluso una exclusión débil en cinco intersecciones diferentes se acumula en progreso."
+    },
+    "five-cell-combinations:11": {
+      "h": "0a5c0bf5a36470ac",
+      "t": "El otro hecho contraintuitivo: las secuencias de cinco celdas suelen ser el mejor lugar para encontrar exclusiones en una cuadrícula ocupada, precisamente porque su rango de dígitos está estrechamente acotado por la necesidad de usar cinco dígitos distintos."
+    },
+    "five-cell-combinations:12": {
+      "h": "97430a9744f51280",
+      "t": "## La técnica de la resta, en detalle"
+    },
+    "five-cell-combinations:13": {
+      "h": "2bb7920d76c8d6af",
+      "t": "Este es el único método que necesitas para secuencias de cinco celdas o más. No enumeres."
+    },
+    "five-cell-combinations:14": {
+      "h": "c740afb5c914b9e8",
+      "t": "**Paso uno: suma lo que ya está colocado.** Supongamos que una secuencia de cinco celdas con un total de 22 tiene tres celdas llenas con 7, 5 y 9. Eso es 21."
+    },
+    "five-cell-combinations:15": {
+      "h": "154a6fbb9477bffc",
+      "t": "**Paso dos: encuentra el resto.** 22 − 21 = 1. Las dos celdas restantes deben sumar 1."
+    },
+    "five-cell-combinations:16": {
+      "h": "358bc9f4dd0ec74b",
+      "t": "**Paso tres: verificación de sentido común.** Dos dígitos positivos distintos no pueden sumar 1. El mínimo es 1+2 = 3. Entonces algo está mal, y lo has detectado en cinco segundos en lugar de diez minutos."
+    },
+    "five-cell-combinations:17": {
+      "h": "157d7f92d0218be3",
+      "t": "Ahora una versión realista. Una secuencia de cinco celdas con un total de 30 tiene celdas con 8 y 6. El resto es 16 en tres celdas vacías. El máximo para tres dígitos distintos es 9+8+7 = 24 y el mínimo es 6, por lo que 16 es fácilmente alcanzable. No hay contradicción, pero también sabes que las tres celdas restantes deben promediar 5.3, lo que descarta los extremos."
+    },
+    "five-cell-combinations:18": {
+      "h": "81c9572949d0451f",
+      "t": "### Comprobando un dígito específico"
+    },
+    "five-cell-combinations:19": {
+      "h": "ec7a3d4a124b5429",
+      "t": "Puedes probar cualquier candidato individual de la misma manera. Supongamos que estás considerando colocar un 9 en una de esas tres celdas. Entonces las otras dos deben sumar 7. Eso es posible: 1+6, 2+5 o 3+4, por lo que el 9 sigue siendo posible."
+    },
+    "five-cell-combinations:20": {
+      "h": "3cdd45fa6300118b",
+      "t": "Prueba un 1 en su lugar. Entonces las otras dos deben sumar 15, lo que requiere 6+9 o 7+8. También es posible. Por lo tanto, ambos extremos sobreviven, pero la restricción de emparejamiento te dice que un 9 en esa celda fuerza un compañero de 6 o 9, lo cual puede estar excluido en otro lugar."
+    },
+    "five-cell-combinations:21": {
+      "h": "35906c064149baf8",
+      "t": ":::tip\nPara cualquier secuencia de cinco o más celdas, nunca intentes listar las combinaciones. Resta lo que está colocado, comprueba el resto contra el mínimo y el máximo de las celdas vacías y luego prueba dígitos individuales preguntándote qué deben ser sus compañeros.\n:::"
+    },
+    "five-cell-combinations:22": {
+      "h": "ff3ff77783086f82",
+      "t": "## Un ejemplo resuelto"
+    },
+    "five-cell-combinations:23": {
+      "h": "6a321070b3f1bbef",
+      "t": "Una secuencia horizontal de cinco celdas muestra 34. Una secuencia vertical de tres celdas cruza su primera celda y muestra 24."
+    },
+    "five-cell-combinations:24": {
+      "h": "63a06e54a834aaef",
+      "t": "**Paso uno:** la secuencia vertical de tres con un total de 24 está forzada: 7, 8, 9."
+    },
+    "five-cell-combinations:25": {
+      "h": "3328d6c64bb7ca8d",
+      "t": "**Paso dos:** la celda compartida es 7, 8 o 9."
+    },
+    "five-cell-combinations:26": {
+      "h": "caca1b4efb663563",
+      "t": "**Paso tres:** la secuencia horizontal es 34, cerca del máximo de 35. Es uno de los dos totales de cinco celdas con una única combinación: 4, 6, 7, 8, 9."
+    },
+    "five-cell-combinations:27": {
+      "h": "148e9cc2a34bcec7",
+      "t": "**Paso cuatro:** intersección. La celda compartida debe estar en {7,8,9} y en {4,6,7,8,9}. Es 7, 8 o 9, sin más reducción, pero ahora se conoce el conjunto completo de la secuencia horizontal, lo que restringe fuertemente las otras cuatro celdas."
+    },
+    "five-cell-combinations:28": {
+      "h": "e7cf1a805d364bb9",
+      "t": "Eso es típico del trabajo con cinco celdas: la secuencia en sí rara vez coloca un dígito, pero conocer su conjunto de dígitos permite que las secuencias cortas cruzadas hagan la colocación."
+    },
+    "five-cell-combinations:29": {
+      "h": "ac7a7823ea17b035",
+      "t": "## Dónde se ubican las secuencias de cinco celdas en una resolución"
+    },
+    "five-cell-combinations:30": {
+      "h": "8dff3b3e931021fb",
+      "t": "En una cuadrícula bien diseñada, suelen ser lo último que resuelves, no lo primero. Su función es mantener la estructura unida mientras trabajas las secuencias cortas que las cruzan."
+    },
+    "five-cell-combinations:31": {
+      "h": "fd948161e9372f25",
+      "t": "Si un acertijo se atasca con nada más que secuencias largas restantes, eso es una señal de que la cuadrícula es genuinamente difícil y no de que hayas pasado por alto algo simple. En ese punto necesitas una técnica diferente, como un único oculto en una secuencia casi completa o una rama de contradicción registrada, en lugar de más escaneo de las secuencias largas."
+    },
+    "five-cell-combinations:32": {
+      "h": "4dbf18776b7dfa93",
+      "t": "## Qué llevarse"
+    },
+    "five-cell-combinations:33": {
+      "h": "bc81b9dbebc253f3",
+      "t": "Las secuencias de cinco celdas tienen dos totales forzados (15 y 35), dos casi forzados (16 y 34) y un largo rango medio que resiste la enumeración. Usa la resta, comprueba los restos contra el rango mínimo/máximo y trata la secuencia como una fuente de exclusiones en lugar de una fuente de colocación."
+    },
+    "five-cell-combinations:34": {
+      "h": "fad450c6825b1779",
+      "t": "Cuando quieras ver la lista completa de combinaciones para un total específico, el [asistente de combinaciones](/kakuro-combinations) la mostrará, y el [Resolutor de Kakuro gratuito](/kakuro-combinations) aplica la técnica de la resta automáticamente: puedes ingresar una cuadrícula y verlo funcionar.\n### Una secuencia de cinco celdas, de principio a fin"
+    },
+    "five-cell-combinations:35": {
+      "h": "e88e4c3e54a4474d",
+      "t": "Dos celdas están colocadas: 8 y 7, sumando 15. La pista es 29, por lo que las tres celdas restantes deben sumar 14. El mínimo para tres dígitos distintos es 6 y el máximo es 24, por lo que no hay contradicción."
+    },
+    "five-cell-combinations:36": {
+      "h": "877d765a698b89c4",
+      "t": "Prueba un 9: las otras dos deben sumar 5, requiriendo 1 y 4 o 2 y 3. Ambas son posibles, por lo que el 9 sobrevive."
+    },
+    "five-cell-combinations:37": {
+      "h": "93cbc690f3c96a0e",
+      "t": "Prueba un 1: las otras dos deben sumar 13, requiriendo 4+9, 5+8 o 6+7. También es posible."
+    },
+    "five-cell-combinations:38": {
+      "h": "e03615a90892fd24",
+      "t": "Ambos extremos sobreviven, pero un 9 ahora fuerza un par específico, que las secuencias verticales cruzadas pueden excluir."
+    },
+    "five-cell-combinations:39": {
+      "h": "d99c1e5f53633233",
+      "t": ":::tip\nMantén el resto en curso. Suma cada dígito colocado y resta inmediatamente, para que el número que necesitas esté siempre actualizado.\n:::"
+    },
+    "five-cell-combinations:40": {
+      "h": "e427a9186ed19035",
+      "t": ":::mistake\nRendirse con una secuencia de cinco celdas porque tiene demasiadas combinaciones. El resto es un solo número y a menudo es suficiente por sí solo.\n:::\n### Un recordatorio sobre las cantidades efectivas"
+    },
+    "five-cell-combinations:41": {
+      "h": "5b0c19e310943477",
+      "t": "Una secuencia de cinco celdas con una docena de combinaciones no es útil al principio y puede estar forzada al final. A medida que se colocan dígitos, la cantidad efectiva disminuye, y una secuencia que no te dio nada en el primer movimiento puede ser única en el cuarenta."
+    },
+    "five-cell-combinations:42": {
+      "h": "d2de7a465f9c3d78",
+      "t": "Por lo tanto, no descartes permanentemente una secuencia larga. Anótala, sigue adelante y vuelve cuando la región circundante se haya llenado. El Resolutor de Kakuro hace esto automáticamente, lo cual es una de las razones por las que su registro de pasos a veces parece que está revisando trabajo anterior."
+    },
+    "five-cell-combinations:43": {
+      "h": "cae46dcfafb966e9",
+      "t": "¿Son difíciles de resolver las secuencias de cinco celdas?"
+    },
+    "five-cell-combinations:44": {
+      "h": "75c340b359b0eb9a",
+      "t": "Individualmente, sí, porque las cantidades de combinaciones son altas. Se vuelven manejables cuando una secuencia cruzada de dos o tres celdas elimina la mayoría de los candidatos."
+    },
+    "five-cell-combinations:45": {
+      "h": "08d94e7bef547bca",
+      "t": "combinaciones de cuatro celdas"
+    },
+    "five-cell-combinations:46": {
+      "h": "19446d5558971a8a",
+      "t": "resolución de cuadrículas grandes de Kakuro"
+    },
+    "five-cell-combinations:47": {
+      "h": "a0958bc9cd4e88a0",
+      "t": "la referencia de combinaciones"
     }
   }
 }
