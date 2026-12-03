@@ -17,7 +17,7 @@ const pillarBodies: Record<string, string> = {
   "kakuro-combinations": kakuroCombinations,
   "kakuro-techniques": kakuroTechniques,
   "kakuro-rules": kakuroRules,
-  "best-kakuro-books": bestKakuroBooks,
+  "choosing-kakuro-puzzles": bestKakuroBooks,
 };
 
 const supportingBodies: Record<string, string> = {
@@ -77,7 +77,7 @@ export const CLUSTER_LABELS: Record<string, string> = {
   techniques: "Techniques",
   practice: "Practice",
   comparisons: "Comparisons",
-  products: "Tools & books",
+  products: "Tools",
 };
 
 export function articlesByCluster(): Record<string, Article[]> {

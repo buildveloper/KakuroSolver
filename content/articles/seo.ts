@@ -30,7 +30,7 @@ export const articleSeo: Record<string, ArticleSeo> = {
     metaDescription:
       "Kakuro rules explained plainly for new solvers: how clue cells work, what counts as a run, why digits never repeat, and the valid totals per length.",
   },
-  "best-kakuro-books": {
+  "choosing-kakuro-puzzles": {
     titleTag: "Best Kakuro Books: How to Choose by Difficulty",
     metaDescription:
       "How to choose the best Kakuro book for your level: difficulty progression, full-grid solutions, cell size, page margins, and print versus digital.",
@@ -268,7 +268,7 @@ export const articleLinks: Record<string, { anchor: string; href: string }[]> = 
     { anchor: "how to solve Kakuro", href: "/how-to-solve-kakuro" },
   ],
   "printable-kakuro-puzzles": [
-    { anchor: "best Kakuro books", href: "/learn/best-kakuro-books" },
+    { anchor: "choosing Kakuro puzzles", href: "/learn/choosing-kakuro-puzzles" },
     { anchor: "Kakuro for kids", href: "/learn/kakuro-for-kids" },
     { anchor: "Kakuro combination chart", href: "/kakuro-combinations" },
   ],
@@ -287,7 +287,7 @@ export const articleLinks: Record<string, { anchor: string; href: string }[]> = 
     { anchor: "Kakuro rules", href: "/kakuro-rules" },
     { anchor: "how to solve Kakuro", href: "/how-to-solve-kakuro" },
   ],
-  "best-kakuro-books": [
+  "choosing-kakuro-puzzles": [
     { anchor: "printable Kakuro puzzles", href: "/learn/printable-kakuro-puzzles" },
     { anchor: "how to solve Kakuro", href: "/how-to-solve-kakuro" },
     { anchor: "Kakuro practice plan", href: "/learn/kakuro-practice-guide" },

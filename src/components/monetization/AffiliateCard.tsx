@@ -15,7 +15,7 @@ export function AffiliateCard({ item }: { item: Affiliate }) {
     >
       <div>
         <p className="text-xs font-medium uppercase tracking-wide text-ink-faint">
-          {item.kind === "book" ? "Book" : item.kind === "app" ? "App" : "Course"}
+          {item.kind === "app" ? "App" : "Course"}
         </p>
         <h3 className="mt-2 text-[0.9375rem] font-semibold text-ink group-hover:text-accent">
           {item.title}
@@ -29,6 +29,14 @@ export function AffiliateCard({ item }: { item: Affiliate }) {
 
 export function RelatedProducts({ ids }: { ids?: string[] }) {
   const t = useTranslations("monetization");
+
+  // Off by default. These render as product cards, and payment providers review
+  // the live domain: physical-goods listings ("Book", "large-print edition")
+  // next to a subscribe button read as a shop that sells physical products,
+  // which Paddle cannot support as merchant of record. Digital-only until the
+  // card content is unambiguously software.
+  if (process.env.NEXT_PUBLIC_AFFILIATES_ENABLED !== "true") return null;
+
   const items = ids
     ? affiliates.filter((item) => ids.includes(item.id))
     : affiliates.slice(0, 3);

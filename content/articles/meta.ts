@@ -149,28 +149,27 @@ export const articles: ArticleMeta[] = [
     related: ["how-to-solve-kakuro", "kakuro-difficulty-explained"],
   },
   {
-    slug: "best-kakuro-books",
+    slug: "choosing-kakuro-puzzles",
     cluster: "products",
-    title: "Best Kakuro Books for Every Level",
+    title: "How to Choose Kakuro Puzzles Worth Solving",
     description:
-      "How to choose a Kakuro book that matches your level, what to look for in a good collection, and the trade-offs between print and digital puzzle books.",
+      "What separates a well-built Kakuro collection from a frustrating one: difficulty spread, solutions that show the grid, cell size, and print versus digital.",
     minutes: 10,
-    primaryKeyword: "best kakuro books",
-    secondary: ["kakuro puzzle books", "kakuro book recommendations"],
+    primaryKeyword: "kakuro puzzles",
+    secondary: ["kakuro puzzle collection", "printable kakuro puzzles"],
     faq: [
       {
-        question: "What should I check before buying a Kakuro book?",
+        question: "What makes a good Kakuro collection?",
         answer:
-          "Look for a stated difficulty progression, a solutions section that shows the grid rather than only digits, and page margins large enough to write in pencil.",
+          "A stated difficulty progression, a solutions section that shows the grid rather than only digits, and page margins large enough to write pencil candidates.",
       },
       {
-        question: "Are large-print Kakuro books easier?",
+        question: "Are large-print Kakuro puzzles easier?",
         answer:
           "The puzzles are not easier, but the grid is larger, which reduces transcription errors and eye strain on dense puzzles. Many solvers find large print genuinely faster.",
       },
     ],
     related: ["printable-kakuro-puzzles", "large-kakuro-grids"],
-    affiliateIds: ["book-starter", "book-largeprint"],
   },
   {
     slug: "two-cell-combinations",
@@ -523,7 +522,7 @@ export const articles: ArticleMeta[] = [
   {
     slug: "printable-kakuro-puzzles",
     cluster: "practice",
-    pillarSlug: "best-kakuro-books",
+    pillarSlug: "choosing-kakuro-puzzles",
     title: "Printable Kakuro Puzzles: How to Get Good Prints",
     description:
       "What makes a Kakuro grid print well: cell size, clue legibility, margin space for pencil marks, and how to scale a grid to A4 or Letter.",
@@ -537,7 +536,7 @@ export const articles: ArticleMeta[] = [
           "Around 22 to 26 mm per cell for comfortable pencil marks. Below 18 mm most solvers start making transcription errors.",
       },
     ],
-    related: ["best-kakuro-books", "kakuro-for-kids"],
+    related: ["choosing-kakuro-puzzles", "kakuro-for-kids"],
   },
   {
     slug: "kakuro-for-kids",
@@ -599,7 +598,7 @@ export const articles: ArticleMeta[] = [
   {
     slug: "best-kakuro-apps",
     cluster: "products",
-    pillarSlug: "best-kakuro-books",
+    pillarSlug: "choosing-kakuro-puzzles",
     title: "Kakuro Apps vs a Web Solver: What to Use When",
     description:
       "Native apps offer offline play and touch-first input; web solvers offer step explanations and no install. How to choose based on what you actually need.",
@@ -619,7 +618,7 @@ export const articles: ArticleMeta[] = [
   {
     slug: "best-kakuro-solvers",
     cluster: "products",
-    pillarSlug: "best-kakuro-books",
+    pillarSlug: "choosing-kakuro-puzzles",
     title: "What to Look for in a Kakuro Solver",
     description:
       "The features that separate a useful solver from a solution dump: step explanations, combination analysis, input validation, and photo import with correction.",
@@ -657,7 +656,7 @@ export const articles: ArticleMeta[] = [
   {
     slug: "kakuro-solver-guide",
     cluster: "products",
-    pillarSlug: "best-kakuro-books",
+    pillarSlug: "choosing-kakuro-puzzles",
     title: "How to Use the Kakuro Solver: A Two-Minute Tour",
     description:
       "Enter clues, check the grid, solve, and step through the reasoning. A short practical walkthrough of every control on the solver page.",
@@ -681,7 +680,7 @@ export const articles: ArticleMeta[] = [
 ];
 
 export const pillars = articles.filter(
-  (article) => article.slug === "how-to-solve-kakuro" || article.slug === "kakuro-combinations" || article.slug === "kakuro-techniques" || article.slug === "kakuro-rules" || article.slug === "best-kakuro-books",
+  (article) => article.slug === "how-to-solve-kakuro" || article.slug === "kakuro-combinations" || article.slug === "kakuro-techniques" || article.slug === "kakuro-rules" || article.slug === "choosing-kakuro-puzzles",
 );
 
 export function articleBySlug(slug: string): ArticleMeta | undefined {

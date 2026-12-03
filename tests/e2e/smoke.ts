@@ -58,7 +58,7 @@ async function main() {
   const dir = await page.locator("html").getAttribute("dir");
   console.log("Arabic page dir:", dir);
 
-  await page.goto(`${BASE}/learn/best-kakuro-books`, { waitUntil: "domcontentloaded" });
+  await page.goto(`${BASE}/learn/choosing-kakuro-puzzles`, { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(500);
   const affiliate = await page.locator('a[rel*="sponsored"]').count();
   console.log("Affiliate links on article:", affiliate);

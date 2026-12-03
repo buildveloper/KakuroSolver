@@ -122,10 +122,10 @@ When a grid seems impossible, check the three rule-adjacent assumptions above be
 Applying Sudoku's row and column uniqueness rule to Kakuro. The no-repeat constraint is scoped to a run, not to a row or column. Eliminating a digit because it appears elsewhere in the same row — but in a different run — will remove legal candidates and eventually break the grid.
 :::`,
 
-  "best-kakuro-books": `
-## Building a wish list that actually works
+  "choosing-kakuro-puzzles": `
+## Building a practice ladder that actually works
 
-If you are shopping for puzzle books, four criteria will get you a better result than any review.
+If you are picking a collection to work through, four criteria matter more than any review.
 
 **Difficulty progression.** The best collections open with grids solvable by unique combinations alone and build toward hidden singles and contradiction chains. A book that presents every puzzle at the same difficulty is one you will abandon halfway.
 
@@ -137,15 +137,15 @@ If you are shopping for puzzle books, four criteria will get you a better result
 
 ### What the cover will not tell you
 
-Almost every Kakuro book claims a difficulty spread. Many do not deliver one.
+Almost every Kakuro collection claims a difficulty spread. Many do not deliver one.
 
-The way to check in a shop is to open to the hardest section rather than the first page. Publishers put their easiest puzzles first; the hardest section tells you what the book is actually for. If the hardest grid is barely harder than the easiest, the labels are decorative.
+The way to check in person is to open to the hardest section rather than the first page. Publishers put their easiest puzzles first; the hardest section tells you what the book is actually for. If the hardest grid is barely harder than the easiest, the labels are decorative.
 
 :::tip
-Buy one book at each of three levels rather than three at the same level — a beginner volume for combination recall, a mixed volume for daily practice, and a large-grid volume for endurance. That is a year of solving with no decision fatigue.
+Pick one collection at each of three levels rather than three at the same level — a beginner volume for combination recall, a mixed volume for daily practice, and a large-grid volume for endurance. That is a year of solving with no decision fatigue.
 :::
 
 :::mistake
-Buying a large-grid collection before you are comfortable at 9×9. Large grids are not harder to reason about, but they are much harder to track, and a solver without notation discipline will spend more time correcting errors than solving.
+Jumping to a large-grid collection before you are comfortable at 9×9. Large grids are not harder to reason about, but they are much harder to track, and a solver without notation discipline will spend more time correcting errors than solving.
 :::`
 };

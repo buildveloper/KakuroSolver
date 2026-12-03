@@ -11,33 +11,34 @@ as "not a digital product or service".
 Already pushed to `main`. Vercel will either pick it up or needs a manual
 Redeploy (Deployments → Redeploy).
 
-## 2. Verify the for-sale banner is gone
+## 2. Verify the fixes Paddle flagged are actually live
 
-This is believed to be why Paddle rejected the domain — it appeared on every page
-including `/pricing`, so a reviewer saw a business listing rather than a product.
-It is now off by default, gated behind `NEXT_PUBLIC_FORSALE_BANNER`. Do not set
-that variable while Paddle is reviewing.
+Two rejections, same wording. The second arrived after the for-sale banner was
+already removed, so the cause was physical book listings: affiliate product cards
+on every article page, a "Tools & books" category, and a book buying guide.
+
+Both are now off. **Confirm the deployed build has them, not just the repo** — the
+second rejection happened because Paddle reviewed the previous build:
 
 ```bash
-curl -s https://www.kakurosolver.com/pricing | grep -i "for sale"
+curl -s https://www.kakurosolver.com/learn | grep -c "Tools & books"   # must be 0
+curl -s https://www.kakurosolver.com/ | grep -ci "for sale"            # must be 0
 ```
 
-Must print nothing. Then load `/pricing` in a private window and check the page
-sells a $4.99/month or $39/year subscription and nothing else.
+Then load one article in a private window and check there are no product cards
+under **Go Premium**.
 
-Also confirm `/refunds` loads, since checkout compliance expects a refund policy
-link.
+`PADDLE-REVIEW.md` has the full diagnosis and a suggested resubmission note.
 
 ## 3. Resubmit the domain with Paddle
 
-Use the link in their rejection email. Include a plain statement of what you
-sell:
+Use the link in their email. Include a plain statement of what you sell:
 
 > KakuroSolver is a web-based Kakuro puzzle solver. The paid product is a digital
 > subscription ($4.99/month or $39/year) that unlocks unlimited step-by-step
-> explanations, larger grids, unlimited saved puzzles and removes advertising. No
-> physical goods, no services performed for the buyer, no business-for-sale
-> listing.
+> explanations, larger grids, unlimited saved puzzles and removes advertising.
+> There are no physical products: no books, no shipping, and no services
+> performed for the buyer. The domain is not for sale.
 
 If rejected again, ask them to name the specific flagged feature rather than
 resubmitting unchanged.

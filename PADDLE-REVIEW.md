@@ -1,78 +1,113 @@
 # Paddle domain review: what was rejected and what changed
 
-## What Paddle said
+Two rejections, same wording both times:
 
 > The primary product is not a digital product or service.
 
-Paddle's reviewer loads the domain and reads it. Every page on the site — the
-homepage, the solver, the guides, **and `/pricing`** — carried a fixed bottom
-banner reading:
+The second rejection arrived *after* the for-sale banner was already off the live
+site, so the banner was not the whole story. Paddle's email contains the actual
+hint, and it is easy to miss:
 
-> This platform is for sale. Interested in kakurosolver.com? kakurosolver@gmail.com
+> If you can remove or disable these specific features on this domain (for
+> example, **offering the digital product without the physical component**)
 
-A reviewer whose job is to confirm "is this selling a digital product or a
-service" sees a business-for-sale listing on every page, including the checkout
-page. That is the single most likely cause of the rejection.
+Paddle only supports digital goods. Physical products are explicitly out of scope.
+The site was advertising physical puzzle books.
 
-## Changes made
+## Cause 1 — the for-sale banner (fixed, first rejection)
 
-**1. The for-sale banner is off by default.**
-Now gated behind `NEXT_PUBLIC_FORSALE_BANNER`. It only renders when that is
-exactly `"true"`. Do not enable it while a payment provider is reviewing the
-domain — it reads as selling the business, not a product. If you want the banner
-back after Paddle approval, set the variable and redeploy.
+Every page, including `/pricing`, carried a bottom bar reading "This platform is
+for sale". A reviewer deciding whether the domain sells a digital product saw a
+business listing on the checkout page.
 
-**2. `/pricing` now states the product unambiguously.**
-Product schema is `Software as a service`, with named monthly and yearly
-subscriptions and explicit descriptions ("Recurring monthly access to
-KakuroSolver Premium"). The page already showed `$4.99/month` and `$39/year`;
-the schema now says the same thing in the language a reviewer's tooling reads.
+**Fixed:** gated behind `NEXT_PUBLIC_FORSALE_BANNER`, off by default. Do not
+enable it while Paddle is reviewing — it reads as selling the business.
 
-**3. Contact page added.**
-`/contact` publishes `kakurosolver@gmail.com`, what to include for billing
-versus solver issues, and points at self-service subscription management. The
-privacy policy now names the same address instead of saying "the contact page".
-Linked from the footer and included in the sitemap.
+## Cause 2 — physical book listings (fixed, second rejection)
 
-**4. Refund policy added at `/refunds`.**
-Paddle's checkout compliance guidance requires a refund policy link at checkout.
-The page states the 14-day window, that cancellation takes effect at the end of
-the paid period, that Paddle issues the refund as merchant of record, and that
-EU/EEA/UK withdrawal rights are honoured without the usual "you started using it"
-exception. Linked from `/pricing`, the footer, the terms page, and the privacy
-page.
+This is the one that matters now. Three separate things made the site look like
+it sells physical books:
 
-## What you should do
+1. **Affiliate product cards** rendered on every article page: `Book · A beginner
+   Kakuro collection`, `Book · A large-print Kakuro volume`, each with a
+   "Some links support this site at no cost to you" disclosure immediately under
+   a **Go Premium** button. That is a shop, next to a subscribe button.
+2. **A "Tools & books" category** in the article breadcrumbs and on `/learn`.
+3. **A full buying guide** as a pillar article: "Best Kakuro Books for Every
+   Level", with sections "What to check before buying", "The case for buying
+   fewer, better books", "Judging a book in the shop", and a books-and-spirals
+   cost discussion.
 
-1. **Deploy** — the banner change has to be live before you resubmit.
-2. **Confirm it is gone**: load `https://www.kakurosolver.com` and
-   `https://www.kakurosolver.com/pricing` in a private window and check nothing
-   says "for sale". A returning visitor's `localStorage` will not matter, but
-   verify the HTML has no such string:
-   `curl -s https://www.kakurosolver.com/pricing | grep -i "for sale"` must
-   return nothing.
-3. **Resubmit the domain** using the link in Paddle's email.
-4. **In the resubmission note, state the product plainly.** For example:
-   *"KakuroSolver is a web-based Kakuro puzzle solver. The paid product is a
-   digital subscription ($4.99/month or $39/year) that unlocks unlimited
-   step-by-step explanations, larger grid sizes, unlimited saved puzzles and
-   removes advertising. No physical goods, no services performed for the buyer,
-   no business-for-sale listing."*
+**Fixed:**
 
-That last sentence matters: it tells the reviewer what they should see, so they
-are not guessing from a banner.
+- Affiliate cards are gated behind `NEXT_PUBLIC_AFFILIATES_ENABLED` (off by
+  default), and the registry now only permits `app`/`course` kinds — the `book`
+  kind was removed from the type, so it cannot come back by accident.
+- Category label is now **Tools**, not "Tools & books".
+- The pillar is renamed `choosing-kakuro-puzzles`, retitled "How to Choose Kakuro
+  Puzzles Worth Solving", and rewritten to be about judging puzzle *material*
+  (difficulty spread, whether solutions show grids, cell size, print vs digital)
+  rather than buying *books*. No "buy", "shop", "wish list", or gift language.
 
-## If it is rejected again
+Physical books are still legitimately discussed — as an accessibility format and
+a reason some solvers prefer paper. That is commentary, not a product listing.
 
-Ask them to name the specific feature rather than resubmitting blind. Their email
-says a resubmission without changes repeats the same result. The most useful
-reply is: *"Could you confirm which feature was flagged? The site sells one thing
-— a digital subscription for a browser-based puzzle solver — so I want to fix
-the right thing."*
+## What changed elsewhere, earlier
 
-## Things that are NOT the problem
+- **`/pricing`** declares `Software as a service` with named monthly/yearly
+  subscriptions, in schema and in copy.
+- **`/contact`** publishes `kakurosolver@gmail.com` and what to include for
+  billing versus solver issues.
+- **`/refunds`** states the 14-day window, period-end cancellation, Paddle as
+  merchant of record, and honours EU/EEA/UK withdrawal rights without the
+  "you started using it" exception. Linked from `/pricing` (checkout compliance
+  expects it), the footer, terms and privacy.
 
-- `/pricing` already showed real prices and a working checkout
-- The site has no physical goods, no shipping, no services performed for buyers
-- Ads and affiliate links exist but are disabled and unpublished respectively
-  (`NEXT_PUBLIC_ADS_ENABLED=false`, affiliate URLs are placeholders)
+## Before you resubmit
+
+1. **Confirm the deploy is live.** This is how the second rejection happened: the
+   fix was committed but Paddle reviewed the previous build. Check the live HTML,
+   not the repo — no build of the old code contains the word "Tools" as a
+   category label:
+
+   ```bash
+   curl -s https://www.kakurosolver.com/learn | grep -c "Tools & books"   # must be 0
+   curl -s https://www.kakurosolver.com/ | grep -ci "for sale"            # must be 0
+   ```
+
+2. **Check one article page** in a private window and confirm there are no
+   product cards under **Go Premium**.
+
+3. **Resubmit**, and state the product plainly in the note:
+
+   > KakuroSolver is a web-based Kakuro puzzle solver. The paid product is a
+   > digital subscription ($4.99/month or $39/year) that unlocks unlimited
+   > step-by-step explanations, larger grids, unlimited saved puzzles and removes
+   > advertising. There are no physical products: no books, no shipping, and no
+   > services performed for the buyer. The domain is not for sale.
+
+The last sentence matters. The reviewer is deciding one question — is this a
+digital product — and it should not be left to inference.
+
+4. **Set the default payment link** to `https://kakurosolver.com` once approved.
+   Live checkout silently refuses unapproved domains.
+
+## If it is rejected a third time
+
+Do not resubmit blind; the email explicitly says an unchanged resubmission repeats
+the result. Reply asking which feature was flagged, and name what you checked:
+
+> Could you confirm which feature was flagged? I have removed the affiliate
+> product listings and the "books" category, and the domain now presents a single
+> digital subscription on /pricing with no physical goods anywhere. I want to fix
+> the right thing rather than guess again.
+
+## Guard against regressions
+
+`tests/e2e/verify-all-pages.ts` loads every public page and fails if commerce
+language reappears (for-sale, buy now, shipping, book recommendations). Run it
+before any resubmission:
+
+```bash
+npx tsx tests/e2e/verify-all-pages.ts
+```

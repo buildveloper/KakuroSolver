@@ -110,8 +110,8 @@ When a grid seems impossible, check these three assumptions before assuming a tr
 Applying Sudoku's row-uniqueness rule to Kakuro. The no-repeat constraint is scoped to a run, not to a row or column. Eliminating across runs will remove legal candidates.
 :::`,
 
-  "best-kakuro-books": `
-## Building a wish list that works
+  "choosing-kakuro-puzzles": `
+## Building a practice ladder that works
 
 Four criteria beat any review.
 
@@ -125,14 +125,14 @@ Four criteria beat any review.
 
 ### What the cover will not tell you
 
-Almost every book claims a spread. Many do not deliver one. Open to the hardest section rather than the first page — that tells you what the book is actually for.
+Almost every collection claims a spread. Many do not deliver one. Open to the hardest section rather than the first page — that tells you what the book is actually for.
 
 :::tip
-Buy one book at each of three levels rather than three at the same level: beginner for recall, mixed for daily practice, large-grid for endurance.
+Pick one collection at each of three levels rather than three at the same level: beginner for recall, mixed for daily practice, large-grid for endurance.
 :::
 
 :::mistake
-Buying a large-grid collection before you are comfortable at 9×9. Large grids are not harder to reason about, but they are much harder to track.
+Jumping to a large-grid collection before you are comfortable at 9×9. Large grids are not harder to reason about, but they are much harder to track.
 :::`,
 
   "two-cell-combinations": `
