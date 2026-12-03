@@ -22,6 +22,9 @@ export const locales = [
   "fi",
   "id",
   "vi",
+  "fa",
+  "th",
+  "uk",
 ] as const;
 
 export type Locale = (typeof locales)[number];
@@ -50,15 +53,23 @@ export const localeLabels: Record<Locale, string> = {
   fi: "Suomi",
   id: "Bahasa Indonesia",
   vi: "Tiếng Việt",
+  fa: "فارسی",
+  th: "ไทย",
+  uk: "Українська",
 };
 
-export const rtlLocales: Locale[] = ["ar"];
+export const rtlLocales: Locale[] = ["ar", "fa"];
 
 export const routing = defineRouting({
   locales,
   defaultLocale,
   localePrefix: "as-needed",
   localeDetection: true,
+  // The cookie is deliberately off: next-intl writes it whenever Accept-Language
+  // disagrees with the resolved locale, which pins a first visit forever and
+  // outranks Accept-Language on every later request. LanguageSwitcher and
+  // LocaleHint persist an explicit choice in localStorage instead.
+  localeCookie: false,
 });
 
 export function isLocale(value: string | undefined | null): value is Locale {

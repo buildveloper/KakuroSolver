@@ -205,15 +205,31 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
   return nodes;
 }
 
-export function Markdown({ content }: { content: string }) {
+export function Markdown({
+  content,
+  tipLabel,
+  mistakeLabel,
+}: {
+  content: string;
+  tipLabel: string;
+  mistakeLabel: string;
+}) {
   return (
     <div className="prose-content">
-      <Blocks blocks={parseMarkdown(content)} />
+      <Blocks blocks={parseMarkdown(content)} tipLabel={tipLabel} mistakeLabel={mistakeLabel} />
     </div>
   );
 }
 
-function Blocks({ blocks }: { blocks: Block[] }) {
+function Blocks({
+  blocks,
+  tipLabel,
+  mistakeLabel,
+}: {
+  blocks: Block[];
+  tipLabel: string;
+  mistakeLabel: string;
+}) {
   return (
     <>
       {blocks.map((block, index) => {
@@ -251,10 +267,14 @@ function Blocks({ blocks }: { blocks: Block[] }) {
                     isTip ? "text-ok" : "text-warn"
                   }`}
                 >
-                  {isTip ? "Quick tip" : "Common mistake"}
+                  {isTip ? tipLabel : mistakeLabel}
                 </p>
                 <div className="[&_p]:mb-2 [&_p]:text-sm [&_p]:leading-relaxed [&_p]:text-ink-muted last:[&_p]:mb-0 [&_ul]:mb-0 [&_ul]:text-sm [&_li]:text-ink-muted">
-                  <Blocks blocks={block.blocks ?? []} />
+                  <Blocks
+                    blocks={block.blocks ?? []}
+                    tipLabel={tipLabel}
+                    mistakeLabel={mistakeLabel}
+                  />
                 </div>
               </aside>
             );

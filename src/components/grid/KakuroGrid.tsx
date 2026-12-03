@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import type { Cell, Grid } from "@/lib/kakuro/types";
 import { cellIndex } from "@/lib/kakuro/grid";
 import { combinationInfo } from "@/lib/kakuro/combinations";
@@ -41,6 +42,7 @@ export function KakuroGrid({
 }: KakuroGridProps) {
   const [editing, setEditing] = useState<"across" | "down" | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const g = useTranslations("grid");
 
   const highlightSet = useMemo(() => new Set(highlight), [highlight]);
   const invalidSet = useMemo(() => new Set(invalidCells), [invalidCells]);
@@ -156,6 +158,8 @@ export function KakuroGrid({
                   onEnter={handleCellClick.bind(null, index)}
                   onChange={(patch) => setCell(index, patch)}
                   label={labels.black(cell.across ?? null, cell.down ?? null)}
+                  acrossLabel={g("acrossClue")}
+                  downLabel={g("downClue")}
                 />
               );
             }
@@ -231,6 +235,8 @@ function BlackCell({
   onEnter,
   onChange,
   label,
+  acrossLabel,
+  downLabel,
 }: {
   cell: Cell;
   size: number;
@@ -241,6 +247,8 @@ function BlackCell({
   onEnter: () => void;
   onChange: (patch: Partial<Cell>) => void;
   label: string;
+  acrossLabel: string;
+  downLabel: string;
 }) {
   const hasAcross = cell.across != null && cell.across > 0;
   const hasDown = cell.down != null && cell.down > 0;
@@ -266,7 +274,7 @@ function BlackCell({
             onEdit("across");
           }}
           className="flex flex-1 items-start justify-end pe-[2px] text-[10px] leading-none text-surface/95 hover:text-accent-soft"
-          aria-label="Across clue"
+          aria-label={acrossLabel}
         >
           {hasAcross ? cell.across : ""}
         </button>
@@ -278,7 +286,7 @@ function BlackCell({
             onEdit("down");
           }}
           className="flex flex-1 items-end justify-start ps-[2px] text-[10px] leading-none text-surface/95 hover:text-accent-soft"
-          aria-label="Down clue"
+          aria-label={downLabel}
         >
           {hasDown ? cell.down : ""}
         </button>
@@ -311,6 +319,7 @@ function ClueEditor({
 }) {
   const [value, setValue] = useState(initial != null ? String(initial) : "");
   const ref = useRef<HTMLInputElement>(null);
+  const g = useTranslations("grid");
 
   useEffect(() => {
     ref.current?.focus();
@@ -343,7 +352,7 @@ function ClueEditor({
         if (e.key === "Escape") onCancel();
         e.stopPropagation();
       }}
-      aria-label={field === "across" ? "Across total" : "Down total"}
+      aria-label={field === "across" ? g("acrossTotal") : g("downTotal")}
       className="absolute inset-0 z-10 w-full rounded-[2px] border border-accent bg-raised px-[2px] text-center text-[11px] font-medium text-ink outline-none"
     />
   );
@@ -360,8 +369,9 @@ function DigitPad({
   onPick: (digit: number) => void;
   onClear: () => void;
 }) {
+  const g = useTranslations("grid");
   return (
-    <div className="flex flex-wrap items-center gap-1" aria-label="Digits">
+    <div className="flex flex-wrap items-center gap-1" aria-label={g("digits")}>
       {DIGITS.map((digit) => (
         <button
           key={digit}
@@ -385,7 +395,7 @@ function DigitPad({
         onClick={onClear}
         className="h-9 rounded-control border border-line bg-surface px-3 text-sm text-ink-muted transition-colors hover:border-line-strong disabled:opacity-40"
       >
-        Clear
+        {g("clear")}
       </button>
     </div>
   );

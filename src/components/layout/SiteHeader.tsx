@@ -28,7 +28,7 @@ export function SiteHeader({ locale }: { locale: string }) {
         <Link
           href="/"
           className="flex items-baseline gap-2"
-          aria-label="Kakuro Solver home"
+          aria-label={t("homeLabel")}
         >
           <span className="font-display text-lg font-semibold tracking-tight text-ink">
             kakuro
@@ -36,7 +36,7 @@ export function SiteHeader({ locale }: { locale: string }) {
           <span className="text-sm font-medium text-ink-muted">solver</span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label={t("mainLabel")} className="hidden items-center gap-1 md:flex">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.href}
@@ -67,7 +67,7 @@ export function SiteHeader({ locale }: { locale: string }) {
             className="rounded-control border border-line p-2 md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : t("menu")}
+            aria-label={open ? t("closeMenu") : t("openMenu")}
             onClick={() => setOpen((v) => !v)}
           >
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
@@ -84,7 +84,7 @@ export function SiteHeader({ locale }: { locale: string }) {
       {open && (
         <nav
           id="mobile-nav"
-          aria-label="Mobile"
+          aria-label={t("mobileLabel")}
           className="border-t border-line bg-surface px-4 py-3 md:hidden"
         >
           {NAV_ITEMS.map((item) => (

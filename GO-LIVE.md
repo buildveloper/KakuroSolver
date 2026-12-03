@@ -93,6 +93,31 @@ npx convex env set --prod PADDLE_API_KEY <new key>
 Once AdSense approves the site, set `NEXT_PUBLIC_ADS_ENABLED=true` on Vercel and
 redeploy. Slots already reserve their height, so nothing shifts.
 
+## 9. Search indexing
+
+**Canonical host is `www`.** Set `NEXT_PUBLIC_SITE_URL=https://www.kakurosolver.com`
+on Vercel and make `www` the primary domain, with the apex 301-ing to it. The
+sitemap and every canonical are built from that variable, so a mismatch makes
+Search Console reject the sitemap as cross-property.
+
+**IndexNow** (Bing, Yandex, Seznam, Naver — not Google):
+
+```bash
+npm run indexnow -- --dry-run   # 1,008 URLs, verifies host and key file
+npm run indexnow                # submit
+```
+
+The key file lives at `public/bfe740d0826948ae85ce67d8fce55c72.txt` and must
+stay reachable at the site root. Run the submission after each content deploy.
+
+**Google Search Console**: add a **Domain** property for `kakurosolver.com`
+(covers www and apex), verify by DNS TXT record, then submit
+`https://www.kakurosolver.com/sitemap.xml` under Sitemaps.
+
+**Bing Webmaster Tools**: add the site, use *Import from Google Search Console*
+so verification carries over, then submit the same sitemap. IndexNow URLs appear
+under IndexNow → URL submission log.
+
 ---
 
 ## Reading feedback
@@ -118,7 +143,7 @@ people who have not signed up yet.
 | Paddle domain approval | Checkout does nothing on live domain | Step 4 above |
 | Customer portal untested | "Manage subscription" may fail | Test during step 6 |
 | OCR accuracy untested | Correction UI is the safety net | Try real photos |
-| Articles English only | 20 locales have UI but English bodies | Content work |
-| UI translations 28–48% | Remaining strings fall back to English | Native-speaker pass |
+| Articles English only | 24 locales have translated UI, legal pages and metadata | Content work |
+| UI translations | 100% of 506 keys across 24 locales | Native-speaker review of legal text |
 | Affiliate links placeholders | No affiliate revenue | Replace in `content/affiliates.ts` |
 | No password reset | Users rely on the recovery code | Needs email infrastructure |

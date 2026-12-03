@@ -70,9 +70,9 @@ export function OcrImport({
         setStatus("failed");
         setMessage(
           result.reason === "quota"
-            ? "You have used today's photo imports. Enter the clues manually, or try again tomorrow."
+            ? t("ocrLimitReached")
             : result.reason === "not-configured"
-              ? "Photo import is not configured on this deployment."
+              ? t("ocrNotConfigured")
               : t("ocrFailedHelp"),
         );
         return;

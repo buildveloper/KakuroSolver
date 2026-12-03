@@ -71,13 +71,17 @@ export function getPillarFor(slug: string): Article | undefined {
   return getArticle(article.pillarSlug);
 }
 
-export const CLUSTER_LABELS: Record<string, string> = {
-  fundamentals: "Fundamentals",
-  combinations: "Combinations",
-  techniques: "Techniques",
-  practice: "Practice",
-  comparisons: "Comparisons",
-  products: "Tools",
+/**
+ * Cluster display names live in the `articles` message namespace so they can be
+ * translated. Consumers call `t(CLUSTER_KEYS[cluster])`.
+ */
+export const CLUSTER_KEYS: Record<string, string> = {
+  fundamentals: "clusterFundamentals",
+  combinations: "clusterCombinations",
+  techniques: "clusterTechniques",
+  practice: "clusterPractice",
+  comparisons: "clusterComparisons",
+  products: "clusterProducts",
 };
 
 export function articlesByCluster(): Record<string, Article[]> {

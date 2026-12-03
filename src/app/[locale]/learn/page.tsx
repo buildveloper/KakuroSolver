@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { articlesByCluster, CLUSTER_LABELS } from "@content/articles";
+import { articlesByCluster, CLUSTER_KEYS } from "@content/articles";
+import { alternatesFor } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({
@@ -14,7 +15,7 @@ export async function generateMetadata({
   return {
     title: t("indexTitle"),
     description: t("indexSubtitle"),
-    alternates: { canonical: locale === "en" ? "/learn" : `/${locale}/learn` },
+    alternates: alternatesFor("/learn", locale),
   };
 }
 
@@ -41,7 +42,7 @@ export default async function LearnIndex({
         {Object.entries(grouped).map(([cluster, items]) => (
           <section key={cluster}>
             <h2 className="mb-4 font-display text-xl font-semibold text-ink">
-              {CLUSTER_LABELS[cluster] ?? cluster}
+              {CLUSTER_KEYS[cluster] ? t(CLUSTER_KEYS[cluster]) : cluster}
             </h2>
             <ul className="flex flex-col divide-y divide-line border-y border-line">
               {items.map((article) => (

@@ -1,22 +1,20 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getArticle, getRelated, getPillarFor, CLUSTER_LABELS } from "@content/articles";
+import { getArticle, getRelated, getPillarFor, CLUSTER_KEYS } from "@content/articles";
 import { Markdown } from "@/components/content/Markdown";
 import { JsonLd } from "@/components/content/JsonLd";
 import { ArticleFooter } from "@/components/content/ArticleFooter";
-import { absoluteUrl, siteUrl } from "@/lib/seo";
+import { absoluteUrl, siteUrl, alternatesFor } from "@/lib/seo";
 
 export function articleMetadata(slug: string, locale: string) {
   const article = getArticle(slug);
   if (!article) return null;
 
-  const prefix = locale === "en" ? "" : `/${locale}`;
-
   return {
     title: article.titleTag,
     description: article.metaDescription,
     keywords: [article.primaryKeyword, ...article.secondary],
-    alternates: { canonical: `${prefix}/learn/${slug}` },
+    alternates: alternatesFor(`/learn/${slug}`, locale),
     openGraph: {
       type: "article" as const,
       title: article.titleTag,
@@ -37,8 +35,10 @@ export async function ArticleView({
   if (!article) return null;
 
   const t = await getTranslations({ locale, namespace: "articles" });
+  const site = await getTranslations({ locale, namespace: "site" });
   const related = getRelated(slug);
   const pillar = getPillarFor(slug);
+  const clusterLabel = t(CLUSTER_KEYS[article.cluster] ?? "clusterFundamentals");
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -47,10 +47,10 @@ export async function ArticleView({
     description: article.metaDescription,
     inLanguage: locale,
     mainEntityOfPage: absoluteUrl(`/learn/${slug}`, locale),
-    author: { "@type": "Organization", name: "Kakuro Solver" },
-    publisher: { "@type": "Organization", name: "Kakuro Solver", url: siteUrl() },
+    author: { "@type": "Organization", name: site("name") },
+    publisher: { "@type": "Organization", name: site("name"), url: siteUrl() },
     keywords: [article.primaryKeyword, ...article.secondary].join(", "),
-    articleSection: CLUSTER_LABELS[article.cluster],
+    articleSection: clusterLabel,
     image: absoluteUrl(`/images/${article.images[0]?.filename ?? "kakuro-grid.png"}`, locale),
   };
 
@@ -88,8 +88,8 @@ export async function ArticleView({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Kakuro Solver", item: siteUrl(locale) },
-      { "@type": "ListItem", position: 2, name: "Guides", item: absoluteUrl("/learn", locale) },
+      { "@type": "ListItem", position: 1, name: site("name"), item: siteUrl(locale) },
+      { "@type": "ListItem", position: 2, name: t("indexTitle"), item: absoluteUrl("/learn", locale) },
       { "@type": "ListItem", position: 3, name: article.title },
     ],
   };
@@ -110,7 +110,7 @@ export async function ArticleView({
           <ol className="flex flex-wrap items-center gap-2 text-sm text-ink-faint">
             <li>
               <Link href="/" className="hover:text-ink">
-                Kakuro Solver
+                {site("name")}
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -120,13 +120,13 @@ export async function ArticleView({
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li className="text-ink-muted">{CLUSTER_LABELS[article.cluster]}</li>
+            <li className="text-ink-muted">{clusterLabel}</li>
           </ol>
         </nav>
 
         <header className="mb-10">
           <p className="mb-3 text-xs font-medium uppercase tracking-wide text-accent">
-            {CLUSTER_LABELS[article.cluster]}
+            {clusterLabel}
           </p>
           <h1 className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.15] tracking-tight text-ink">
             {article.title}
@@ -138,14 +138,14 @@ export async function ArticleView({
               <>
                 {" · "}
                 <Link href={`/learn/${pillar.slug}`} className="text-accent hover:underline">
-                  Part of {pillar.title}
+                  {t("partOf", { title: pillar.title })}
                 </Link>
               </>
             )}
           </p>
         </header>
 
-        <Markdown content={article.body} />
+        <Markdown content={article.body} tipLabel={t("tip")} mistakeLabel={t("mistake")} />
 
         {article.internalLinks.length > 0 && (
           <nav aria-labelledby="related-reading" className="mt-12 border-t border-line pt-8">
@@ -153,7 +153,7 @@ export async function ArticleView({
               id="related-reading"
               className="mb-3 font-display text-lg font-semibold text-ink"
             >
-              Keep reading
+              {t("keepReading")}
             </h2>
             <ul className="flex flex-col gap-2">
               {article.internalLinks.map((link) => (

@@ -10,15 +10,19 @@ import { Card } from "@/components/ui/Card";
 import { openCheckout, loadPaddle } from "@/lib/paddle";
 import { hasConvex } from "@/components/providers/ConvexClientProvider";
 
+/**
+ * Feature matrix. `free`/`premium` hold a message key suffix; `true` means the
+ * feature is included, `false` means it is not.
+ */
 const FEATURES = [
-  { key: "solver", free: true, premium: true },
-  { key: "steps", free: "5 steps", premium: "All steps" },
-  { key: "combinations", free: "2–4 cells", premium: "2–9 cells" },
-  { key: "grids", free: "Up to 9×9", premium: "Up to 21×21" },
-  { key: "saves", free: "3 puzzles", premium: "Unlimited" },
-  { key: "stats", free: "Basic", premium: "Full breakdown" },
-  { key: "ads", free: false, premium: true },
-  { key: "export", free: false, premium: true },
+  { key: "featureSolver", free: true, premium: true },
+  { key: "featureSteps", free: "freeStepsValue", premium: "allStepsValue" },
+  { key: "featureCombinations", free: "freeCombinationValue", premium: "allCombinationValue" },
+  { key: "featureGrids", free: "freeGridsValue", premium: "allGridsValue" },
+  { key: "featureSaves", free: "freeSavesValue", premium: "unlimitedValue" },
+  { key: "featureStats", free: "basicValue", premium: "fullBreakdownValue" },
+  { key: "featureAds", free: false, premium: true },
+  { key: "featureExport", free: false, premium: true },
 ] as const;
 
 export function PricingTable() {
@@ -79,21 +83,26 @@ export function PricingTable() {
       if (result.ok && result.url) {
         window.open(result.url, "_blank", "noopener,noreferrer");
       } else {
-        setError("Could not open the subscription portal. Please contact support.");
+        setError(t("portalError"));
       }
     } catch {
-      setError("Could not open the subscription portal. Please contact support.");
+      setError(t("portalError"));
     } finally {
       setBusy(false);
     }
   }
+
+  const cell = (value: true | false | string) => {
+    if (typeof value === "string") return t(value as never);
+    return value ? t("included") : "—";
+  };
 
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-center gap-2">
         <div
           role="group"
-          aria-label="Billing interval"
+          aria-label={t("billingInterval")}
           className="inline-flex rounded-control border border-line bg-surface p-1"
         >
           {(["monthly", "yearly"] as const).map((option) => (
@@ -122,23 +131,19 @@ export function PricingTable() {
         <Card className="flex flex-col p-6">
           <h2 className="font-display text-lg font-semibold text-ink">{t("free")}</h2>
           <p className="mt-2 text-3xl font-semibold tnum text-ink">$0</p>
-          <p className="mt-1 text-sm text-ink-muted">{common("free")} forever</p>
+          <p className="mt-1 text-sm text-ink-muted">
+            {t("freeForever", { plan: common("free") })}
+          </p>
           <ul className="mt-6 flex flex-1 flex-col gap-2 text-sm">
             {FEATURES.map((feature) => (
               <li key={feature.key} className="flex items-start justify-between gap-4">
-                <span className="text-ink-muted">{featureLabel(feature.key)}</span>
-                <span className="shrink-0 text-ink">
-                  {typeof feature.free === "string"
-                    ? feature.free
-                    : feature.free
-                      ? "Included"
-                      : "—"}
-                </span>
+                <span className="text-ink-muted">{t(feature.key)}</span>
+                <span className="shrink-0 text-ink">{cell(feature.free)}</span>
               </li>
             ))}
           </ul>
           <Button variant="secondary" className="mt-6 w-full" disabled>
-            {isPremium ? "Included in Premium" : t("currentPlan")}
+            {isPremium ? t("includedInPremium") : t("currentPlan")}
           </Button>
         </Card>
 
@@ -160,14 +165,8 @@ export function PricingTable() {
           <ul className="mt-6 flex flex-1 flex-col gap-2 text-sm">
             {FEATURES.map((feature) => (
               <li key={feature.key} className="flex items-start justify-between gap-4">
-                <span className="text-ink-muted">{featureLabel(feature.key)}</span>
-                <span className="shrink-0 text-ink">
-                  {typeof feature.premium === "string"
-                    ? feature.premium
-                    : feature.premium
-                      ? "Included"
-                      : "—"}
-                </span>
+                <span className="text-ink-muted">{t(feature.key)}</span>
+                <span className="shrink-0 text-ink">{cell(feature.premium)}</span>
               </li>
             ))}
           </ul>
@@ -188,9 +187,7 @@ export function PricingTable() {
           )}
 
           {!isPremium && !signedIn && (
-            <p className="mt-2 text-xs text-ink-faint">
-              You will create an account first, so your subscription stays linked.
-            </p>
+            <p className="mt-2 text-xs text-ink-faint">{t("accountFirst")}</p>
           )}
 
           {error && (
@@ -204,39 +201,14 @@ export function PricingTable() {
       <p className="text-sm text-ink-faint">{t("quotaNote")}</p>
 
       <p className="text-sm text-ink-muted">
-        Subscriptions renew automatically and can be cancelled at any time. See the{" "}
-        <Link
-          href="/refunds"
-          className="text-accent underline-offset-2 hover:underline"
-        >
-          refund policy
-        </Link>{" "}
-        for cancellations and refunds. Payments are processed by Paddle as merchant of
-        record.
+        {t.rich("renewNote", {
+          refunds: (chunks) => (
+            <Link href="/refunds" className="text-accent underline-offset-2 hover:underline">
+              {chunks}
+            </Link>
+          ),
+        })}
       </p>
     </div>
   );
-}
-
-function featureLabel(key: string): string {
-  switch (key) {
-    case "solver":
-      return "Grid entry and solve";
-    case "steps":
-      return "Step-by-step explanations";
-    case "combinations":
-      return "Combination analyzer";
-    case "grids":
-      return "Grid sizes";
-    case "saves":
-      return "Saved puzzles";
-    case "stats":
-      return "Personal statistics";
-    case "ads":
-      return "Ad-free";
-    case "export":
-      return "Export and print";
-    default:
-      return key;
-  }
 }

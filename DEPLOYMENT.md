@@ -94,12 +94,14 @@ Paddle → Events → Notifications → your destination → delivery logs.
 verified against the sandbox, so the "Manage subscription" button may fail. Test
 it once you have `PADDLE_API_KEY` set.
 
-**Article translations** — the 30 articles exist in English only. The i18n
-routing and UI strings are in place for 21 locales; article bodies are not
-translated.
+**Article translations** — the 30 articles exist in English only. All UI strings,
+legal pages, page metadata and solver step explanations are translated into 24
+locales; article bodies are not.
 
-**UI translation coverage** — 28–48% of UI strings are localized per locale, with
-English fallback for the rest. A native-speaker pass is needed.
+**UI translation coverage** — 100% of the 506 message keys are translated into
+all 24 locales (`npm run i18n:check` enforces it). Regenerate after editing
+`messages/en/common.json` with `npm run i18n:build`, which only pays for changed
+strings. A native-speaker review is still worthwhile for the legal pages.
 
 **Affiliate links** — `content/affiliates.ts` ships placeholders marked
 `// TODO` and links to `#replace-with-affiliate-link`. Replace before enabling.

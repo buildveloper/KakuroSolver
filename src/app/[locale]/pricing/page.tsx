@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PricingTable } from "@/components/pricing/PricingTable";
 import { JsonLd } from "@/components/content/JsonLd";
+import { alternatesFor } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({
@@ -14,9 +15,7 @@ export async function generateMetadata({
   return {
     title: t("pricingTitle"),
     description: t("pricingDescription"),
-    alternates: {
-      canonical: locale === "en" ? "/pricing" : `/${locale}/pricing`,
-    },
+    alternates: alternatesFor("/pricing", locale),
   };
 }
 

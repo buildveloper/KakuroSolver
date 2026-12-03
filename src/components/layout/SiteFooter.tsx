@@ -28,6 +28,7 @@ const COLUMNS = [
 export function SiteFooter({ locale }: { locale: string }) {
   const t = useTranslations("footer");
   const nav = useTranslations("nav");
+  const monetization = useTranslations("monetization");
   const year = new Date().getFullYear();
 
   return (
@@ -92,7 +93,7 @@ export function SiteFooter({ locale }: { locale: string }) {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
             <FeedbackDialog locale={locale} />
             <p className="text-sm text-ink-faint">
-              Some links support this site at no cost to you.
+              {monetization("affiliateDisclosure")}
             </p>
           </div>
         </div>

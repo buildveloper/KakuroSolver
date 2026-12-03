@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArticleView } from "@/components/content/ArticleView";
 import { getArticle } from "@content/articles";
+import { alternatesFor } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
 const SLUG = "kakuro-techniques";
@@ -15,12 +16,18 @@ export async function generateMetadata({
   const { locale } = await params;
   const article = getArticle(SLUG);
   if (!article) return {};
+
+  const seo = await getTranslations({ locale, namespace: "seo" });
+
   return {
-    title: "Kakuro Techniques — from naked singles to contradiction chains",
-    description: article.metaDescription,
+    title: seo("techniquesTitle"),
+    description: seo("techniquesDescription"),
     keywords: [article.primaryKeyword, ...article.secondary],
-    alternates: {
-      canonical: locale === "en" ? `/${SLUG}` : `/${locale}/${SLUG}`,
+    alternates: alternatesFor(`/${SLUG}`, locale),
+    openGraph: {
+      type: "article",
+      title: seo("techniquesTitle"),
+      description: seo("techniquesDescription"),
     },
   };
 }

@@ -32,8 +32,20 @@
   --radius-card: 12px;
   --radius-pill: 999px;
 
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  /* The Latin webfonts cover no CJK, Arabic, Thai or Devanagari glyphs. Rather
+     than ship megabytes of Noto per script, fall through to the platform font
+     for each. Order matters: the first family with the glyph wins. */
+  --font-script-fallback:
+    "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", "Meiryo",
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
+    "PingFang SC", "Microsoft YaHei", "Noto Sans SC",
+    "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic",
+    "Thonburi", "Leelawadee UI", "Noto Sans Thai",
+    "Nirmala UI", "Noto Sans Devanagari",
+    "Noto Sans Hebrew", "Arial Hebrew";
+
+  --font-display: var(--font-bricolage), var(--font-script-fallback), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex), var(--font-script-fallback), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }

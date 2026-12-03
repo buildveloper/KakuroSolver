@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 import type { SolveStep } from "@/lib/kakuro/types";
 import { Button } from "@/components/ui/Button";
 
@@ -80,7 +81,7 @@ export function StepList({
           </svg>
         </Button>
         <div className="ms-auto text-xs text-ink-faint">
-          {steps[current] ? steps[current].kind.replace(/-/g, " ") : ""}
+          {steps[current] ? <KindLabel kind={steps[current].kind} /> : ""}
         </div>
       </div>
 
@@ -122,64 +123,61 @@ export function StepList({
   );
 }
 
+function KindLabel({ kind }: { kind: SolveStep["kind"] }) {
+  const t = useTranslations("solver");
+  const keys: Partial<Record<SolveStep["kind"], string>> = {
+    "naked-single": "kindNakedSingle",
+    "hidden-single": "kindHiddenSingle",
+    "unique-combo": "kindUniqueCombo",
+    "combo-elimination": "kindComboElimination",
+    intersection: "kindIntersection",
+    guess: "kindGuess",
+    solved: "kindSolved",
+  };
+  const key = keys[kind];
+  return <>{key ? t(key as never) : t("stepKind")}</>;
+}
+
 function StepText({ step }: { step: SolveStep }) {
-  const args = step.reasonArgs ?? {};
+  const t = useTranslations("solver");
+  const args = (step.reasonArgs ?? {}) as Record<string, unknown>;
+  const strong = (chunks: ReactNode) => <strong className="text-ink">{chunks}</strong>;
 
   switch (step.kind) {
     case "naked-single":
-      return (
-        <>
-          Place <strong className="text-ink">{String(args.digit)}</strong> — only digit
-          left for its runs.
-        </>
-      );
+      return t.rich("stepNakedSingle", { digit: String(args.digit), strong });
     case "hidden-single":
-      return (
-        <>
-          Place <strong className="text-ink">{String(args.digit)}</strong> — no other cell
-          in a {String(args.len)}-cell run can hold it.
-        </>
-      );
+      return t.rich("stepHiddenSingle", {
+        digit: String(args.digit),
+        len: String(args.len),
+        strong,
+      });
     case "unique-combo":
-      return (
-        <>
-          Place <strong className="text-ink">{String(args.digit)}</strong> — the{" "}
-          {String(args.len)}-cell total of {String(args.sum)} has one combination only.
-        </>
-      );
+      return t.rich("stepUniqueCombo", {
+        digit: String(args.digit),
+        len: String(args.len),
+        sum: String(args.sum),
+        strong,
+      });
     case "combo-elimination":
-      return (
-        <>
-          Remove{" "}
-          <strong className="text-ink">
-            {(step.eliminated ?? []).join(", ")}
-          </strong>{" "}
-          — impossible in a {String(args.len)}-cell run totalling {String(args.sum)}.
-        </>
-      );
+      return t.rich("stepComboElimination", {
+        eliminated: (step.eliminated ?? []).join(", "),
+        len: String(args.len),
+        sum: String(args.sum),
+        strong,
+      });
     case "intersection":
-      return step.value != null ? (
-        <>
-          Place <strong className="text-ink">{String(step.value)}</strong> — the only
-          digit both crossing runs allow here.
-        </>
-      ) : (
-        <>
-          Remove{" "}
-          <strong className="text-ink">{(step.eliminated ?? []).join(", ")}</strong> —
-          the crossing runs do not both allow them.
-        </>
-      );
+      return step.value != null
+        ? t.rich("stepIntersectionPlace", { value: String(step.value), strong })
+        : t.rich("stepIntersectionRemove", {
+            eliminated: (step.eliminated ?? []).join(", "),
+            strong,
+          });
     case "guess":
-      return (
-        <>
-          Try <strong className="text-ink">{String(args.digit)}</strong> — no forced
-          deduction is available, so this branch is tested.
-        </>
-      );
+      return t.rich("stepGuess", { digit: String(args.digit), strong });
     case "solved":
-      return <strong className="text-ok">Solved — every run matches its clue.</strong>;
+      return <strong className="text-ok">{t("stepSolved")}</strong>;
     default:
-      return <>{step.reasonKey}</>;
+      return <>{t("stepUnknown", { number: step.index + 1 })}</>;
   }
 }

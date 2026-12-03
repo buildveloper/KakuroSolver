@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
+import { alternatesFor } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy",
-  description: "What kakurosolver.com stores, and what it does not.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "privacy" });
+  return {
+    title: t("title"),
+    description: t("description"),
+    alternates: alternatesFor("/privacy", locale),
+  };
+}
 
 export default async function PrivacyPage({
   params,
@@ -16,57 +26,43 @@ export default async function PrivacyPage({
   const { locale } = await params;
   setRequestLocale(locale as Locale);
 
+  const t = await getTranslations({ locale, namespace: "privacy" });
+  const email = "kakurosolver@gmail.com";
+
   return (
     <article className="prose-content mx-auto px-4 py-12 sm:px-6">
       <h1 className="font-display text-3xl font-semibold tracking-tight text-ink">
-        Privacy
+        {t("h1")}
       </h1>
 
-      <h2>What we store</h2>
+      <h2>{t("storeTitle")}</h2>
+      <p>{t("storeBody")}</p>
+
+      <h2>{t("photoTitle")}</h2>
+      <p>{t("photoBody")}</p>
+
+      <h2>{t("paymentsTitle")}</h2>
       <p>
-        If you create an account, we store your email address, a hashed password, your
-        solved-puzzle statistics, and any puzzles you save. If you use the solver without
-        an account, nothing is sent to a server for the core solve — the calculation runs
-        in your browser.
+        {t.rich("paymentsBody", {
+          refunds: (chunks) => <Link href="/refunds">{chunks}</Link>,
+        })}
       </p>
 
-      <h2>Photo import</h2>
-      <p>
-        When you import a photo, the image is sent to a third-party AI provider to read the
-        clue cells. The image is not stored after the request completes. If you do not want
-        an image processed externally, enter the clues manually — every feature of the
-        solver works without photo import.
-      </p>
+      <h2>{t("adsTitle")}</h2>
+      <p>{t("adsBody")}</p>
 
-      <h2>Payments</h2>
-      <p>
-        Subscriptions are handled by Paddle as merchant of record. We never see or store
-        your card details. Paddle&apos;s own privacy policy governs the payment data.
-        Cancellations and refunds are covered by the{" "}
-        <Link href="/refunds">refund policy</Link>.
-      </p>
+      <h2>{t("analyticsTitle")}</h2>
+      <p>{t("analyticsBody")}</p>
 
-      <h2>Advertising</h2>
-      <p>
-        Free accounts may see display advertising. Premium accounts do not. We do not sell
-        personal data.
-      </p>
+      <h2>{t("rightsTitle")}</h2>
+      <p>{t("rightsBody")}</p>
 
-      <h2>Analytics</h2>
+      <h2>{t("contactTitle")}</h2>
       <p>
-        We record aggregate usage events — for example, that a page was viewed — without
-        building cross-site profiles. We do not use invasive third-party tracking scripts.
-      </p>
-
-      <h2>Your rights</h2>
-      <p>
-        You can request deletion of your account and its associated data at any time.
-        Deleting your account removes your saved puzzles, statistics, and email address.
-      </p>
-
-      <h2>Contact</h2>
-      <p>
-        Questions about this policy can be sent to <a href="mailto:kakurosolver@gmail.com">kakurosolver@gmail.com</a>.
+        {t.rich("contactBody", {
+          mail: (chunks) => <a href={`mailto:${email}`}>{chunks}</a>,
+          email,
+        })}
       </p>
     </article>
   );

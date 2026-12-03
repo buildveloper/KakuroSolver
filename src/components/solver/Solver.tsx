@@ -63,6 +63,7 @@ export function Solver({
   const [elapsed, setElapsed] = useState(0);
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const v = useTranslations("validation");
   const [ocrOpen, setOcrOpen] = useState(false);
   const timerRef = useRef<number | null>(null);
 
@@ -216,7 +217,7 @@ export function Solver({
 
   const handleSave = useCallback(async () => {
     if (!connected) {
-      setNotice("Saving needs an account. Create one to keep puzzles across devices.");
+      setNotice(t("noticeSavingNeedsAccount"));
       return;
     }
     try {
@@ -224,12 +225,12 @@ export function Solver({
       setNotice(
         outcome.saved
           ? outcome.updated
-            ? "Puzzle updated."
+            ? t("noticePuzzleUpdated")
             : t("saved")
           : t("saveLimit"),
       );
     } catch {
-      setNotice("Sign in to save puzzles.");
+      setNotice(t("noticeSignInToSave"));
     }
     onSave?.(grid);
   }, [connected, savePuzzle, grid, stepIndex, t, onSave]);
@@ -331,7 +332,7 @@ export function Solver({
         {!validation.ok && grid.cells.some((c) => c.kind === "white") && (
           <ErrorState
             title={t("invalidClues")}
-            description={validation.issues[0]?.message ?? ""}
+            description={validationDescription(validation.issues[0], v)}
           />
         )}
       </div>
@@ -399,3 +400,40 @@ export function Solver({
 }
 
 export { FREE_STEP_LIMIT, EmptyState };
+
+const VALIDATION_KEYS = {
+  BAD_DIMENSIONS: "badDimensions",
+  EMPTY_GRID: "emptyGrid",
+  RUN_TOO_LONG: "runTooLong",
+  RUN_NO_TOTAL: "runNoTotal",
+  RUN_SUM_IMPOSSIBLE: "runSumImpossible",
+  MISSING_ACROSS: "missingAcross",
+  MISSING_DOWN: "missingDown",
+} as const;
+
+type ValidationTranslator = ReturnType<typeof useTranslations<"validation">>;
+
+/** Renders a validation issue in the visitor's language, using its `reason`. */
+function validationDescription(
+  issue:
+    | {
+        reason: keyof typeof VALIDATION_KEYS;
+        params?: Record<string, string | number>;
+        message: string;
+      }
+    | undefined,
+  t: ValidationTranslator,
+): string {
+  if (!issue) return "";
+  const key = VALIDATION_KEYS[issue.reason];
+  if (!key) return issue.message;
+
+  const params: Record<string, string | number> = { ...issue.params };
+  // `direction` arrives as "across" | "down"; translate the word itself.
+  if (typeof params.direction === "string") {
+    params.direction = t(params.direction === "down" ? "down" : "across");
+  }
+
+  // The key set mirrors the `reason` union exactly, so this is a safe lookup.
+  return t(key as never, params as never);
+}

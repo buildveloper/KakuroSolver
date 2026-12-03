@@ -21,7 +21,7 @@ export function StatsDashboard() {
     return (
       <EmptyState
         title={t("noSolves")}
-        description="Statistics need a Convex deployment. The solver works without one and tracks nothing."
+        description={t("needsConvex")}
       />
     );
   }
@@ -31,6 +31,7 @@ export function StatsDashboard() {
 
 function ConnectedStats() {
   const t = useTranslations("stats");
+  const common = useTranslations("common");
   const stats = useQuery(api.stats.myStats, {});
 
   if (stats === undefined) {
@@ -45,10 +46,10 @@ function ConnectedStats() {
   if (stats === null) {
     return (
       <EmptyState
-        title="Sign in to see your stats"
-        description="Your solve history, personal bests and streaks are tied to your account."
+        title={t("signInToSee")}
+        description={t("signInBody")}
         action={
-          <Button href="/login">Sign in</Button>
+          <Button href="/login">{common("signIn")}</Button>
         }
       />
     );

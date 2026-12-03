@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SolverHome } from "@/components/solver/SolverHome";
 import { JsonLd } from "@/components/content/JsonLd";
-import { siteUrl } from "@/lib/seo";
+import { alternatesFor, siteUrl } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({
@@ -15,7 +15,7 @@ export async function generateMetadata({
   return {
     title: t("solverTitle"),
     description: t("solverDescription"),
-    alternates: { canonical: locale === "en" ? "/" : `/${locale}` },
+    alternates: alternatesFor("/", locale),
   };
 }
 

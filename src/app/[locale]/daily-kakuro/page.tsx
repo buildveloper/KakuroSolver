@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DailyPuzzleLoader } from "@/components/daily/DailyPuzzleLoader";
 import { JsonLd } from "@/components/content/JsonLd";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, alternatesFor } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({
@@ -15,9 +15,7 @@ export async function generateMetadata({
   return {
     title: t("dailyTitle"),
     description: t("dailyDescription"),
-    alternates: {
-      canonical: locale === "en" ? "/daily-kakuro" : `/${locale}/daily-kakuro`,
-    },
+    alternates: alternatesFor("/daily-kakuro", locale),
   };
 }
 

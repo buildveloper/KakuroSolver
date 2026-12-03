@@ -138,6 +138,17 @@ export function runLabel(run: Run, grid: Grid): string {
 
 export interface ValidationIssue {
   code: SolveErrorCode;
+  /** Discriminates the specific message for a `code` that covers several cases. */
+  reason:
+    | "BAD_DIMENSIONS"
+    | "EMPTY_GRID"
+    | "RUN_TOO_LONG"
+    | "RUN_NO_TOTAL"
+    | "RUN_SUM_IMPOSSIBLE"
+    | "MISSING_ACROSS"
+    | "MISSING_DOWN";
+  params?: Record<string, string | number>;
+  /** English fallback. The UI renders `validation.*` from `reason` instead. */
   message: string;
   cell?: number;
   run?: Run;
@@ -154,13 +165,18 @@ export function validateGrid(grid: Grid): ValidationResult {
   if (grid.width < 3 || grid.height < 3 || grid.width > 21 || grid.height > 21) {
     issues.push({
       code: "BAD_DIMENSIONS",
+      reason: "BAD_DIMENSIONS",
       message: "Grid must be between 3x3 and 21x21.",
     });
     return { ok: false, issues };
   }
 
   if (!grid.cells.some((c) => c.kind === "white")) {
-    issues.push({ code: "EMPTY_GRID", message: "Grid has no white cells to solve." });
+    issues.push({
+      code: "EMPTY_GRID",
+      reason: "EMPTY_GRID",
+      message: "Grid has no white cells to solve.",
+    });
     return { ok: false, issues };
   }
 
@@ -170,6 +186,7 @@ export function validateGrid(grid: Grid): ValidationResult {
     if (run.cells.length > 9) {
       issues.push({
         code: "RUN_TOO_LONG",
+        reason: "RUN_TOO_LONG",
         message: "A run cannot be longer than 9 cells because digits 1-9 cannot repeat.",
         run,
         cell: run.startIndex,
@@ -180,6 +197,8 @@ export function validateGrid(grid: Grid): ValidationResult {
     if (run.sum === 0) {
       issues.push({
         code: "RUN_SUM_IMPOSSIBLE",
+        reason: "RUN_NO_TOTAL",
+        params: { direction: run.direction },
         message: `This ${run.direction} run has no clue total.`,
         run,
         cell: run.startIndex,
@@ -190,6 +209,13 @@ export function validateGrid(grid: Grid): ValidationResult {
     if (!isValidSum(run.cells.length, run.sum)) {
       issues.push({
         code: "RUN_SUM_IMPOSSIBLE",
+        reason: "RUN_SUM_IMPOSSIBLE",
+        params: {
+          length: run.cells.length,
+          sum: run.sum,
+          min: minSum(run.cells.length),
+          max: maxSum(run.cells.length),
+        },
         message: `A ${run.cells.length}-cell run cannot total ${run.sum}. It must be between ${minSum(
           run.cells.length,
         )} and ${maxSum(run.cells.length)}.`,
@@ -209,6 +235,7 @@ export function validateGrid(grid: Grid): ValidationResult {
       if (hasAcrossNeighbor && (cell.across == null || cell.across === 0)) {
         issues.push({
           code: "RUN_SUM_IMPOSSIBLE",
+          reason: "MISSING_ACROSS",
           message: "Clue cell is missing its across total.",
           cell: idx,
         });
@@ -216,6 +243,7 @@ export function validateGrid(grid: Grid): ValidationResult {
       if (hasDownNeighbor && (cell.down == null || cell.down === 0)) {
         issues.push({
           code: "RUN_SUM_IMPOSSIBLE",
+          reason: "MISSING_DOWN",
           message: "Clue cell is missing its down total.",
           cell: idx,
         });

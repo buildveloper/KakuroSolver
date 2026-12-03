@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LeaderboardTabs } from "@/components/stats/LeaderboardTabs";
+import { alternatesFor } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({
@@ -13,9 +14,7 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("subtitle"),
-    alternates: {
-      canonical: locale === "en" ? "/leaderboards" : `/${locale}/leaderboards`,
-    },
+    alternates: alternatesFor("/leaderboards", locale),
   };
 }
 

@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { StatsDashboard } from "@/components/stats/StatsDashboard";
 import type { Locale } from "@/i18n/routing";
 
-export const metadata: Metadata = {
-  title: "Your stats",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "stats" });
+  return { title: t("title"), robots: { index: false, follow: false } };
+}
 
 export default async function StatsPage({
   params,

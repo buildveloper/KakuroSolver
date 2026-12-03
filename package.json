@@ -11,6 +11,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "i18n:build": "node --experimental-strip-types scripts/i18n/translate.ts",
+    "i18n:check": "vitest run tests/unit/i18n-coverage.test.ts tests/unit/i18n-placeholders.test.ts",
+    "indexnow": "node scripts/indexnow.mjs",
     "convex:dev": "convex dev",
     "convex:deploy": "convex deploy",
     "seed:articles": "node --experimental-strip-types scripts/seed-articles.ts"

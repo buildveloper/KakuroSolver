@@ -7,7 +7,20 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/auth/", "/stats", "/login", "/signup", "/puzzle/"],
+        disallow: [
+          "/api/",
+          "/auth/",
+          // Locale-prefixed variants of the private routes. The bare paths alone
+          // do not match /ja/stats, so both forms are listed.
+          "/stats",
+          "/login",
+          "/signup",
+          "/puzzle/",
+          "/*/stats",
+          "/*/login",
+          "/*/signup",
+          "/*/puzzle/",
+        ],
       },
     ],
     sitemap: `${siteUrl()}/sitemap.xml`,

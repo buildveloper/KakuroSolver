@@ -6,10 +6,10 @@ import { directionOf, routing, isLocale, type Locale } from "@/i18n/routing";
 import { fontClassNames } from "@/lib/fonts";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { ForSaleBanner } from "@/components/layout/ForSaleBanner";
+import { LocaleHint } from "@/components/ui/LocaleHint";
 import { JsonLd } from "@/components/content/JsonLd";
 import { ConvexClientProvider } from "@/components/providers/ConvexClientProvider";
-import { siteUrl } from "@/lib/seo";
+import { siteUrl, alternatesFor } from "@/lib/seo";
 import "../globals.css";
 
 export const viewport: Viewport = {
@@ -56,12 +56,7 @@ export async function generateMetadata({
       locale,
     },
     twitter: { card: "summary_large_image" },
-    alternates: {
-      canonical: locale === routing.defaultLocale ? "/" : `/${locale}`,
-      languages: Object.fromEntries(
-        routing.locales.map((l) => [l === "zh-CN" ? "zh-Hans" : l, l === routing.defaultLocale ? "/" : `/${l}`]),
-      ),
-    },
+    alternates: alternatesFor("/", locale),
     robots: { index: true, follow: true },
   };
 }
@@ -81,6 +76,7 @@ export default async function LocaleLayout({
 
   const dir = directionOf(locale);
   const t = await getTranslations({ locale, namespace: "site" });
+  const nav = await getTranslations({ locale, namespace: "nav" });
 
   const websiteSchema = {
     "@context": "https://schema.org",
@@ -98,17 +94,17 @@ export default async function LocaleLayout({
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-ink focus:px-4 focus:py-2 focus:text-surface"
         >
-          Skip to content
+          {nav("skipToContent")}
         </a>
         <NextIntlClientProvider>
           <ConvexClientProvider>
             <JsonLd data={websiteSchema} />
+            <LocaleHint currentLocale={locale} />
             <SiteHeader locale={locale} />
             <main id="main" className="min-h-[60vh] pb-12">
               {children}
             </main>
             <SiteFooter locale={locale} />
-            <ForSaleBanner />
           </ConvexClientProvider>
         </NextIntlClientProvider>
       </body>
