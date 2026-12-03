@@ -241,25 +241,34 @@ async function callGroq(
  * each request does not respect a rolling window — several small chunks can
  * still add up past the ceiling and the next request 429s. This tracks what was
  * actually spent in the last minute and waits only as long as necessary.
+ *
+ * Estimates are deliberately pessimistic: chars/4 underestimates prose with
+ * markup, and a Chinese or Japanese reply is far denser per character than
+ * English. Under-estimating causes 429s and lost chunks; over-estimating only
+ * costs a little wall-clock time.
  */
 const TPM = 8000;
-const spent: { at: number; tokens: number }[] = [];
+const SPENT: { at: number; tokens: number }[] = [];
+
+function estimateTokens(text: string, locale: string): number {
+  // CJK and Thai pack far more information per character, so each character is
+  // worth roughly a token rather than a quarter of one.
+  const dense = ["ja", "ko", "zh-CN", "th"].includes(locale);
+  return Math.ceil(dense ? text.length / 1.5 : text.length / 3);
+}
 
 async function pace(tokens: number): Promise<void> {
-  const now = Date.now();
-  while (spent.length && now - spent[0].at > 60_000) spent.shift();
-  spent.push({ at: now, tokens });
-
+  SPENT.push({ at: Date.now(), tokens });
   for (;;) {
-    const total = spent.reduce((sum, entry) => sum + entry.tokens, 0);
+    const cutoff = Date.now() - 60_000;
+    while (SPENT.length && SPENT[0].at < cutoff) SPENT.shift();
+
+    const total = SPENT.reduce((sum, entry) => sum + entry.tokens, 0);
     if (total <= TPM) return;
 
-    // Sleep until the oldest request leaves the window, then re-check.
-    const oldest = spent[0];
-    const waitMs = Math.max(1000, 60_000 - (Date.now() - oldest.at) + 500);
+    const oldest = SPENT[0];
+    const waitMs = Math.max(1000, 60_000 - (Date.now() - oldest.at) + 1000);
     await new Promise((resolve) => setTimeout(resolve, waitMs));
-    const cutoff = Date.now();
-    while (spent.length && cutoff - spent[0].at > 60_000) spent.shift();
   }
 }
 
@@ -316,7 +325,7 @@ async function translateArticle(
   }
 
   let done = segments.length - pending.length;
-  let incomplete = false;
+  const failed: number[] = [];
   for (const chunk of chunkSegments(pending, segments)) {
     const batch: Record<string, string> = {};
     for (const index of chunk) batch[index] = segments[index];
@@ -332,13 +341,13 @@ async function translateArticle(
         console.warn(`  ${locale}/${article.slug}: retrying — ${(error as Error).message}`);
         result = await callGroq(apiKey, locale, batch);
       } catch (retryError) {
-        // Leave these segments untranslated rather than losing the whole run;
-        // a later invocation picks them up because they were never cached.
+        // Record the range and keep going: the surrounding segments are still
+        // worth keeping, and a later pass retries only what is missing.
         console.warn(
-          `  ${locale}/${article.slug}: skipped ${chunk.length} segments — ${(retryError as Error).message}`,
+          `  ${locale}/${article.slug}: ${chunk.length} segments failed — ${(retryError as Error).message}`,
         );
-        incomplete = true;
-        await new Promise((resolve) => setTimeout(resolve, 8000));
+        failed.push(...chunk);
+        await pace(TPM);
         continue;
       }
     }
@@ -351,19 +360,44 @@ async function translateArticle(
     done += chunk.length;
     console.log(`  ${locale}/${article.slug}: ${done}/${segments.length}`);
 
-    // Reserve the tokens just spent before the next request goes out.
-    const tokens = Math.ceil(
-      (JSON.stringify(batch).length + JSON.stringify(result).length) / 4,
-    );
+    // Reserve an over-estimate of what this request consumed before the next
+    // one goes out, so the rolling window is respected rather than chased.
+    const tokens =
+      estimateTokens(JSON.stringify(batch), locale) + estimateTokens(JSON.stringify(result), locale);
     await pace(tokens);
   }
 
-  // A partially translated article must not be written: the missing segments
-  // would persist as English prose labelled as a translation, and the runtime
-  // would then treat the article as translated. Leaving it out keeps the
-  // English fallback honest and the next run picks it up.
-  if (incomplete) {
-    console.warn(`  ${locale}/${article.slug}: not saved, will retry on the next run`);
+  // One more pass over whatever still failed, after the tokens from this run
+  // have aged out of the window. Most failures are saturation, not bad content,
+  // so this usually clears them without abandoning the article.
+  if (failed.length) {
+    await pace(TPM);
+    const retry: Record<string, string> = {};
+    for (const index of failed) retry[index] = segments[index];
+    try {
+      const result = await callGroq(apiKey, locale, retry);
+      const problems = checkStructure(retry, result);
+      if (problems.length) throw new Error(problems.slice(0, 2).join("; "));
+      for (const index of failed) {
+        translated[index] = result[index];
+        localeCache[`${article.slug}:${index}`] = { h: hashes[index], t: result[index] };
+      }
+      failed.length = 0;
+    } catch (error) {
+      console.warn(`  ${locale}/${article.slug}: still failing — ${(error as Error).message}`);
+    }
+  }
+
+  // Persist what did succeed so the next run only retries the gaps, and never
+  // write a partial article: the runtime would treat it as fully translated.
+  for (const index of pending) {
+    if (translated[index] !== undefined && !localeCache[`${article.slug}:${index}`]) {
+      localeCache[`${article.slug}:${index}`] = { h: hashes[index], t: translated[index] };
+    }
+  }
+
+  if (failed.length) {
+    console.warn(`  ${locale}/${article.slug}: ${failed.length} segments outstanding, not saved`);
     return null;
   }
 
