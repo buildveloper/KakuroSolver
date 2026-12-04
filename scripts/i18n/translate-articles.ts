@@ -189,6 +189,9 @@ Rules:
 - Match the source register: instructional, direct, second person. Do not add or drop sentences.
 - Never leave a value in English unless it is a proper noun (Kakuro, KakuroSolver, Paddle).`;
 
+/** An error that retrying cannot fix — abort the whole run immediately. */
+class FatalError extends Error {}
+
 async function callGroq(
   apiKey: string,
   locale: string,
@@ -223,6 +226,7 @@ async function callGroq(
   } catch (error) {
     // Undici hides the useful part in `cause`; surface it and retry, because a
     // dropped socket says nothing about whether the request was valid.
+    if (error instanceof FatalError) throw error;
     const cause = (error as { cause?: { code?: string; message?: string } }).cause;
     const detail = cause?.code ?? cause?.message ?? (error as Error).message;
     if (attempt > 6) throw new Error(`network: ${detail}`);
@@ -242,7 +246,17 @@ async function callGroq(
 
   if (!response.ok) {
     const detail = await response.text().catch(() => "");
-    throw new Error(`Groq ${response.status}: ${detail.slice(0, 300)}`);
+    // 402 is a billing problem: retrying cannot fix it, and continuing would
+    // grind through every remaining article producing nothing.
+    if (response.status === 402 || /insufficient|balance/i.test(detail)) {
+      throw new FatalError(
+        `${providerName}: account has insufficient balance. Top up, or switch provider with --provider groq`,
+      );
+    }
+    if (response.status === 401 || response.status === 403) {
+      throw new FatalError(`${providerName}: rejected the API key (${response.status})`);
+    }
+    throw new Error(`${providerName} ${response.status}: ${detail.slice(0, 300)}`);
   }
 
   const data = (await response.json()) as { choices?: { message?: { content?: string } }[] };
@@ -372,10 +386,12 @@ async function translateArticle(
       const problems = checkStructure(batch, result);
       if (problems.length) throw new Error(problems.slice(0, 3).join("; "));
     } catch (error) {
+      if (error instanceof FatalError) throw error;
       try {
         console.warn(`  ${locale}/${article.slug}: retrying — ${(error as Error).message}`);
         result = await callGroq(apiKey, locale, batch);
       } catch (retryError) {
+        if (retryError instanceof FatalError) throw retryError;
         console.warn(
           `  ${locale}/${article.slug}: ${chunk.length} segments failed — ${(retryError as Error).message}`,
         );
@@ -422,6 +438,7 @@ async function translateArticle(
       }
       failed.length = 0;
     } catch (error) {
+      if (error instanceof FatalError) throw error;
       console.warn(`  ${locale}/${article.slug}: still failing — ${(error as Error).message}`);
     }
   }
@@ -515,6 +532,13 @@ async function main() {
 }
 
 main().catch((error) => {
+  if (error instanceof FatalError) {
+    // Nothing was lost: every article already written stays on disk and the
+    // cache means the next run resumes rather than restarting.
+    console.error(`\nSTOPPED: ${error.message}`);
+    console.error("Progress so far is on disk — re-run once the account is fixed.");
+    process.exit(2);
+  }
   console.error(`\nFAILED: ${(error as Error).message}`);
   process.exit(1);
 });

@@ -101,6 +101,18 @@ only changed paragraphs are re-requested. An article with any untranslated
 paragraph is never written, so a locale never serves partial English labelled
 as a translation. Check progress with `npm run i18n:article-status`.
 
+Two providers, both OpenAI-compatible:
+
+| Command | Rate limit | Cost |
+|---|---|---|
+| `npm run i18n:articles` (Groq, default) | 8,000 tokens/min — roughly 16h for the corpus | free |
+| `npm run i18n:articles -- --provider deepseek` | far higher | ~$0.40 per locale |
+
+DeepSeek is the one to use for a full run; a corpus costs about $2.50 in total.
+The corpus currently stands at 194/720 (Spanish, French and German complete).
+An article that is not translated yet renders in English and is marked `noindex`,
+so partial coverage is safe to deploy.
+
 **UI translation coverage** — 100% of the 506 message keys are translated into
 all 24 locales (`npm run i18n:check` enforces it). Regenerate after editing
 `messages/en/common.json` with `npm run i18n:build`, which only pays for changed
