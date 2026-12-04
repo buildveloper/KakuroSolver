@@ -1,0 +1,1478 @@
+{
+  "how-to-solve-kakuro:0": {
+    "h": "6ab509ec6b8fb68e",
+    "t": "Come risolvere il Kakuro: guida completa passo passo per principianti"
+  },
+  "how-to-solve-kakuro:1": {
+    "h": "4ed021ddbf1389a2",
+    "t": "Impara il Kakuro partendo dalle regole: come funzionano le sequenze, come le combinazioni determinano le caselle e l'ordine esatto delle tecniche che ti porta dalla prima griglia alla soluzione completa."
+  },
+  "how-to-solve-kakuro:2": {
+    "h": "a9b75d9c1fd1600f",
+    "t": "Come risolvere il Kakuro: guida passo passo per principianti"
+  },
+  "how-to-solve-kakuro:3": {
+    "h": "203393932f857759",
+    "t": "Impara a risolvere il Kakuro passo passo: le due regole, come le combinazioni determinano le caselle e l'ordine esatto delle tecniche che sblocca le griglie più difficili."
+  },
+  "how-to-solve-kakuro:4": {
+    "h": "26e69c9d54d9e8da",
+    "t": "Il Kakuro sembra un cruciverba che ha inghiottito un quaderno di aritmetica. Non è né l'uno né l'altro. Una volta compresi due vincoli — ogni sequenza somma al proprio indizio stampato e nessuna cifra si ripete all'interno di una sequenza — il puzzle diventa una serie di piccole deduzioni affidabili. Questa guida percorre l'intero cammino: la notazione, le prime mosse, la scala delle tecniche e come recuperare quando ci si blocca."
+  },
+  "how-to-solve-kakuro:5": {
+    "h": "8cfb65045db79b2f",
+    "t": "## Cosa contiene realmente una griglia di Kakuro"
+  },
+  "how-to-solve-kakuro:6": {
+    "h": "e582a8aff34497c6",
+    "t": "Una griglia di Kakuro contiene tre tipi di informazioni:"
+  },
+  "how-to-solve-kakuro:7": {
+    "h": "1b34dc70c6dc43ca",
+    "t": "- **Le caselle bianche** contengono una singola cifra da 1 a 9. Sono le caselle che riempi.\n- **Le caselle indizio nere** riportano uno o due totali. Il numero nell'angolo in alto a destra appartiene alla sequenza che va verso destra. Il numero nell'angolo in basso a sinistra appartiene alla sequenza che va verso il basso.\n- **Le sequenze** sono i tratti orizzontali o verticali di caselle bianche tra le caselle nere. Ogni sequenza ha esattamente un totale dell'indizio e una lunghezza fissa."
+  },
+  "how-to-solve-kakuro:8": {
+    "h": "861e2ef6c46ceaf7",
+    "t": "Una casella che si trova sia in una sequenza orizzontale sia in una verticale è il caso interessante. Deve soddisfare entrambi gli indizi contemporaneamente, e proprio in questa sovrapposizione risiede quasi tutta la potenza del Kakuro."
+  },
+  "how-to-solve-kakuro:9": {
+    "h": "af9bffc4f18cdca5",
+    "t": "## Le due regole che fanno tutto il lavoro"
+  },
+  "how-to-solve-kakuro:10": {
+    "h": "1802645cff522a7d",
+    "t": "**Regola uno: una sequenza somma al proprio indizio.** Se una sequenza orizzontale di tre caselle riporta 12, quelle tre cifre devono sommare esattamente a 12."
+  },
+  "how-to-solve-kakuro:11": {
+    "h": "b1dc51bfd634d2e2",
+    "t": "**Regola due: le cifre non si ripetono mai all'interno di una sequenza.** Una sequenza di tre caselle non può essere 4-4-4, anche se la somma è 12. Deve essere composta da tre cifre diverse da 1 a 9."
+  },
+  "how-to-solve-kakuro:12": {
+    "h": "329dedf29e38f61a",
+    "t": "La seconda regola è ciò che rende il Kakuro risolvibile senza tentativi. Impone anche un limite rigido di lunghezza: una sequenza non può mai essere più lunga di nove caselle, perché sono disponibili solo nove cifre distinte. Impone anche limiti di somma. Una sequenza di *n* caselle non può mai totalizzare meno di 1+2+…+*n*, né più della somma delle *n* cifre più grandi. Una sequenza di due caselle va quindi da 3 a 17; una sequenza di tre caselle da 6 a 24."
+  },
+  "how-to-solve-kakuro:13": {
+    "h": "aae789931e95f998",
+    "t": "## Perché le combinazioni sono il vero linguaggio del Kakuro"
+  },
+  "how-to-solve-kakuro:14": {
+    "h": "19921545578323a9",
+    "t": "Prima di inserire una singola cifra, puoi porre una domanda con una risposta precisa: data una sequenza di tre caselle che totalizza 7, quali insiemi di cifre sono possibili?"
+  },
+  "how-to-solve-kakuro:15": {
+    "h": "372bc2ecdb34e61b",
+    "t": "Solo uno: 1, 2 e 4."
+  },
+  "how-to-solve-kakuro:16": {
+    "h": "670e497db182f20f",
+    "t": "Questa è una deduzione completa senza guardare il resto della griglia. Un 7 su tre caselle non può essere 1-2-3 (troppo piccolo), non può contenere un 5 (troppo grande) e non può usare una cifra ripetuta. La casella non è solo *vincolata*; se ne conosce il contenuto come insieme."
+  },
+  "how-to-solve-kakuro:17": {
+    "h": "a56c1cba348a28cd",
+    "t": "Questa è la differenza tra Kakuro e Sudoku. Nel Sudoku, le prime mosse sono quasi sempre posizionali — elimini i candidati finché una casella non ha una sola opzione. Nel Kakuro, spesso è l'indizio stesso a fornirti in un colpo l'intero insieme di cifre. Imparare a leggere gli indizi come insiemi anziché come singoli numeri è il più grande passo singolo da principiante a solutore competente."
+  },
+  "how-to-solve-kakuro:18": {
+    "h": "e575a86dba7a94fe",
+    "t": "La nostra [tabella di riferimento delle combinazioni](/kakuro-combinations) elenca ogni lunghezza di sequenza da 2 a 9 caselle, con tutti gli insiemi di cifre validi, il conteggio per ogni totale e quali cifre compaiono in ogni combinazione. Tienila aperta mentre impari."
+  },
+  "how-to-solve-kakuro:19": {
+    "h": "a0f1549e598a0022",
+    "t": "## L'ordine delle tecniche"
+  },
+  "how-to-solve-kakuro:20": {
+    "h": "feed24ccb4faf413",
+    "t": "Il Kakuro premia un ordine di scansione coerente. Applicale in sequenza e ricomincia dall'inizio ogni volta che inserisci una cifra."
+  },
+  "how-to-solve-kakuro:21": {
+    "h": "12db5ff190ef5d3f",
+    "t": "### 1. Combinazioni uniche"
+  },
+  "how-to-solve-kakuro:22": {
+    "h": "df70b08d00c42047",
+    "t": "Scansiona gli indizi stampati alla ricerca di totali con un solo insieme di cifre valido. Questi forzano subito delle cifre."
+  },
+  "how-to-solve-kakuro:23": {
+    "h": "802b9355ee1d7f97",
+    "t": "Per due caselle: 3 è (1,2) e 17 è (8,9). Per tre caselle: 6 è (1,2,3) e 24 è (7,8,9). Per quattro caselle: 10 è (1,2,3,4) e 30 è (6,7,8,9)."
+  },
+  "how-to-solve-kakuro:24": {
+    "h": "5e5f227b60be3773",
+    "t": "Gli estremi sono facili da memorizzare. Quelli preziosi sono i quasi estremi: un 7 su tre caselle ha esattamente una combinazione (1,2,4), e un 23 su tre caselle ne ha esattamente una (6,8,9). Questi compaiono costantemente nei puzzle reali."
+  },
+  "how-to-solve-kakuro:25": {
+    "h": "9baa3b83f7c84537",
+    "t": "### 2. Cifre sempre incluse"
+  },
+  "how-to-solve-kakuro:26": {
+    "h": "dc5610daa15db557",
+    "t": "Alcuni totali hanno diverse combinazioni, ma una cifra compare in tutte. Un 4 su due caselle può essere solo 1+3, quindi entrambe le cifre sono forzate — come in una combinazione unica. Ma considera un 8 su tre caselle: le combinazioni sono (1,2,5) e (1,3,4). La cifra 1 compare in entrambe. Ogni casella di quella sequenza può ora escludere da 2 a 9 per quanto riguarda questa sequenza, e una delle tre caselle dovrà prima o poi essere 1."
+  },
+  "how-to-solve-kakuro:27": {
+    "h": "f74548dec8d2aceb",
+    "t": "Le cifre sempre incluse sono potenti a metà soluzione, quando elimini anziché inserire."
+  },
+  "how-to-solve-kakuro:28": {
+    "h": "6b50240ad3cc1461",
+    "t": "### 3. Singoli nudi"
+  },
+  "how-to-solve-kakuro:29": {
+    "h": "5b9113690679ae5e",
+    "t": "Una casella le cui due sequenze incrociate lasciano ciascuna una sola opzione superstite è un singolo nudo. Inseriscila e continua."
+  },
+  "how-to-solve-kakuro:30": {
+    "h": "70c467df3b5c9907",
+    "t": "### 4. Singoli nascosti"
+  },
+  "how-to-solve-kakuro:31": {
+    "h": "0d6b16496970503e",
+    "t": "Una casella può avere tre cifre candidate, ma se una di quelle cifre non può stare in nessun'altra casella della sequenza, deve andare qui. È la stessa idea del singolo nascosto del Sudoku, applicata alle sequenze anziché alle righe."
+  },
+  "how-to-solve-kakuro:32": {
+    "h": "f207eead86b56148",
+    "t": "### 5. Intersezione"
+  },
+  "how-to-solve-kakuro:33": {
+    "h": "d470c7a8fc75fb71",
+    "t": "Prendi una casella e interseca l'insieme di cifre della sua sequenza orizzontale con l'insieme di cifre della sua sequenza verticale. Spesso l'intersezione è una singola cifra. È la tecnica più redditizia sulle griglie medie e quella che i principianti usano meno, perché richiede di tenere a mente due insiemi di indizi contemporaneamente."
+  },
+  "how-to-solve-kakuro:34": {
+    "h": "d98333779bab2245",
+    "t": "### 6. Catene di contraddizione"
+  },
+  "how-to-solve-kakuro:35": {
+    "h": "fddb91dd5c17915e",
+    "t": "Quando non si applica nient'altro, scegli la casella più vincolata, ipotizza una cifra e propaga. Se l'ipotesi viola una regola, elimina quella cifra. Questa è deduzione, non tentativo, a condizione che tu registri il ramo per poterlo annullare in modo pulito. La nostra [guida alle tecniche](/kakuro-techniques) copre la versione disciplinata."
+  },
+  "how-to-solve-kakuro:36": {
+    "h": "c7d20397bcb1c712",
+    "t": "## Una prima griglia svolta"
+  },
+  "how-to-solve-kakuro:37": {
+    "h": "9ab55c5096e2e139",
+    "t": "Considera una griglia 5×5 con un'unica sequenza orizzontale di tre caselle che totalizza 7, incrociata al centro da una sequenza verticale di due caselle che totalizza 3."
+  },
+  "how-to-solve-kakuro:38": {
+    "h": "eadb14f040ca2f8d",
+    "t": "La sequenza orizzontale deve essere 1, 2 e 4. La sequenza verticale deve essere 1 e 2. La casella centrale condivisa appartiene a entrambe, quindi la sua cifra deve stare in {1,2,4} e in {1,2} — lasciando 1 o 2."
+  },
+  "how-to-solve-kakuro:39": {
+    "h": "e39ee8d3122b0331",
+    "t": "Ora guarda le estremità della sequenza orizzontale. Se la casella centrale è 2, le cifre rimanenti 1 e 4 riempiono le estremità. Se la casella centrale è 1, le estremità prendono 2 e 4. Entrambe le possibilità sono valide, quindi il centro non è ancora forzato. Ma hai eliminato 4 dalla casella centrale e 3 da entrambe le sequenze — informazioni che non avevi un minuto fa."
+  },
+  "how-to-solve-kakuro:40": {
+    "h": "4b5365b689ebff72",
+    "t": "Aggiungi un altro indizio — supponi che la casella all'estremità sinistra appartenga anche a una sequenza verticale che totalizza 4 con un'altra casella. Quella sequenza richiede cifre da {1,3}, quindi la casella di sinistra è 1 o 3. Intersecando con {1,2,4}: la casella di sinistra deve essere 1. La sequenza orizzontale si risolve ora in 1, 2, 4 con il centro forzato a 2 dal 3 su due caselle. L'intero puzzle crolla in tre deduzioni."
+  },
+  "how-to-solve-kakuro:41": {
+    "h": "4b8f6efe3c3e8c25",
+    "t": "Questa è la forma di ogni soluzione del Kakuro: una piccola deduzione locale crea la successiva."
+  },
+  "how-to-solve-kakuro:42": {
+    "h": "52dffa57007f0c6c",
+    "t": "## Quando ti blocchi"
+  },
+  "how-to-solve-kakuro:43": {
+    "h": "ba6f2f088e8179af",
+    "t": "Bloccarsi di solito significa una di quattro cose:"
+  },
+  "how-to-solve-kakuro:44": {
+    "h": "07584f3fba129d16",
+    "t": "- **Hai inserito una cifra che viola una sequenza.** Controlla ogni sequenza che contiene il tuo inserimento più recente alla ricerca di duplicati prima di andare avanti.\n- **Stai lavorando nella regione sbagliata.** Abbandona un'area bloccata e risolvi altrove. Le nuove cifre altrove riducono i candidati qui.\n- **Hai mancato una cifra sempre inclusa.** Rileggi le sequenze lunghe; spesso nascondono cifre forzate che le sequenze corte non hanno.\n- **Stai trattando un candidato come un inserimento.** Che una cifra sia *possibile* non significa che sia *richiesta*. Solo le combinazioni uniche, i candidati singoli e i singoli nascosti giustificano una scrittura."
+  },
+  "how-to-solve-kakuro:45": {
+    "h": "2ef4c06404a2c46a",
+    "t": "## Controllare il proprio lavoro"
+  },
+  "how-to-solve-kakuro:46": {
+    "h": "e20f119ed700c761",
+    "t": "Prima di fidarti di una soluzione, verifica tre cose: ogni sequenza somma al proprio indizio, nessuna cifra si ripete all'interno di alcuna sequenza e ogni casella bianca è riempita. Qualsiasi risolutore che non ti mostri questi controlli ti sta chiedendo di fidarti ciecamente."
+  },
+  "how-to-solve-kakuro:47": {
+    "h": "c563d6575a6bd47a",
+    "t": "Il Kakuro Solver esegue tutti e tre i controlli e mostra ogni deduzione con la sequenza e l'indizio che l'hanno prodotta — ed è questo il punto. Una griglia risolta non ti insegna nulla. Una sequenza di deduzioni che puoi seguire ti insegna il puzzle.\n## Cosa fare quando non si risolve in modo così lineare"
+  },
+  "how-to-solve-kakuro:48": {
+    "h": "84a28ba08f253377",
+    "t": "Le griglie reali 9×9 non ti consegnano quattro indizi forzati di fila. Il metodo resta valido, ma il ritmo cambia."
+  },
+  "how-to-solve-kakuro:49": {
+    "h": "ade6d66c779090fc",
+    "t": "Inserirai una o due cifre dai totali forzati, poi dovrai lavorare su un incrocio, poi ne inserirai un'altra e poi farai di nuovo una scansione. L'ordine delle tecniche resta lo stesso; aumenta il numero di scansioni dedicate."
+  },
+  "how-to-solve-kakuro:50": {
+    "h": "78e29f2e511e8a67",
+    "t": ":::tip\nTieni un conteggio aggiornato di quanti indizi hai identificato come forzati ma non hai ancora inserito. Ogni volta che quel conteggio è sopra zero, hai del lavoro da fare che non richiede nuovi ragionamenti. Svuotalo prima di scansionare di nuovo.\n:::"
+  },
+  "how-to-solve-kakuro:51": {
+    "h": "1f40069d2b2757c4",
+    "t": ":::mistake\nRisolvere un piccolo puzzle illustrativo e concludere di aver capito il Kakuro. L'esempio 4×4 qui sopra è volutamente degenere — ogni indizio è forzato. Un vero 9×9 avrà sequenze con otto o dieci combinazioni, e l'abilità di cui hai davvero bisogno è lavorare con quelle, non con quelle banali.\n:::"
+  },
+  "how-to-solve-kakuro:52": {
+    "h": "45747405ba18abed",
+    "t": "Qual è la differenza tra un Kakuro e un cruciverba?"
+  },
+  "how-to-solve-kakuro:53": {
+    "h": "32494f0f4f282b06",
+    "t": "Un cruciverba riempie una griglia con parole; il Kakuro riempie con le cifre da 1 a 9 in modo che ogni sequenza sommi al proprio indizio stampato. La sola logica determina ogni cifra, ed è per questo che il Kakuro viene spesso descritto come un cruciverba di numeri."
+  },
+  "how-to-solve-kakuro:54": {
+    "h": "cc915bdaa9a12eda",
+    "t": "In una sequenza di Kakuro, una cifra può ripetersi?"
+  },
+  "how-to-solve-kakuro:55": {
+    "h": "e97d76a8bb1f8d62",
+    "t": "No. All'interno di una singola sequenza orizzontale o verticale, una cifra può comparire al massimo una volta. È questa restrizione a rendere utili le tabelle delle combinazioni: una sequenza di due caselle che totalizza 4 può essere solo 1 e 3."
+  },
+  "how-to-solve-kakuro:56": {
+    "h": "2467f4cb9771ce2b",
+    "t": "Quanto tempo richiede un Kakuro per principianti?"
+  },
+  "how-to-solve-kakuro:57": {
+    "h": "2a14d7d43172c0e6",
+    "t": "Una griglia 5×5 o 6×6 richiede di solito a un principiante da cinque a quindici minuti. Una volta migliorata la memoria delle combinazioni, molti solutori completano la stessa dimensione in due o tre minuti."
+  },
+  "how-to-solve-kakuro:58": {
+    "h": "4c259999f5a6e2d6",
+    "t": "Tabella delle combinazioni del Kakuro"
+  },
+  "how-to-solve-kakuro:59": {
+    "h": "abf0d23ea9932d35",
+    "t": "l'intera scala delle tecniche"
+  },
+  "how-to-solve-kakuro:60": {
+    "h": "69db18bb2b78514b",
+    "t": "Regole del Kakuro per principianti"
+  },
+  "how-to-solve-kakuro:61": {
+    "h": "67eb05e14b649dd5",
+    "t": "risolutore di Kakuro gratuito"
+  },
+  "kakuro-combinations:0": {
+    "h": "d5e0950bd25f230f",
+    "t": "Combinazioni di Kakuro: il riferimento completo per 2-9 celle"
+  },
+  "kakuro-combinations:1": {
+    "h": "d1b84636158a6528",
+    "t": "Ogni combinazione di cifre del Kakuro da 2 a 9 celle, con i conteggi, le cifre sempre incluse e i totali che impongono un'unica risposta. La tabella che userai davvero mentre risolvi."
+  },
+  "kakuro-combinations:2": {
+    "h": "9d4665ed1c9f9d09",
+    "t": "Tabella delle combinazioni di Kakuro: ogni somma per 2–9 celle"
+  },
+  "kakuro-combinations:3": {
+    "h": "a1b12c9414dd4126",
+    "t": "Combinazioni di Kakuro per ogni lunghezza di sequenza da 2 a 9 celle, con i conteggi, le cifre sempre incluse e i totali che impongono un'unica risposta."
+  },
+  "kakuro-combinations:4": {
+    "h": "bd85cd6a797c7ea5",
+    "t": "La maggior parte delle pagine sul Kakuro ti dice di «imparare le combinazioni». Pochissime ti mostrano la tabella vera e propria, e ancora meno spiegano quali voci contano. Questa pagina ti offre il riferimento completo per sequenze da due a nove celle, oltre al ragionamento che ti permette di usarlo mentre risolvi invece di copiarlo alla cieca."
+  },
+  "kakuro-combinations:5": {
+    "h": "f0d5ddba6985f307",
+    "t": "Lo [strumento interattivo per le combinazioni](/kakuro-combinations) mostra ogni insieme per qualsiasi lunghezza e totale, con filtro in tempo reale. Questo articolo è la spiegazione che lo accompagna."
+  },
+  "kakuro-combinations:6": {
+    "h": "f53ecb26979e5498",
+    "t": "## L'aritmetica dietro la tabella"
+  },
+  "kakuro-combinations:7": {
+    "h": "495787276f6a9082",
+    "t": "Per una sequenza di *n* celle, il totale minimo è la somma delle *n* cifre più piccole, e il massimo è la somma delle *n* cifre più grandi."
+  },
+  "kakuro-combinations:8": {
+    "h": "b8b17d715f9cb0c4",
+    "t": "| Celle | Minimo | Massimo | Totali validi |\n|-------|---------|---------|--------------|\n| 2 | 3 (1+2) | 17 (8+9) | 15 |\n| 3 | 6 (1+2+3) | 24 (7+8+9) | 19 |\n| 4 | 10 (1+2+3+4) | 30 (6+7+8+9) | 21 |\n| 5 | 15 | 35 | 21 |\n| 6 | 21 | 39 | 19 |\n| 7 | 28 | 42 | 15 |\n| 8 | 36 | 44 | 9 |\n| 9 | 45 | 45 | 1 |"
+  },
+  "kakuro-combinations:9": {
+    "h": "f7a438a0646d1195",
+    "t": "Due cose meritano attenzione. Primo, il numero di totali validi raggiunge il picco a quattro e cinque celle e poi cala bruscamente — a otto celle ci sono solo nove somme possibili, quindi le sequenze lunghe sono molto più vincolate di quanto sembrino. Secondo, una sequenza di nove celle ha esattamente una possibilità: tutte le cifre da 1 a 9."
+  },
+  "kakuro-combinations:10": {
+    "h": "8b13250b48168f49",
+    "t": "## Gli estremi: sempre unici"
+  },
+  "kakuro-combinations:11": {
+    "h": "cb6dc7897a26d250",
+    "t": "Per ogni lunghezza di sequenza, i totali minimo e massimo ammettono esattamente un insieme di cifre:"
+  },
+  "kakuro-combinations:12": {
+    "h": "7ade83e8c4bdc20c",
+    "t": "- **2 celle:** 3 = (1,2) · 17 = (8,9)\n- **3 celle:** 6 = (1,2,3) · 24 = (7,8,9)\n- **4 celle:** 10 = (1,2,3,4) · 30 = (6,7,8,9)\n- **5 celle:** 15 = (1,2,3,4,5) · 35 = (5,6,7,8,9)\n- **6 celle:** 21 = (1…6) · 39 = (4…9)\n- **7 celle:** 28 = (1…7) · 42 = (3…9)\n- **8 celle:** 36 = (1…8) · 44 = (2…9)\n- **9 celle:** 45 = tutte le nove cifre"
+  },
+  "kakuro-combinations:13": {
+    "h": "e09b8787d2df3f24",
+    "t": "Queste sono le voci da memorizzare per prime, perché non richiedono alcuno sforzo di memoria — puoi ricavarle in un secondo dalle formule del minimo e del massimo."
+  },
+  "kakuro-combinations:14": {
+    "h": "3483d02b49e3250c",
+    "t": "## I quasi estremi: le voci che contano di più"
+  },
+  "kakuro-combinations:15": {
+    "h": "67927de1c4ebbd37",
+    "t": "I puzzle reali usano raramente gli estremi assoluti, perché chi crea i puzzle sa che chi risolve li controlla per primi. Le voci preziose si trovano a uno o due passi dagli estremi, dove il totale ammette ancora esattamente una combinazione ma non sembra un estremo ovvio."
+  },
+  "kakuro-combinations:16": {
+    "h": "2ff8f8c612d31e83",
+    "t": "| Celle | Totale | Unica combinazione |\n|-------|-------|------------------|\n| 2 | 4 | 1, 3 |\n| 2 | 16 | 7, 9 |\n| 3 | 7 | 1, 2, 4 |\n| 3 | 8 | 1, 2, 5 · 1, 3, 4 (due — non unica) |\n| 3 | 23 | 6, 8, 9 |\n| 3 | 22 | 5, 8, 9 · 6, 7, 9 (due) |\n| 4 | 11 | 1, 2, 3, 5 |\n| 4 | 29 | 5, 7, 8, 9 |\n| 5 | 16 | 1, 2, 3, 4, 6 |\n| 5 | 34 | 4, 6, 7, 8, 9 |"
+  },
+  "kakuro-combinations:17": {
+    "h": "3c6ef8b9c7e11fdc",
+    "t": "Nota lo schema: più ti allontani dall'estremo, più combinazioni esistono, e lo schema è simmetrico. Un totale *t* per una lunghezza *n* ha lo stesso numero di combinazioni del totale *10n − t*, con ogni cifra sostituita dal suo complemento a dieci."
+  },
+  "kakuro-combinations:18": {
+    "h": "ce006163ebb5ea55",
+    "t": "Questa simmetria è una scorciatoia autentica. Devi imparare solo la metà inferiore di ogni riga; la metà superiore la rispecchia."
+  },
+  "kakuro-combinations:19": {
+    "h": "def2ce2daddbd2a8",
+    "t": "## Le cifre sempre incluse"
+  },
+  "kakuro-combinations:20": {
+    "h": "38adcf6ef03959b4",
+    "t": "Una cifra che compare in ogni combinazione per una data lunghezza e un dato totale è obbligata a comparire da qualche parte nella sequenza. Casi classici:"
+  },
+  "kakuro-combinations:21": {
+    "h": "db50d7300cc43941",
+    "t": "- **2 celle, 4:** solo (1,3), quindi sia 1 sia 3 sono obbligate.\n- **3 celle, 8:** (1,2,5) e (1,3,4) — la cifra 1 è in entrambe.\n- **3 celle, 9:** (1,2,6), (1,3,5), (2,3,4) — nessuna cifra è universale."
+  },
+  "kakuro-combinations:22": {
+    "h": "a8857255ebe5eeed",
+    "t": "Le cifre sempre incluse sono utili perché permettono di eliminare candidati dalle altre celle senza inserire nulla. Se un 8 di tre celle deve contenere un 1, allora nessuna cella di quella sequenza può essere 7, 8 o 9."
+  },
+  "kakuro-combinations:23": {
+    "h": "69f8e49a9478058a",
+    "t": "## Cifre completamente escluse"
+  },
+  "kakuro-combinations:24": {
+    "h": "c613b777f9fd1081",
+    "t": "L'immagine speculare: alcune cifre non possono comparire affatto per un dato totale. Un 3 di due celle esclude ogni cifra da 3 in su. Un 7 di tre celle esclude da 5 a 9. Le cifre escluse sono spesso più utili di quelle incluse, perché riducono subito i candidati di una sequenza che si incrocia."
+  },
+  "kakuro-combinations:25": {
+    "h": "19407ac7b03a6f11",
+    "t": "## Usare la tabella mentre risolvi"
+  },
+  "kakuro-combinations:26": {
+    "h": "9c9edc01d4fb5873",
+    "t": "Il flusso di lavoro che funziona:"
+  },
+  "kakuro-combinations:27": {
+    "h": "1093a5b00230b338",
+    "t": "1. **Cerca prima i totali unici.** Qualsiasi indizio che corrisponde a una voce unica è una deduzione gratuita.\n2. **Per tutto il resto, controlla le esclusioni.** Quali cifre sono impossibili qui? Eliminale da ogni cella della sequenza.\n3. **Interseca agli incroci.** L'insieme reale dei candidati di una cella è l'intersezione delle sue possibilità orizzontali e verticali. Con due insiemi di esclusioni, spesso si riduce a una o due cifre.\n4. **Ripeti la scansione dopo ogni inserimento.** Una cifra obbligata può rendere unica una sequenza vicina."
+  },
+  "kakuro-combinations:28": {
+    "h": "9ce432d7259ced24",
+    "t": "L'errore che fanno i principianti è cercare di tenere in memoria l'intera tabella. Non ne hai bisogno. Ti servono gli estremi, i quasi estremi per due e tre celle e l'abitudine di chiederti «quali cifre sono escluse qui?»."
+  },
+  "kakuro-combinations:29": {
+    "h": "60097e2cf1b547e6",
+    "t": "## Una nota sulle sequenze lunghe"
+  },
+  "kakuro-combinations:30": {
+    "h": "76db30575c8895f3",
+    "t": "Le sequenze da cinque celle in su sembrano intimidatorie ma di solito sono il posto più facile in cui trovare esclusioni, proprio perché i loro totali validi si concentrano. Una sequenza di otto celle ha solo nove totali possibili, quindi le cifre sono strettamente vincolate anche se il numero di combinazioni appare grande a prima vista."
+  },
+  "kakuro-combinations:31": {
+    "h": "17a5ac84b5f004f2",
+    "t": "Quando un puzzle si blocca, guarda la sequenza più lunga invece della più corta. È controintuitivo, ed è corretto il più delle volte."
+  },
+  "kakuro-combinations:32": {
+    "h": "2f169370e2707b02",
+    "t": "## Dove proseguire"
+  },
+  "kakuro-combinations:33": {
+    "h": "2c17fd1d23bc778c",
+    "t": "La [tabella interattiva](/kakuro-combinations) ti permette di filtrare per lunghezza e totale e vedere direttamente i conteggi. Se vuoi il lato tecnico invece del riferimento, la [guida alle tecniche](/kakuro-techniques) spiega dove ogni voce della tabella si inserisce in una risoluzione reale, e il [risolutore](/kakuro-combinations) ti mostrerà l'analisi delle combinazioni in tempo reale per qualsiasi griglia inserisci.\n## Come sviluppare il recupero delle combinazioni senza memorizzare tabelle"
+  },
+  "kakuro-combinations:34": {
+    "h": "385942ef6f482c52",
+    "t": "La maggior parte delle persone cerca di imparare le tabelle leggendole. Non funziona, perché la memoria si costruisce recuperando, non con l'esposizione."
+  },
+  "kakuro-combinations:35": {
+    "h": "f821ae65e2d9515b",
+    "t": "Ecco il metodo che funziona, e richiede circa due settimane di brevi esercizi quotidiani."
+  },
+  "kakuro-combinations:36": {
+    "h": "2477350289ce141d",
+    "t": "### Dal giorno uno al tre: i quattro totali obbligati di due celle"
+  },
+  "kakuro-combinations:37": {
+    "h": "ebc3326d94468fa6",
+    "t": "Impara 3 = 1,2 · 4 = 1,3 · 16 = 7,9 · 17 = 8,9."
+  },
+  "kakuro-combinations:38": {
+    "h": "8a906b948d0cd8ae",
+    "t": "Non memorizzare nient'altro. Risolvi tre griglie facili al giorno e, ogni volta che ne vedi uno, pronuncia la coppia ad alta voce prima di inserirla. Volume di recupero, non ampiezza di copertura."
+  },
+  "kakuro-combinations:39": {
+    "h": "87e6ce4b769dbcb0",
+    "t": "### Dal giorno quattro al sette: i quattro totali quasi obbligati di tre celle"
+  },
+  "kakuro-combinations:40": {
+    "h": "157a7a2d4fd28dac",
+    "t": "Aggiungi 6 = 1,2,3 · 7 = 1,2,4 · 23 = 6,8,9 · 24 = 7,8,9."
+  },
+  "kakuro-combinations:41": {
+    "h": "6db9a27da816f5d4",
+    "t": "Stesso metodo: risolvi griglie e, quando ne incontri uno, enuncia le cifre prima di usarle. Al giorno sette questi otto totali dovrebbero venirti senza sforzo."
+  },
+  "kakuro-combinations:42": {
+    "h": "4f3d4cd7d059a4fa",
+    "t": "### Dal giorno otto al quattordici: gli estremi di quattro e cinque celle"
+  },
+  "kakuro-combinations:43": {
+    "h": "e0cb9e25550f19e4",
+    "t": "Aggiungi 10 = 1,2,3,4 · 11 = 1,2,3,5 · 29 = 5,7,8,9 · 30 = 6,7,8,9 · 15 = 1,2,3,4,5 · 16 = 1,2,3,4,6 · 34 · 35."
+  },
+  "kakuro-combinations:44": {
+    "h": "6135cb17d6b28016",
+    "t": "Sono sedici totali che coprono ogni lunghezza di sequenza, abbastanza per risolvere la maggior parte dei puzzle pubblicati senza mai fermarti a calcolare."
+  },
+  "kakuro-combinations:45": {
+    "h": "c5c7d496c91e8afc",
+    "t": "### Cosa non dovresti memorizzare"
+  },
+  "kakuro-combinations:46": {
+    "h": "59d9b7e21ba86a01",
+    "t": "La parte centrale di ogni riga. Un 20 di quattro celle con dodici combinazioni, o un 26 di cinque celle con tredici, non sarà mai memorizzabile e non deve esserlo. Quei totali si gestiscono con sottrazione ed esclusione, non con la memoria."
+  },
+  "kakuro-combinations:47": {
+    "h": "5dfb927c1258b506",
+    "t": ":::tip\nMetti alla prova la tua memoria nel modo in cui la userai: guarda un indizio su una griglia reale e prova a enunciare il suo insieme di cifre prima di fare qualsiasi altra cosa. Se riesci a farlo per sedici totali senza esitare, possiedi il vocabolario aritmetico da cui dipende il resto del Kakuro. Il pannello delle combinazioni di Kakuro Solver risponde alla stessa domanda per qualsiasi sequenza selezioni.\n:::"
+  },
+  "kakuro-combinations:48": {
+    "h": "88b65bdf20e16e9b",
+    "t": ":::mistake\nImparare le tabelle in ordine numerico crescente. Finirai per conoscere 12, 13 e 14 — le voci meno utili — perché stanno nel mezzo, dove cade il tuo sguardo. Impara in base all'utilità: prima gli estremi, poi i quasi estremi, e ignora del tutto la parte centrale finché gli estremi non saranno automatici.\n:::"
+  },
+  "kakuro-combinations:49": {
+    "h": "11eb7ea1d1c6cb7d",
+    "t": "Qual è il valore minimo possibile di un indizio Kakuro?"
+  },
+  "kakuro-combinations:50": {
+    "h": "5afe90e6edead184",
+    "t": "Per una sequenza di n celle il minimo è 1+2+…+n. Una sequenza di due celle parte da 3, una di tre celle da 6 e una di nove celle da 45."
+  },
+  "kakuro-combinations:51": {
+    "h": "b52c01dc4b5959d5",
+    "t": "Quali totali di Kakuro hanno una sola combinazione?"
+  },
+  "kakuro-combinations:52": {
+    "h": "7b218d201623fdba",
+    "t": "Gli estremi sempre: 3 e 17 per due celle, 6 e 24 per tre, 10 e 30 per quattro e 45 per nove celle. Ci sono complessivamente 39 coppie uniche (lunghezza, totale) tra le sequenze da 2 a 9 celle."
+  },
+  "kakuro-combinations:53": {
+    "h": "2aea7e74381b68c5",
+    "t": "Vale la pena memorizzare le tabelle?"
+  },
+  "kakuro-combinations:54": {
+    "h": "383b14a5f3019c89",
+    "t": "Non tutte. Impara prima gli estremi e le voci con poche combinazioni per 2 e 3 celle; coprono la maggior parte delle deduzioni forzate nei puzzle tipici."
+  },
+  "kakuro-combinations:55": {
+    "h": "8d0ef6ed7fb78c03",
+    "t": "combinazioni di due celle"
+  },
+  "kakuro-combinations:56": {
+    "h": "39b92596c645cc40",
+    "t": "combinazioni di tre celle"
+  },
+  "kakuro-combinations:57": {
+    "h": "1a2a0d826fe4f5fa",
+    "t": "somme uniche che forzano cifre"
+  },
+  "kakuro-combinations:58": {
+    "h": "34c098edb95a8c2b",
+    "t": "come risolvere il Kakuro"
+  },
+  "kakuro-techniques:0": {
+    "h": "964a8665d7aaa4b7",
+    "t": "Tecniche Kakuro nell'ordine in cui applicarle"
+  },
+  "kakuro-techniques:1": {
+    "h": "8e27089303cda7b5",
+    "t": "Una scala di tecniche di risoluzione del Kakuro, dai singoli nudi e nascosti alla logica delle combinazioni uniche fino alle catene di contraddizione, ciascuna con la situazione in cui conviene usarla."
+  },
+  "kakuro-techniques:2": {
+    "h": "cb689a9a44426d0a",
+    "t": "Tecniche Kakuro nell'ordine giusto (scala completa)"
+  },
+  "kakuro-techniques:3": {
+    "h": "60f1cbdf4a7797d5",
+    "t": "Tecniche Kakuro nell'ordine in cui applicarle, dalle combinazioni uniche e dai singoli nascosti alla logica di intersezione e alle catene di contraddizione."
+  },
+  "kakuro-techniques:4": {
+    "h": "6a808125a4bec4e1",
+    "t": "Il Kakuro ha un insieme piccolo e ben definito di tecniche. Formano una scala: ciascuna è necessaria solo quando quelle sopra si bloccano. Applicarle fuori ordine fa perdere tempo, e saltarle porta a indovinare inutilmente."
+  },
+  "kakuro-techniques:5": {
+    "h": "39fb9ea075b4b965",
+    "t": "Questa è la scala, in ordine, con la situazione in cui ciascuna si rivela utile."
+  },
+  "kakuro-techniques:6": {
+    "h": "cfa83575b16d6ff6",
+    "t": "## Livello 1 — Combinazioni uniche"
+  },
+  "kakuro-techniques:7": {
+    "h": "9d58cac03579594c",
+    "t": "**Che cos'è:** un totale di indizio che ammette esattamente un insieme valido di cifre per la lunghezza della sua sequenza."
+  },
+  "kakuro-techniques:8": {
+    "h": "62b099bd01489297",
+    "t": "**Quando usarla:** prima di qualsiasi altra cosa, su ogni griglia. Esamina tutti gli indizi per il totale minimo o massimo della loro lunghezza, oltre ai quasi estremi."
+  },
+  "kakuro-techniques:9": {
+    "h": "a925b8ac418cf381",
+    "t": "**Perché funziona:** non serve alcun ragionamento. Un 6 su tre celle è 1-2-3 e nient'altro. Non l'hai dedotto tu; è l'aritmetica a imporlo."
+  },
+  "kakuro-techniques:10": {
+    "h": "2651360af710bb64",
+    "t": "**Impatto tipico:** sulle griglie facili, le combinazioni uniche e i casi ad esse vicini risolvono la maggior parte del puzzle senza alcun'altra tecnica."
+  },
+  "kakuro-techniques:11": {
+    "h": "f9e6de687eabf8ef",
+    "t": "Il [riferimento alle combinazioni](/kakuro-combinations) elenca ogni totale unico per tutte le lunghezze."
+  },
+  "kakuro-techniques:12": {
+    "h": "7f2756c7204bbd58",
+    "t": "## Livello 2 — Cifre sempre incluse ed escluse"
+  },
+  "kakuro-techniques:13": {
+    "h": "7d61c9b9654f433d",
+    "t": "**Che cos'è:** una cifra che compare in ogni combinazione (forzata da qualche parte nella sequenza), o in nessuna combinazione (impossibile nella sequenza)."
+  },
+  "kakuro-techniques:14": {
+    "h": "10da18e4db1c6984",
+    "t": "**Quando usarla:** non appena le combinazioni uniche sono esaurite. Guarda le sequenze il cui totale ammette due o tre combinazioni, non dozzine."
+  },
+  "kakuro-techniques:15": {
+    "h": "604fc71978a8189d",
+    "t": "**Perché funziona:** ottieni informazioni senza piazzare una cifra. Le cifre escluse riducono immediatamente gli insiemi di candidati delle sequenze che si incrociano, ed è esattamente ciò che alimenta il livello successivo."
+  },
+  "kakuro-techniques:16": {
+    "h": "45de6e0b86dbe89d",
+    "t": "**Esempio:** un 8 su tre celle ammette (1,2,5) e (1,3,4). La cifra 1 è sempre inclusa, quindi ogni cella di quella sequenza esclude 7, 8 e 9."
+  },
+  "kakuro-techniques:17": {
+    "h": "9b3396d7422158d4",
+    "t": "## Livello 3 — Singoli nudi"
+  },
+  "kakuro-techniques:18": {
+    "h": "cee6c90f9e343d6a",
+    "t": "**Che cos'è:** una cella con esattamente un candidato superstite dopo aver considerato entrambe le sequenze che si incrociano."
+  },
+  "kakuro-techniques:19": {
+    "h": "888602b166652355",
+    "t": "**Quando usarlo:** dopo che l'eliminazione ha ristretto le possibilità. È un *risultato* più che una tecnica di ricerca — lo trovi tenendo traccia dei candidati."
+  },
+  "kakuro-techniques:20": {
+    "h": "d263dded07dd8841",
+    "t": "**Perché funziona:** una cella bianca deve contenere una cifra coerente sia con la sua sequenza orizzontale sia con quella verticale. Se esattamente una cifra soddisfa entrambe, viene piazzata."
+  },
+  "kakuro-techniques:21": {
+    "h": "30ae1db59794c302",
+    "t": "**Nota pratica:** i singoli nudi sono più comuni vicino ai bordi della griglia, dove le lunghe sequenze di confine vincolano quelle interne corte."
+  },
+  "kakuro-techniques:22": {
+    "h": "46fb39d8b39e0c85",
+    "t": "## Livello 4 — Singoli nascosti"
+  },
+  "kakuro-techniques:23": {
+    "h": "607492c5e0dec65a",
+    "t": "**Che cos'è:** una cifra che entra in una sola cella all'interno della sua sequenza, anche se quella cella ha diversi candidati."
+  },
+  "kakuro-techniques:24": {
+    "h": "9bce5e22c8e3c721",
+    "t": "**Quando usarlo:** quando non esistono singoli nudi ma alcune sequenze sono quasi complete. Una sequenza con due celle rimaste e tre cifre non piazzate è un nascondiglio ideale."
+  },
+  "kakuro-techniques:25": {
+    "h": "c0c6cf1c5629716c",
+    "t": "**Perché funziona:** ogni cifra nell'insieme di combinazioni di una sequenza deve comparire esattamente una volta. Se solo una cella può contenere una particolare cifra, quella cella deve contenerla."
+  },
+  "kakuro-techniques:26": {
+    "h": "f6a9fdd120b3db36",
+    "t": "**Come individuarlo in fretta:** per ogni sequenza incompleta, prendi le cifre che restano da piazzare. Per ciascuna, conta quante celle possono contenerla. Quella con conteggio 1 è il tuo singolo nascosto."
+  },
+  "kakuro-techniques:27": {
+    "h": "f789f74643a9b0c3",
+    "t": "## Livello 5 — Intersezione"
+  },
+  "kakuro-techniques:28": {
+    "h": "71c571d413556575",
+    "t": "**Che cos'è:** intersecare l'insieme dei candidati orizzontali con l'insieme dei candidati verticali in una cella condivisa."
+  },
+  "kakuro-techniques:29": {
+    "h": "b7b8dd0d90714e5e",
+    "t": "**Quando usarla:** costantemente. È la tecnica più produttiva nel Kakuro e quella più sottoutilizzata da chi arriva dal Sudoku."
+  },
+  "kakuro-techniques:30": {
+    "h": "5c3d05191e7f4819",
+    "t": "**Perché funziona:** una cella d'incrocio appartiene a due sequenze con vincoli indipendenti. Le cifre che può assumere sono l'intersezione delle possibilità delle due sequenze. Due sequenze moderatamente vincolate si intersecano in una sola cifra sorprendentemente spesso."
+  },
+  "kakuro-techniques:31": {
+    "h": "69315ee90d080a51",
+    "t": "**Esempio svolto:** una cella si trova in una sequenza di tre celle che totalizza 7 (cifre possibili 1, 2, 4) e in una sequenza di due celle che totalizza 6 (cifre possibili 1, 2, 4, 5 — aspetta, due celle che totalizzano 6 danno (1,5) e (2,4)). Prendi correttamente il 6 su due celle: le sue combinazioni sono (1,5) e (2,4), quindi le cifre che compaiono ovunque sono 1, 2, 4 e 5. L'intersezione con {1,2,4} è {1,2,4}. Nessun restringimento."
+  },
+  "kakuro-techniques:32": {
+    "h": "809cfccf33a2ff03",
+    "t": "Ora cambia la sequenza verticale in un 3 su due celle, che deve essere (1,2). L'intersezione di {1,2,4} e {1,2} è {1,2} — una vera riduzione, e se le altre celle della sequenza orizzontale escludono 1, la cella diventa 2."
+  },
+  "kakuro-techniques:33": {
+    "h": "663c3f625b02453b",
+    "t": "La lezione: l'intersezione conviene quando almeno una delle due sequenze è corta o quasi estrema."
+  },
+  "kakuro-techniques:34": {
+    "h": "f6b89045df58cbaf",
+    "t": "## Livello 6 — Catene di contraddizione"
+  },
+  "kakuro-techniques:35": {
+    "h": "2d930fb3741e7d55",
+    "t": "**Che cos'è:** assumere un candidato, propagarne le conseguenze ed eliminarlo se una regola viene violata. Registra il ramo per poterlo annullare."
+  },
+  "kakuro-techniques:36": {
+    "h": "5f8366182f2f0185",
+    "t": "**Quando usarla:** solo quando i livelli da 1 a 5 si bloccano tutti. Sui puzzle ben formati è raro; sulle griglie esperte a volte è necessario."
+  },
+  "kakuro-techniques:37": {
+    "h": "0745ef1bebb03cf5",
+    "t": "**Perché funziona:** è deduzione esaustiva su un singolo ramo anziché ricerca sull'intero albero. Non stai indovinando la risposta; stai confutando una possibilità specifica."
+  },
+  "kakuro-techniques:38": {
+    "h": "a77bbb4b7c9047ef",
+    "t": "**Disciplina richiesta:** annota l'assunzione e tutto ciò che ha forzato. Se non riesci a ricostruire il ramo, non puoi annullarlo in sicurezza, e un annullamento poco pulito è peggio di nessun tentativo."
+  },
+  "kakuro-techniques:39": {
+    "h": "eaa131bf67bfed25",
+    "t": "La nostra [guida alle catene di contraddizione](/learn/kakuro-contradiction-chains) illustra in dettaglio il metodo di registrazione."
+  },
+  "kakuro-techniques:40": {
+    "h": "96fb8305f5acd3f2",
+    "t": "## Applicare la scala nella pratica"
+  },
+  "kakuro-techniques:41": {
+    "h": "10e8f6c805b0f2ed",
+    "t": "L'ordine di scansione che funziona:"
+  },
+  "kakuro-techniques:42": {
+    "h": "3daa5d26616c5db9",
+    "t": "1. Passa in rassegna ogni indizio alla ricerca di combinazioni uniche. Piazza tutto ciò che ti danno.\n2. Passa di nuovo — i nuovi piazzamenti creano nuove combinazioni uniche.\n3. Controlla le esclusioni sulle sequenze corte. Riduci i candidati.\n4. Cerca i singoli nudi nelle regioni vincolate.\n5. Cerca i singoli nascosti nelle sequenze quasi complete.\n6. Interseca in modo aggressivo agli incroci.\n7. Solo allora considera una catena di contraddizione."
+  },
+  "kakuro-techniques:43": {
+    "h": "c33a2ceb9e4d4a55",
+    "t": "Dopo qualsiasi piazzamento, ricomincia dal passo 1. Il Kakuro fa effetto cascata: una combinazione unica corretta ne crea spesso un'altra a tre celle di distanza."
+  },
+  "kakuro-techniques:44": {
+    "h": "64f91d6cac792468",
+    "t": "## Le due abitudini che contano più della tecnica"
+  },
+  "kakuro-techniques:45": {
+    "h": "9a32ff11b4d2db1f",
+    "t": "**Verifica prima di piazzare.** In base alla regola di non ripetizione, una cifra che compare già in una sequenza non può essere piazzata altrove in quella sequenza. Controllarlo richiede un secondo e previene la maggior parte dei fallimenti a cascata."
+  },
+  "kakuro-techniques:46": {
+    "h": "9caad8b9fa36c55f",
+    "t": "**Non scrivere le possibilità come fatti.** Che una cifra sia candidata non significa che sia obbligatoria. Solo i livelli 1, 3, 4 e 6 giustificano di scrivere una cifra come definitiva. Mantenere i candidati a matita visivamente distinti dalle cifre piazzate è il modo più affidabile per evitare una contraddizione venti minuti dopo."
+  },
+  "kakuro-techniques:47": {
+    "h": "8bca5e16d8294a0f",
+    "t": "## Esercitarsi con la scala"
+  },
+  "kakuro-techniques:48": {
+    "h": "22e2c559753754cf",
+    "t": "Inserisci una griglia nel [risolutore](/kakuro-combinations) e segui la sua spiegazione passo per passo. Ogni passo è etichettato con la tecnica che l'ha prodotto, il che trasforma una risoluzione in un esempio svolto di questa scala nell'ordine in cui avresti dovuto applicarla. È un modo più rapido per interiorizzare l'ordine delle tecniche che leggerne — e la [guida su come risolvere](/how-to-solve-kakuro) copre l'estremità per principianti della stessa scala.\n## Come capire quale tecnica ti è sfuggita"
+  },
+  "kakuro-techniques:49": {
+    "h": "988af1dd3ab35dfa",
+    "t": "Quando ti blocchi, la domanda utile non è \"cosa dovrei fare dopo?\" ma \"cosa non sono riuscito a vedere?\" Sono diverse, e la seconda ti insegna qualcosa."
+  },
+  "kakuro-techniques:50": {
+    "h": "8e77e1261bcb71f3",
+    "t": "Un registro dei passi risponde direttamente alla seconda domanda. Ecco come usarlo per la diagnosi."
+  },
+  "kakuro-techniques:51": {
+    "h": "7cf8936306b4e518",
+    "t": "### Il ciclo di diagnosi"
+  },
+  "kakuro-techniques:52": {
+    "h": "3ee434164bf177d1",
+    "t": "**Tenta la griglia da solo e annota dove ti fermi.** Non dove ti arrendi — dove smetti effettivamente di fare progressi. Scrivi la cella che stavi guardando."
+  },
+  "kakuro-techniques:53": {
+    "h": "fb1b4e7f133d2410",
+    "t": "**Controlla la mossa successiva del risolutore esattamente in quel punto.** Sarà una delle sei tecniche e ti dirà quale cella ha piazzato e perché."
+  },
+  "kakuro-techniques:54": {
+    "h": "3b599a473cc6601d",
+    "t": "**Dai un nome alla lacuna.** Se il risolutore ha trovato un singolo nascosto e tu stavi scansionando le celle, la lacuna è \"scansione basata sulle sequenze\". Se ha trovato un'intersezione e tu stavi guardando i candidati singolarmente, la lacuna è \"intersezione su incroci corti\"."
+  },
+  "kakuro-techniques:55": {
+    "h": "6749fb8792ac1a9e",
+    "t": "**Esercita quella specifica lacuna per una settimana.** Non l'intera scala di tecniche — l'unica lacuna."
+  },
+  "kakuro-techniques:56": {
+    "h": "ead51f2e3ccef556",
+    "t": "### Come si presenta ciascuna lacuna"
+  },
+  "kakuro-techniques:57": {
+    "h": "b3b8d943809df92d",
+    "t": "- **Combinazione unica mancata:** stavi lavorando su una regione difficile mentre un indizio facile restava non letto altrove.\n- **Cifra universale mancata:** hai trattato un totale con due combinazioni come non informativo e sei passato oltre.\n- **Singolo nudo mancato:** avevi i candidati giusti ma non li avevi aggiornati dopo un piazzamento recente.\n- **Singolo nascosto mancato:** stavi guardando le celle anziché le sequenze.\n- **Intersezione mancata:** hai calcolato i candidati di una sequenza e ti sei fermato.\n- **Ramo necessario:** il puzzle era davvero al limite di ciò che le tecniche più economiche possono fare."
+  },
+  "kakuro-techniques:58": {
+    "h": "99d83fb5a6bec68c",
+    "t": "La maggior parte dei risolutori scopre di avere una lacuna dominante, non cinque. Trovarla vale più di altri venti puzzle."
+  },
+  "kakuro-techniques:59": {
+    "h": "5ebf0e62d58da26a",
+    "t": ":::tip\nAnnota la tecnica usata dal risolutore in ogni punto in cui ti sei bloccato. Dopo cinque griglie, la voce più frequente è la tua tecnica debole, e quasi mai è quella che immaginavi. Leggere un registro dei passi di Kakuro Solver è il modo più rapido per raccogliere quei dati.\n:::"
+  },
+  "kakuro-techniques:60": {
+    "h": "790af72d79e9590b",
+    "t": ":::mistake\nLeggere l'intera soluzione dopo aver fallito, passo per passo dall'inizio. Conosci già i primi venti passi — li hai fatti tu. Salta direttamente al punto in cui ti sei fermato e leggi solo le due o tre mosse successive.\n:::"
+  },
+  "kakuro-techniques:61": {
+    "h": "e913f636affd7420",
+    "t": "Qual è la prima tecnica che dovrei cercare?"
+  },
+  "kakuro-techniques:62": {
+    "h": "6467c86dc0c08de7",
+    "t": "Cerca sempre sequenze il cui indizio corrisponde a una singola combinazione, come un 3 su due celle o un 7 su tre celle. Quelle forzano cifre in modo diretto prima che serva qualsiasi lavoro sui candidati."
+  },
+  "kakuro-techniques:63": {
+    "h": "709b06d6e46249fd",
+    "t": "Quando dovrei iniziare a indovinare?"
+  },
+  "kakuro-techniques:64": {
+    "h": "4d9fca1aa0f7f056",
+    "t": "Quasi mai. Se ogni tecnica fallisce, scegli la cella con il minor numero di candidati e registra il ramo che stai testando, così puoi annullare in modo pulito. Sui puzzle ben formati una catena di contraddizione di solito lo risolve senza un vero tentativo."
+  },
+  "kakuro-techniques:65": {
+    "h": "050e89fb1fbb172b",
+    "t": "singoli nascosti spiegati"
+  },
+  "kakuro-techniques:66": {
+    "h": "2367e7ae70fc466a",
+    "t": "logica di intersezione agli incroci"
+  },
+  "kakuro-techniques:67": {
+    "h": "76c06e6a9ec85a53",
+    "t": "catene di contraddizione"
+  },
+  "kakuro-techniques:68": {
+    "h": "a0958bc9cd4e88a0",
+    "t": "il riferimento alle combinazioni"
+  },
+  "kakuro-rules:0": {
+    "h": "afd3e1cbeed19bd3",
+    "t": "Regole e terminologia del Kakuro, spiegate in modo semplice"
+  },
+  "kakuro-rules:1": {
+    "h": "12ec9e1534b32150",
+    "t": "L'insieme completo delle regole: celle indizio, sequenze, la regola di non ripetizione, totali validi e il vocabolario standard usato in ogni guida al Kakuro."
+  },
+  "kakuro-rules:2": {
+    "h": "4c9749e8de16f9fa",
+    "t": "Regole del Kakuro spiegate: indizi, sequenze e non ripetizione"
+  },
+  "kakuro-rules:3": {
+    "h": "5a729b21e51211f6",
+    "t": "Regole del Kakuro spiegate in modo semplice per i nuovi risolutori: come funzionano le celle indizio, cosa è considerato una sequenza, perché le cifre non si ripetono mai e i totali validi per lunghezza."
+  },
+  "kakuro-rules:4": {
+    "h": "69c2ae2ab5bc4d8b",
+    "t": "Il Kakuro è un puzzle a griglia con un insieme di regole abbastanza piccolo da poter essere enunciato in quattro righe e abbastanza ricco da sostenere puzzle di difficoltà reale. Questa pagina enuncia le regole con precisione, poi definisce il vocabolario che ogni altra guida dà per scontato."
+  },
+  "kakuro-rules:5": {
+    "h": "f35d85e40696c2eb",
+    "t": "## Le quattro regole"
+  },
+  "kakuro-rules:6": {
+    "h": "2b5007f796e131c5",
+    "t": "1. **Riempi ogni cella bianca con una singola cifra da 1 a 9.**\n2. **Ogni sequenza orizzontale di celle bianche ha come somma il totale stampato nella cella nera immediatamente alla sua sinistra.**\n3. **Ogni sequenza verticale di celle bianche ha come somma il totale stampato nella cella nera immediatamente sopra di essa.**\n4. **Nessuna cifra può comparire più di una volta nella stessa sequenza** — né in orizzontale né in verticale. Le due direzioni sono indipendenti: la stessa cifra può ripetersi all'interno dell'incrocio di una colonna e una riga, purché si trovi in sequenze diverse."
+  },
+  "kakuro-rules:7": {
+    "h": "aa755ef65d7a4e6d",
+    "t": "Questo è l'intero insieme di regole. Tutto il resto nella strategia del Kakuro è una conseguenza."
+  },
+  "kakuro-rules:8": {
+    "h": "53f05776dbddc68c",
+    "t": "## Vocabolario"
+  },
+  "kakuro-rules:9": {
+    "h": "817c5a0922794713",
+    "t": "**Cella indizio.** Una cella nera contenente uno o due numeri. Il numero in alto a destra appartiene alla sequenza orizzontale alla sua destra; il numero in basso a sinistra appartiene alla sequenza verticale sotto di essa. Una cella indizio può avere un solo numero se lì inizia una sola sequenza."
+  },
+  "kakuro-rules:10": {
+    "h": "cf3a66f478125693",
+    "t": "**Sequenza.** Una sequenza massimale orizzontale o verticale di celle bianche delimitata da celle nere o dal bordo della griglia. \"Massimale\" è importante: una sequenza non è una qualsiasi coppia di celle in una riga, ma l'intero tratto connesso."
+  },
+  "kakuro-rules:11": {
+    "h": "dc5f1145feea6321",
+    "t": "**Incrocio.** Una cella bianca che appartiene sia a una sequenza orizzontale sia a una verticale. La maggior parte delle celle interne sono incroci; una cella sul bordo di una regione bianca può appartenere a una sola sequenza."
+  },
+  "kakuro-rules:12": {
+    "h": "e042bfb688d9591f",
+    "t": "**Candidato.** Una cifra che potrebbe occupare legalmente una particolare cella, date entrambe le sequenze che si incrociano."
+  },
+  "kakuro-rules:13": {
+    "h": "6e4ac44f0a157eb3",
+    "t": "**Combinazione.** Un insieme di cifre che soddisfa la lunghezza e il totale di una sequenza. Le combinazioni sono insiemi, non sequenze: (1,2,4) e (4,2,1) sono la stessa combinazione."
+  },
+  "kakuro-rules:14": {
+    "h": "db28617865f180b4",
+    "t": "## Conseguenza: il limite di lunghezza"
+  },
+  "kakuro-rules:15": {
+    "h": "b5998dd9a71444f9",
+    "t": "Poiché le cifre non possono ripetersi, una sequenza può contenere al massimo nove celle. Questa è una regola del tipo di puzzle, non una convenzione. Se vedi una sequenza di dieci celle bianche, o la griglia è malformata o hai letto male un confine."
+  },
+  "kakuro-rules:16": {
+    "h": "cf06017c659b6b5c",
+    "t": "## Conseguenza: limiti di somma"
+  },
+  "kakuro-rules:17": {
+    "h": "0c5385b7c85f1e26",
+    "t": "Una sequenza di *n* celle ha un totale minimo di 1+2+…+*n* e un massimo dato dalle *n* cifre più grandi. Quindi:"
+  },
+  "kakuro-rules:18": {
+    "h": "742323c2568aaf8c",
+    "t": "- Due celle: da 3 a 17\n- Tre celle: da 6 a 24\n- Quattro celle: da 10 a 30\n- Cinque celle: da 15 a 35"
+  },
+  "kakuro-rules:19": {
+    "h": "aa9e44b56c41cbb1",
+    "t": "Un indizio da due celle con totale 2 o 18 è impossibile. I risolutori dovrebbero rifiutare una griglia del genere invece di cercarvi una soluzione — la sola aritmetica la esclude."
+  },
+  "kakuro-rules:20": {
+    "h": "75f64f909825d8f1",
+    "t": "## Conseguenza: le celle indizio possono riportare due totali"
+  },
+  "kakuro-rules:21": {
+    "h": "3632e651f4d35b18",
+    "t": "Una cella nera con una sequenza verso destra e una verso il basso stampa entrambi i numeri. Quello in alto a destra è l'orizzontale; quello in basso a sinistra è il verticale. Questa convenzione è universale nei puzzle pubblicati, e invertirla è l'errore più comune dei principianti quando trascrivono una griglia."
+  },
+  "kakuro-rules:22": {
+    "h": "3be7d673ec54c1a8",
+    "t": "## Cosa non è una regola"
+  },
+  "kakuro-rules:23": {
+    "h": "239b0a2ab8361cc4",
+    "t": "Alcune convenzioni sono diffuse ma non fanno parte delle regole:"
+  },
+  "kakuro-rules:24": {
+    "h": "e0fa6c1597219db7",
+    "t": "- **Le griglie non devono essere quadrate.** Le griglie rettangolari sono legali e comuni.\n- **Non è richiesto che tutte e nove le cifre compaiano da qualche parte nel puzzle.** Una griglia 5×5 ha molte meno di nove celle nella maggior parte delle sequenze e spesso ometterà del tutto diverse cifre.\n- **Gli indizi non sono necessariamente unici in una riga o in una colonna.** Due sequenze diverse possono avere lo stesso totale."
+  },
+  "kakuro-rules:25": {
+    "h": "a031c1b7dbb18840",
+    "t": "## Controllare una griglia"
+  },
+  "kakuro-rules:26": {
+    "h": "cbafcbd3673f74bd",
+    "t": "Tre controlli individuano quasi tutti gli errori:"
+  },
+  "kakuro-rules:27": {
+    "h": "b3d49cffdd8baaf2",
+    "t": "1. Ogni sequenza ha come somma il suo indizio stampato.\n2. Nessuna cifra si ripete all'interno di una sequenza.\n3. Ogni cella bianca è riempita."
+  },
+  "kakuro-rules:28": {
+    "h": "4ca088c9a7989ebf",
+    "t": "Kakuro Solver esegue tutti e tre automaticamente e segnala la specifica sequenza che fallisce, il che lo rende utile per verificare una trascrizione manuale prima di perdere tempo a risolvere una griglia che non può funzionare."
+  },
+  "kakuro-rules:29": {
+    "h": "3b21265f5aec503f",
+    "t": "## Condizioni al contorno in pratica"
+  },
+  "kakuro-rules:30": {
+    "h": "14a1d8b5cb9903b8",
+    "t": "Due situazioni confondono i principianti più delle regole stesse."
+  },
+  "kakuro-rules:31": {
+    "h": "769fb4c6faa10aba",
+    "t": "**Celle sul bordo della regione bianca.** Una cella potrebbe appartenere a una sequenza orizzontale ma non a una verticale, se la cella sopra di essa è nera e non ha un totale verticale. Tali celle hanno un solo vincolo, il che le rende più facili, non più difficili — ma è facile trascurarle."
+  },
+  "kakuro-rules:32": {
+    "h": "39f685ddcbb34696",
+    "t": "**Celle indizio con un solo totale.** Una cella nera al centro di una regione bianca di solito ha due totali. Una cella nera sul bordo spesso ne ha uno. Nessuno dei due casi è un errore; il numero di totali riflette semplicemente quante sequenze iniziano lì."
+  },
+  "kakuro-rules:33": {
+    "h": "b836c8a515dec9a9",
+    "t": "Una volta che le regole sono diventate naturali, inizia il lavoro interessante: riconoscere quali totali impongono quali cifre. Il [riferimento alle combinazioni](/kakuro-combinations) è la prossima tappa naturale, e la [guida su come risolvere](/how-to-solve-kakuro) mette in ordine l'intero metodo."
+  },
+  "kakuro-rules:34": {
+    "h": "4b8c052264f076fe",
+    "t": "## Verifica delle regole con un esempio"
+  },
+  "kakuro-rules:35": {
+    "h": "64d79032d3494808",
+    "t": "Considera una sequenza orizzontale di tre celle con totale 7 incrociata da una sequenza verticale di due celle con totale 3, che condividono la cella centrale."
+  },
+  "kakuro-rules:36": {
+    "h": "adb2a39aa3b02869",
+    "t": "La regola uno dice che la sequenza orizzontale ha come somma 7. La regola due dice che le sue tre cifre sono distinte. Insieme impongono l'insieme {1, 2, 4} — nessun'altra terna di cifre distinte da 1 a 9 ha come somma 7. Questa non è una strategia; è aritmetica che segue direttamente dall'insieme di regole."
+  },
+  "kakuro-rules:37": {
+    "h": "2606ab9cb558e77a",
+    "t": "La regola tre dice che la sequenza verticale ha come somma 3, e la regola due dice che le sue due cifre sono distinte, imponendo {1, 2}."
+  },
+  "kakuro-rules:38": {
+    "h": "58228ad5d9015ca0",
+    "t": "La regola quattro è ciò che rende significativo l'incrocio: la cella centrale appartiene a entrambe le sequenze, quindi la sua cifra deve comparire in {1, 2, 4} e in {1, 2}. La cifra 4 è quindi impossibile nella cella centrale."
+  },
+  "kakuro-rules:39": {
+    "h": "3bbfff5a1d83e9ea",
+    "t": "Ogni deduzione nel Kakuro ha questa forma. Le regole non si limitano a permettere il ragionamento; lo generano meccanicamente."
+  },
+  "kakuro-rules:40": {
+    "h": "8d48be3cef52836c",
+    "t": "## Perché la regola di non ripetizione è essenziale"
+  },
+  "kakuro-rules:41": {
+    "h": "fc4df3f17b86d4f2",
+    "t": "Senza il requisito di distinzione, il Kakuro sarebbe quasi ingiocabile. Una sequenza di tre celle con somma 7 potrebbe allora essere 2-2-3 o 1-1-5 o 1-3-3, e le tabelle delle combinazioni che rendono il puzzle trattabile esploderebbero di dimensioni."
+  },
+  "kakuro-rules:42": {
+    "h": "b9b1cf8382fdba9e",
+    "t": "La distinzione è anche ciò che limita la lunghezza delle sequenze. Con le ripetizioni consentite, una sequenza di otto celle potrebbe avere totale 8 o 72. Senza ripetizioni, l'intervallo è ristretto e derivabile — ed è proprio per questo che un risolutore può rifiutare una griglia non valida prima di cercare una soluzione."
+  },
+  "kakuro-rules:43": {
+    "h": "2ffcdee3aca3ace5",
+    "t": "Se devi portarti via una sola cosa da questa pagina, porta questa: la regola di non ripetizione non è una preferenza stilistica. È il vincolo che fa funzionare l'intero tipo di puzzle."
+  },
+  "kakuro-rules:44": {
+    "h": "8f6b045adf83f8c4",
+    "t": "## Errori comuni di lettura della griglia"
+  },
+  "kakuro-rules:45": {
+    "h": "dd466e7c3db3df0f",
+    "t": "Tre errori spiegano la maggior parte degli errori di trascrizione:"
+  },
+  "kakuro-rules:46": {
+    "h": "da5f571c6616667e",
+    "t": "**Confondere i due totali in una cella indizio.** Il numero in alto a destra è il totale orizzontale; quello in basso a sinistra è il totale verticale. Quando una griglia è piccola, i due numeri sono vicini e facili da invertire. Se un puzzle sembra impossibile, controlla questo prima di ogni altra cosa."
+  },
+  "kakuro-rules:47": {
+    "h": "c8f7a957df625bb5",
+    "t": "**Trattare una sequenza come se terminasse a una cella invece che a una cella nera.** Le sequenze sono massimali: continuano fino a una cella nera o al bordo della griglia. Una riga di sei celle bianche è una sola sequenza, non due sequenze di tre."
+  },
+  "kakuro-rules:48": {
+    "h": "c6c4c6f9e34b5342",
+    "t": "**Presumere che una cella appartenga a entrambe le direzioni.** Una cella sul bordo della regione bianca può avere un solo vincolo. Guarda se la cella indizio adiacente stampa effettivamente un totale nella direzione pertinente.\n## Confusioni comuni sulle regole, risolte"
+  },
+  "kakuro-rules:49": {
+    "h": "12396497a038b8a9",
+    "t": "Tre domande ricorrono spesso, e ciascuna ha una risposta chiara alla luce delle quattro regole."
+  },
+  "kakuro-rules:50": {
+    "h": "3b4c1bc23b2b50bd",
+    "t": "### Una cifra può comparire due volte nella stessa riga?"
+  },
+  "kakuro-rules:51": {
+    "h": "6eb18d015e0126ff",
+    "t": "Sì, purché le due celle si trovino in sequenze diverse. Una riga di nove celle bianche è una sola sequenza, quindi lì non ci sono ripetizioni. Ma una riga divisa da una cella nera in una sequenza di tre celle e una di quattro può contenere la stessa cifra in entrambe — le sequenze sono indipendenti."
+  },
+  "kakuro-rules:52": {
+    "h": "d2cbf5d73f9a8464",
+    "t": "Questo è diverso dal Sudoku, dove una cifra non può ripetersi da nessuna parte in una riga. È l'assunzione più comune ereditata dal Sudoku, e porta i risolutori a eliminare candidati perfettamente legali."
+  },
+  "kakuro-rules:53": {
+    "h": "d219f64f911b69fc",
+    "t": "### Ogni cifra da 1 a 9 deve comparire da qualche parte?"
+  },
+  "kakuro-rules:54": {
+    "h": "c73157497d353e2f",
+    "t": "No. Le cifre sono vincolate solo all'interno delle sequenze. Una griglia 5×5 può non usare mai una particolare cifra, e non è un errore."
+  },
+  "kakuro-rules:55": {
+    "h": "6a7994e7f38be327",
+    "t": "I puzzle pubblicati variano: ad alcuni autori piacciono griglie che usano tutte e nove le cifre da qualche parte, ad altri non importa. Nulla nelle regole lo richiede."
+  },
+  "kakuro-rules:56": {
+    "h": "02d6d82f976efc31",
+    "t": "### E se una sequenza ha una sola cella?"
+  },
+  "kakuro-rules:57": {
+    "h": "b69b6e61d4dee67d",
+    "t": "È legale. Una singola cella bianca tra due celle nere ha una sequenza di lunghezza uno, e il suo indizio indica direttamente la cifra (da 1 a 9). Molti autori le evitano perché danno al risolutore una cella gratis, ma non sono contrarie alle regole."
+  },
+  "kakuro-rules:58": {
+    "h": "738f6d3fdc1bdf3d",
+    "t": "Una griglia con diverse sequenze di una sola cella si risolve più velocemente di una che non le ha, il che vale la pena sapere quando valuti la difficoltà."
+  },
+  "kakuro-rules:59": {
+    "h": "03b2b7801a8add57",
+    "t": ":::tip\nQuando una griglia sembra impossibile, controlla le tre assunzioni legate alle regole qui sopra prima di supporre un errore di trascrizione. Presumere che i duplicati siano illegali in un'intera riga, o che tutte e nove le cifre debbano comparire, farà sembrare contraddittoria una griglia perfettamente valida.\n:::"
+  },
+  "kakuro-rules:60": {
+    "h": "119c7a0d695a56c4",
+    "t": ":::mistake\nApplicare al Kakuro la regola di unicità di riga e colonna del Sudoku. Il vincolo di non ripetizione è limitato a una sequenza, non a una riga o a una colonna. Eliminare una cifra perché compare altrove nella stessa riga — ma in una sequenza diversa — rimuoverà candidati legali e alla fine romperà la griglia.\n:::"
+  },
+  "kakuro-rules:61": {
+    "h": "1cec27fe31b8b0eb",
+    "t": "Gli indizi del Kakuro sono sempre compresi tra 3 e 45?"
+  },
+  "kakuro-rules:62": {
+    "h": "6a598ca22a7402b2",
+    "t": "Una sequenza di una sola cella potrebbe essere da 1 a 9, ma i puzzle standard le evitano. Per sequenze di due o più celle, i totali vanno da 3 a 45 a seconda della lunghezza."
+  },
+  "kakuro-rules:63": {
+    "h": "f6ec494c4ba015f7",
+    "t": "Devo usare ogni cifra in un puzzle?"
+  },
+  "kakuro-rules:64": {
+    "h": "fafeea523cc1330a",
+    "t": "No. Le cifre sono vincolate solo all'interno di ciascuna sequenza. Una griglia può legittimamente non usare mai una particolare cifra."
+  },
+  "choosing-kakuro-puzzles:0": {
+    "h": "81ddd8660f722e7e",
+    "t": "Come scegliere i puzzle Kakuro che vale la pena risolvere"
+  },
+  "choosing-kakuro-puzzles:1": {
+    "h": "d4522d3a1d0c902b",
+    "t": "Cosa distingue una raccolta di Kakuro ben costruita da una frustrante: la progressione di difficoltà, le soluzioni che mostrano la griglia, la dimensione delle celle e la carta rispetto al digitale."
+  },
+  "choosing-kakuro-puzzles:2": {
+    "h": "404c52043b686c38",
+    "t": "I migliori libri di Kakuro: come scegliere in base alla difficoltà"
+  },
+  "choosing-kakuro-puzzles:3": {
+    "h": "b44f457a367611b5",
+    "t": "Come scegliere il miglior libro di Kakuro per il tuo livello: progressione di difficoltà, soluzioni con griglia completa, dimensione delle celle, margini della pagina e carta rispetto al digitale."
+  },
+  "choosing-kakuro-puzzles:4": {
+    "h": "5442164629aa783c",
+    "t": "Una buona raccolta di Kakuro non è semplicemente un mucchio di puzzle. È una curva di difficoltà, un formato su cui puoi davvero scrivere e una sezione di soluzioni da cui puoi imparare. Questa guida spiega cosa distingue il materiale utile per i puzzle da quello frustrante e quale formato si adatta a quale risolutore."
+  },
+  "choosing-kakuro-puzzles:5": {
+    "h": "f4e7681bb4f8f233",
+    "t": "## Cosa controllare prima di decidere"
+  },
+  "choosing-kakuro-puzzles:6": {
+    "h": "5734be1566b3d2c4",
+    "t": "**Progressione di difficoltà.** Le raccolte migliori iniziano con griglie risolvibili con le sole combinazioni uniche e progrediscono verso griglie che richiedono singoli nascosti e catene di contraddizione. Un set che presenta ogni puzzle allo stesso livello di difficoltà è uno che abbandonerai a metà."
+  },
+  "choosing-kakuro-puzzles:7": {
+    "h": "01a6171fb2fa501b",
+    "t": "**Soluzioni che mostrano le griglie.** Una sezione di soluzioni che elenca solo stringhe di cifre è quasi inutile per imparare. Cerca riproduzioni della griglia completa, idealmente con le celle indizio mostrate, così puoi confrontare il tuo ragionamento nel punto in cui è divergito."
+  },
+  "choosing-kakuro-puzzles:8": {
+    "h": "31743eca4452b05b",
+    "t": "**Margini della pagina.** Kakuro richiede segni a matita. Se la griglia arriva al bordo della pagina, non puoi annotare i candidati e lavorerai tutto a mente — il che è più lento e più soggetto a errori."
+  },
+  "choosing-kakuro-puzzles:9": {
+    "h": "a3d6f0996aecf98d",
+    "t": "**Dimensione delle celle.** Per gli adulti, da 22 a 26 mm per cella sono comodi. Sotto i 18 mm, sia la leggibilità degli indizi sia lo spazio per la matita ne risentono."
+  },
+  "choosing-kakuro-puzzles:10": {
+    "h": "a5a4034a36c1f63d",
+    "t": "**Rilegatura.** La rilegatura piatta o a spirale conta più per il Kakuro che per le parole crociate, perché scrivi continuamente. Una rilegatura stretta che si chiude su se stessa è un vero problema di usabilità."
+  },
+  "choosing-kakuro-puzzles:11": {
+    "h": "9efef58267926535",
+    "t": "## I formati"
+  },
+  "choosing-kakuro-puzzles:12": {
+    "h": "ef518b134b7a0d8a",
+    "t": "### Set per principianti"
+  },
+  "choosing-kakuro-puzzles:13": {
+    "h": "e532f3e85f4141c3",
+    "t": "Griglie piccole, tipicamente da 5×5 a 7×7, con sequenze brevi e una densità di indizi generosa. Il valore qui è la ripetizione: vuoi 100 griglie che puoi finire in cinque minuti ciascuna, non dieci griglie che richiedono un'ora ciascuna. La memoria delle combinazioni si costruisce con il volume, non con la difficoltà."
+  },
+  "choosing-kakuro-puzzles:14": {
+    "h": "6db02af4b30b7d1f",
+    "t": "Ideale per: le prime due settimane e per il riscaldamento prima di puzzle più difficili."
+  },
+  "choosing-kakuro-puzzles:15": {
+    "h": "2531dca0ffe8cdf4",
+    "t": "### Raccolte miste"
+  },
+  "choosing-kakuro-puzzles:16": {
+    "h": "9934d9cc920dd508",
+    "t": "La categoria più diffusa. Tipicamente griglie da 7×7 a 9×9 con una progressione dichiarata da facile a difficile. La qualità varia enormemente. L'elemento distintivo è se le etichette di difficoltà riflettono una reale profondità tecnica o solo la dimensione della griglia — un set in cui ogni puzzle \"difficile\" è semplicemente più grande sembrerà presto ripetitivo."
+  },
+  "choosing-kakuro-puzzles:17": {
+    "h": "4e8d58cd58a7ed48",
+    "t": "Ideale per: pratica quotidiana costante una volta superata la fase da principiante."
+  },
+  "choosing-kakuro-puzzles:18": {
+    "h": "e81a87802a1fdf68",
+    "t": "### Set con griglie grandi"
+  },
+  "choosing-kakuro-puzzles:19": {
+    "h": "24237d5de87e4651",
+    "t": "11×11 e oltre. Questi sono una disciplina diversa: la sfida è la gestione dei dati più che la deduzione. Il materiale di questa categoria vive o muore sulla dimensione delle celle e sullo spazio dei margini, dato che una griglia fitta 15×15 stampata in piccolo è quasi impraticabile con i segni a matita."
+  },
+  "choosing-kakuro-puzzles:20": {
+    "h": "5362ade7a81efed6",
+    "t": "Ideale per: risolutori che hanno interiorizzato la scala delle tecniche e vogliono un lavoro di resistenza."
+  },
+  "choosing-kakuro-puzzles:21": {
+    "h": "a835ca9ead5412ea",
+    "t": "### Edizioni a tema e in caratteri grandi"
+  },
+  "choosing-kakuro-puzzles:22": {
+    "h": "551b96e7fd375cf8",
+    "t": "Temi vacanzieri, edizioni in caratteri grandi e formati novità. I caratteri grandi vengono spesso interpretati male come \"più facili\" — non lo sono. È la stessa difficoltà su scala più grande, il che aiuta davvero chi fatica con griglie fitte o trova stancanti le piccole cifre degli indizi."
+  },
+  "choosing-kakuro-puzzles:23": {
+    "h": "159d9d1593151389",
+    "t": "Ideale per: l'accessibilità e per i risolutori che preferiscono la carta agli schermi."
+  },
+  "choosing-kakuro-puzzles:24": {
+    "h": "d5b3eac045470bb8",
+    "t": "## Carta rispetto al digitale"
+  },
+  "choosing-kakuro-puzzles:25": {
+    "h": "eaef74b75cac5032",
+    "t": "**Vantaggi della carta:** nessuna interruzione da notifiche, spazio illimitato nei margini per i segni a matita e un senso tangibile del progresso. Per imparare, l'atto di scrivere i candidati a mano costruisce la memoria più in fretta che toccare le cifre."
+  },
+  "choosing-kakuro-puzzles:26": {
+    "h": "bd9acd697eab6c06",
+    "t": "**Svantaggi della carta:** nessuna validazione. Non puoi verificare che una griglia sia ben formata prima di dedicarle venti minuti, e un errore di trascrizione all'inizio è spesso irrecuperabile."
+  },
+  "choosing-kakuro-puzzles:27": {
+    "h": "2c9a032918ddd38b",
+    "t": "**Vantaggi del digitale:** validazione istantanea, annullamento illimitato e la possibilità di chiedere un suggerimento su una cella specifica invece di saltare l'intero puzzle."
+  },
+  "choosing-kakuro-puzzles:28": {
+    "h": "75a86e4c93221b0e",
+    "t": "**La risposta pratica:** usa un risolutore web per imparare e verificare, e la carta per la pratica senza interruzioni. Il [risolutore](/kakuro-combinations) è progettato per il primo caso — valida la griglia prima della ricerca e mostra la deduzione dietro ogni cella."
+  },
+  "choosing-kakuro-puzzles:29": {
+    "h": "b7d92d5f84b46a30",
+    "t": "## Cosa evitare"
+  },
+  "choosing-kakuro-puzzles:30": {
+    "h": "5b085ff0178eece5",
+    "t": "- **Set senza un ordine di difficoltà dichiarato.** Passerai la prima ora iniziando per sbaglio da griglie esperte.\n- **Puzzle senza soluzioni.** A volte è deliberato, ma raramente è utile per chi impara.\n- **Griglie stampate a meno di 15 mm per cella.** Sono tecnicamente risolvibili e praticamente miserabili.\n- **Raccolte che ripetono la stessa struttura di griglia con totali degli indizi diversi.** Inizierai a riconoscere i puzzle invece di risolverli."
+  },
+  "choosing-kakuro-puzzles:31": {
+    "h": "d1001ba36f8c9aba",
+    "t": "## Una nota sulla progressione di difficoltà"
+  },
+  "choosing-kakuro-puzzles:32": {
+    "h": "f896d4710465337f",
+    "t": "Il vero costo del materiale di pratica mal organizzato non è il denaro, ma le settimane che passi su strutture di griglia che non ti insegnano nulla di nuovo. Un set ben scelto per ogni livello di difficoltà batte cinque raccolte casuali."
+  },
+  "choosing-kakuro-puzzles:33": {
+    "h": "29a978a38a88e2da",
+    "t": "## Costruire una scala di pratica in tre passi"
+  },
+  "choosing-kakuro-puzzles:34": {
+    "h": "b3fad68596c06758",
+    "t": "1. **Un set per principianti con almeno 100 griglie piccole.** Per la memoria delle combinazioni.\n2. **Una raccolta mista con una vera progressione di difficoltà.** Per la pratica quotidiana.\n3. **Un set con griglie grandi e celle generose.** Per la resistenza e la gestione dei dati."
+  },
+  "choosing-kakuro-puzzles:35": {
+    "h": "e202d2c6dc83bea2",
+    "t": "Questo basta per un anno di risoluzione. Il [puzzle giornaliero](/daily-kakuro) su questo sito copre il ruolo del mazzo di pratica senza occupare spazio sullo scaffale, e il [piano di pratica](/learn/kakuro-practice-guide) spiega come combinare il lavoro su carta con la pratica digitale in modo che si rafforzino a vicenda."
+  },
+  "choosing-kakuro-puzzles:36": {
+    "h": "1881654738447daa",
+    "t": "## Valutare una raccolta a colpo d'occhio"
+  },
+  "choosing-kakuro-puzzles:37": {
+    "h": "b7812f34f8aaee5c",
+    "t": "Se ne stai sfogliando una di persona invece che online, tre controlli rapidi ti dicono quasi tutto ciò che ti serve:"
+  },
+  "choosing-kakuro-puzzles:38": {
+    "h": "f2d95531eba1c657",
+    "t": "**Apri la sezione più difficile, non la prima pagina.** Gli editori mettono i puzzle più facili all'inizio. La sezione più difficile ti dice a cosa serve davvero la raccolta. Se la griglia più difficile è a malapena più difficile della più facile, le etichette di difficoltà sono decorative."
+  },
+  "choosing-kakuro-puzzles:39": {
+    "h": "b73ff80b07f67e7f",
+    "t": "**Misura una cella con il dito.** Circa due larghezze di dito per cella sono comode. Una larghezza di dito non lo è, indipendentemente da ciò che la copertina afferma sulla portabilità."
+  },
+  "choosing-kakuro-puzzles:40": {
+    "h": "042c12758e13878d",
+    "t": "**Controlla se le soluzioni mostrano le griglie.** Vai in fondo e trova un puzzle di cui hai già letto gli indizi. Se la soluzione è una semplice stringa di cifre, non puoi imparare da essa — puoi solo verificare se avevi ragione."
+  },
+  "choosing-kakuro-puzzles:41": {
+    "h": "493205125deed2a3",
+    "t": "## Meno set, ma migliori"
+  },
+  "choosing-kakuro-puzzles:42": {
+    "h": "9fa1844f8d4fdb95",
+    "t": "Il materiale economico per puzzle rende facile accumulare uno scaffale di raccolte quasi identiche. Il costo non è il denaro ma l'attenzione: uno scaffale di quindici set indifferenziati produce affaticamento decisionale invece di pratica."
+  },
+  "choosing-kakuro-puzzles:43": {
+    "h": "e10cdafad5dacefb",
+    "t": "Tre formati ben scelti su tre livelli di difficoltà porteranno la maggior parte dei risolutori più lontano di venti scelte impulsive, perché ognuno ha un ruolo chiaro in una progressione. Sostituisci un livello quando lo hai davvero superato, invece di aggiungere un set parallelo allo stesso livello."
+  },
+  "choosing-kakuro-puzzles:44": {
+    "h": "a3a38f6ce88c6e9b",
+    "t": "## Una nota sulla rilegatura tradizionale rispetto a quella a spirale"
+  },
+  "choosing-kakuro-puzzles:45": {
+    "h": "83e2c153bdd55801",
+    "t": "Per il Kakuro in particolare, la rilegatura a spirale vale un sovrapprezzo reale. A differenza di un cruciverba, in cui scrivi risposte brevi in caselle definite, il Kakuro richiede segni dei candidati negli angoli delle celle e calcoli provvisori nei margini. Il materiale che non resta aperto in piano ti costringe a tenerlo aperto con una mano mentre scrivi con l'altra, il che rallenta ogni risoluzione e aumenta il tasso di errori."
+  },
+  "choosing-kakuro-puzzles:46": {
+    "h": "9bce80d2bc9f982d",
+    "t": "Se esiste un'edizione a spirale al tuo livello di difficoltà e costa il 30% in più, di solito è la scelta migliore. Abbinala al Kakuro Solver quando una griglia ti sconfigge, così puoi vedere quale tecnica ti mancava invece di passare semplicemente al puzzle successivo.\n## Costruire una scala di pratica che funzioni davvero"
+  },
+  "choosing-kakuro-puzzles:47": {
+    "h": "9a34c22319d699ac",
+    "t": "Se stai scegliendo una raccolta da portare a termine, quattro criteri contano più di qualsiasi recensione."
+  },
+  "choosing-kakuro-puzzles:48": {
+    "h": "ec25d7e0314ccc65",
+    "t": "**Progressione di difficoltà.** Le raccolte migliori iniziano con griglie risolvibili con le sole combinazioni uniche e progrediscono verso singoli nascosti e catene di contraddizione. Un libro che presenta ogni puzzle allo stesso livello di difficoltà è uno che abbandonerai a metà."
+  },
+  "choosing-kakuro-puzzles:49": {
+    "h": "92b84524d1224c65",
+    "t": "**Soluzioni delle griglie.** Una sezione di soluzioni che elenca stringhe di cifre è quasi inutile per imparare. Le riproduzioni della griglia completa ti permettono di confrontare il tuo ragionamento nel punto in cui è divergito."
+  },
+  "choosing-kakuro-puzzles:50": {
+    "h": "ae6cb1465c72fd55",
+    "t": "**Margini.** Kakuro richiede segni a matita. Se la griglia arriva al bordo della pagina, non puoi annotare i candidati e lavorerai tutto a mente — più lentamente e con più errori."
+  },
+  "choosing-kakuro-puzzles:51": {
+    "h": "8f67699ac77067aa",
+    "t": "**Dimensione delle celle.** Da 22 a 26 mm per cella sono comodi. Sotto i 18 mm, sia la leggibilità degli indizi sia lo spazio per la matita ne risentono, e sotto i 15 mm la maggior parte dei risolutori inizia a fare errori di trascrizione."
+  },
+  "choosing-kakuro-puzzles:52": {
+    "h": "8f4fe5b237f56df6",
+    "t": "### Cosa non ti dirà la copertina"
+  },
+  "choosing-kakuro-puzzles:53": {
+    "h": "98224ded883960d8",
+    "t": "Quasi ogni raccolta di Kakuro dichiara una progressione di difficoltà. Molte non ne hanno una."
+  },
+  "choosing-kakuro-puzzles:54": {
+    "h": "bf3f33f017df2448",
+    "t": "Il modo per verificarlo di persona è aprire la sezione più difficile invece della prima pagina. Gli editori mettono i puzzle più facili all'inizio; la sezione più difficile ti dice a cosa serve davvero il libro. Se la griglia più difficile è a malapena più difficile della più facile, le etichette sono decorative."
+  },
+  "choosing-kakuro-puzzles:55": {
+    "h": "9547257d987b3c9d",
+    "t": ":::tip\nScegli una raccolta per ciascuno di tre livelli invece di tre allo stesso livello — un volume per principianti per la memoria delle combinazioni, un volume misto per la pratica quotidiana e un volume con griglie grandi per la resistenza. È un anno di risoluzione senza affaticamento decisionale.\n:::"
+  },
+  "choosing-kakuro-puzzles:56": {
+    "h": "0b9ab2eddc4639ae",
+    "t": ":::mistake\nSaltare a una raccolta con griglie grandi prima di essere a tuo agio con le 9×9. Le griglie grandi non sono più difficili da ragionare, ma sono molto più difficili da tenere sotto controllo, e un risolutore senza disciplina nella notazione passerà più tempo a correggere errori che a risolvere.\n:::"
+  },
+  "choosing-kakuro-puzzles:57": {
+    "h": "b327665a709584be",
+    "t": "Cosa rende buona una raccolta di Kakuro?"
+  },
+  "choosing-kakuro-puzzles:58": {
+    "h": "e4a5de5da5c46556",
+    "t": "Una progressione di difficoltà dichiarata, una sezione di soluzioni che mostra la griglia invece delle sole cifre e margini della pagina abbastanza ampi per scrivere i candidati a matita."
+  },
+  "choosing-kakuro-puzzles:59": {
+    "h": "15ed3c2220535958",
+    "t": "I puzzle Kakuro in caratteri grandi sono più facili?"
+  },
+  "choosing-kakuro-puzzles:60": {
+    "h": "ae3bab222fa982af",
+    "t": "I puzzle non sono più facili, ma la griglia è più grande, il che riduce gli errori di trascrizione e l'affaticamento visivo sui puzzle fitti. Molti risolutori trovano i caratteri grandi davvero più veloci."
+  },
+  "choosing-kakuro-puzzles:61": {
+    "h": "06b2ef8921d570a0",
+    "t": "puzzle Kakuro stampabili"
+  },
+  "choosing-kakuro-puzzles:62": {
+    "h": "34c098edb95a8c2b",
+    "t": "come risolvere il Kakuro"
+  },
+  "choosing-kakuro-puzzles:63": {
+    "h": "a0ab42715902c630",
+    "t": "piano di pratica per il Kakuro"
+  },
+  "two-cell-combinations:0": {
+    "h": "22704f69d1c71242",
+    "t": "Combinazioni Kakuro a due celle: ogni somma da 3 a 17"
+  },
+  "two-cell-combinations:1": {
+    "h": "6bc78850f5509d8b",
+    "t": "Tutte e quindici le somme Kakuro a due celle con le loro coppie di cifre, i conteggi e le quattro somme che hanno una sola risposta. La tabella più veloce da memorizzare."
+  },
+  "two-cell-combinations:2": {
+    "h": "b7fdadd3642ebd63",
+    "t": "Combinazioni Kakuro a due celle: somme da 3 a 17"
+  },
+  "two-cell-combinations:3": {
+    "h": "58b1e6feb9655c22",
+    "t": "Combinazioni Kakuro a due celle per ogni somma da 3 a 17, incluse le quattro somme che forzano entrambe le cifre e le esclusioni che vale la pena memorizzare."
+  },
+  "two-cell-combinations:4": {
+    "h": "9ea0f28cd0b0b608",
+    "t": "Le sequenze a due celle sono il punto in cui la maggior parte delle persone impara il Kakuro, e c'è un buon motivo. Ci sono solo quindici somme possibili, quattro sono completamente forzate e l'intera tabella entra nella tua testa dopo qualche rompicapo."
+  },
+  "two-cell-combinations:5": {
+    "h": "a1d1816cb7b3f143",
+    "t": "Memorizza queste quindici somme e risolverai le griglie più facili sensibilmente più in fretta. Ecco la tabella completa, più come usarla davvero a un incrocio."
+  },
+  "two-cell-combinations:6": {
+    "h": "7dcbf2bd090d4a94",
+    "t": "## La tabella completa a due celle"
+  },
+  "two-cell-combinations:7": {
+    "h": "2eefe62c34ab5017",
+    "t": "| Totale | Combinazioni | Conteggio | Forzata? |\n|-------|--------------|-------|---------|\n| 3 | 1,2 | 1 | Sì |\n| 4 | 1,3 | 1 | Sì |\n| 5 | 1,4 · 2,3 | 2 | No |\n| 6 | 1,5 · 2,4 | 2 | No |\n| 7 | 1,6 · 2,5 · 3,4 | 3 | No |\n| 8 | 1,7 · 2,6 · 3,5 | 3 | No |\n| 9 | 1,8 · 2,7 · 3,6 · 4,5 | 4 | No |\n| 10 | 1,9 · 2,8 · 3,7 · 4,6 | 4 | No |\n| 11 | 2,9 · 3,8 · 4,7 · 5,6 | 4 | No |\n| 12 | 3,9 · 4,8 · 5,7 | 3 | No |\n| 13 | 4,9 · 5,8 · 6,7 | 3 | No |\n| 14 | 5,9 · 6,8 | 2 | No |\n| 15 | 6,9 · 7,8 | 2 | No |\n| 16 | 7,9 | 1 | Sì |\n| 17 | 8,9 | 1 | Sì |"
+  },
+  "two-cell-combinations:8": {
+    "h": "feec43208d80d9c3",
+    "t": "Nota la forma dei conteggi: 1, 1, 2, 2, 3, 3, 4, 4, 4, 3, 3, 2, 2, 1, 1. Sale verso un altopiano al centro e cala a entrambe le estremità. Questa simmetria non è una coincidenza: deriva dal modo in cui le cifre si accoppiano intorno a 10."
+  },
+  "two-cell-combinations:9": {
+    "h": "f89c965f4d13b07c",
+    "t": "## Cosa ti danno le voci forzate"
+  },
+  "two-cell-combinations:10": {
+    "h": "8b5b67beede297c4",
+    "t": "Quattro somme si risolvono senza guardare nient'altro nella griglia:"
+  },
+  "two-cell-combinations:11": {
+    "h": "55dbdc467bce79b5",
+    "t": "- **3** deve essere 1 e 2\n- **4** deve essere 1 e 3\n- **16** deve essere 7 e 9\n- **17** deve essere 8 e 9"
+  },
+  "two-cell-combinations:12": {
+    "h": "81600a001ad915f1",
+    "t": "Quando ne individui una, inserisci subito entrambe le cifre. Non c'è alcun argomento a favore di un'alternativa. In un rompicapo facile queste quattro somme sono spesso l'intera fase di apertura."
+  },
+  "two-cell-combinations:13": {
+    "h": "453e2cbc15a581c5",
+    "t": "### Perché il 4 è più utile di quanto sembri"
+  },
+  "two-cell-combinations:14": {
+    "h": "df5f5d4cbe46b517",
+    "t": "Un 4 a due celle forza un 1 e un 3, ma ti dice anche qualcosa di prezioso: *la cella non può contenere 2*. Se quella cella incrocia un'altra sequenza le cui uniche opzioni sono 2, 5 e 7, hai appena eliminato tutto e dimostrato che la tua trascrizione è sbagliata."
+  },
+  "two-cell-combinations:15": {
+    "h": "c2e8b5a35f732ba5",
+    "t": "Questo è il valore quotidiano di una somma forzata: non solo inserire cifre, ma intercettare errori prima che ti costino una risoluzione da venti minuti."
+  },
+  "two-cell-combinations:16": {
+    "h": "4109060e944675e3",
+    "t": "## Usare le esclusioni nel mezzo della tabella"
+  },
+  "two-cell-combinations:17": {
+    "h": "9f8145c437b8b7f8",
+    "t": "Le somme con due combinazioni sono quasi altrettanto utili. Un 5 a due celle è 1,4 oppure 2,3. Non viene inserito nulla, ma ogni cella di quella sequenza ora esclude 5, 6, 7, 8 e 9."
+  },
+  "two-cell-combinations:18": {
+    "h": "a779e2d7ca2e0235",
+    "t": "Questo conta soprattutto a un incrocio. Supponi che una cella appartenga a un 5 orizzontale a due celle e a un 7 verticale a tre celle. La sequenza verticale è unicamente 1, 2, 4. Interseca {1,2,3,4} con {1,2,4} e ti restano 1, 2 e 4: il 3 è sparito. Un solo sguardo a due indizi e un terzo dei candidati scompare."
+  },
+  "two-cell-combinations:19": {
+    "h": "f7081cf1ab1f6d56",
+    "t": ":::tip\nImpara le quattro somme forzate a due celle (3, 4, 16, 17) e le sequenze a due celle con solo due combinazioni (5, 6, 14, 15). Sono otto somme su quindici, che coprono la maggior parte degli indizi a due celle che incontrerai davvero.\n:::"
+  },
+  "two-cell-combinations:20": {
+    "h": "ff3ff77783086f82",
+    "t": "## Un esempio svolto"
+  },
+  "two-cell-combinations:21": {
+    "h": "e48364c742628a34",
+    "t": "Ecco un piccolo frammento su cui puoi ragionare in circa trenta secondi."
+  },
+  "two-cell-combinations:22": {
+    "h": "ba041d9b8865a2c1",
+    "t": "Una sequenza orizzontale di due celle riporta 16. Sotto, una di quelle due celle avvia una sequenza verticale di tre celle che riporta 7."
+  },
+  "two-cell-combinations:23": {
+    "h": "94156a180225aca7",
+    "t": "**Passo uno:** il 16 orizzontale è forzato: 7 e 9. Entrambe le celle ora sono note come insieme."
+  },
+  "two-cell-combinations:24": {
+    "h": "8159179bc221c250",
+    "t": "**Passo due:** la sequenza verticale di tre che somma 7 è forzata: 1, 2, 4."
+  },
+  "two-cell-combinations:25": {
+    "h": "8c29564d2944cc2c",
+    "t": "**Passo tre:** la cella condivisa appartiene a entrambe le sequenze. Deve stare in {7,9} e in {1,2,4}. Non c'è sovrapposizione."
+  },
+  "two-cell-combinations:26": {
+    "h": "a5363a05dca9fee6",
+    "t": "Ciò significa che la griglia è contraddittoria, oppure — molto più probabilmente — una delle due somme è stata letta male. Controlla entrambe le caselle indizio rispetto al rompicapo originale prima di andare oltre."
+  },
+  "two-cell-combinations:27": {
+    "h": "3656e9b4a3793dc5",
+    "t": "È esattamente il controllo che un bravo risolutore esegue automaticamente: convalida la struttura degli indizi prima di cercare, così scopri la somma digitata male in un secondo invece che dopo venti minuti di lavoro sprecato."
+  },
+  "two-cell-combinations:28": {
+    "h": "39b004aaa8251cf5",
+    "t": "## Quali somme memorizzare per prime"
+  },
+  "two-cell-combinations:29": {
+    "h": "aed098cdd545e6eb",
+    "t": "Se impari solo sei voci, impara queste:"
+  },
+  "two-cell-combinations:30": {
+    "h": "0728d1ce08081d8f",
+    "t": "1. **3** = 1,2 (forzata)\n2. **4** = 1,3 (forzata)\n3. **16** = 7,9 (forzata)\n4. **17** = 8,9 (forzata)\n5. **5** = 1,4 oppure 2,3 (esclude 5–9)\n6. **15** = 6,9 oppure 7,8 (esclude 1–5)"
+  },
+  "two-cell-combinations:31": {
+    "h": "58b979c412f0c900",
+    "t": "Queste sei coprono le somme a cui i creatori di rompicapo ricorrono più spesso, perché sono quelle che vincolano di più. Anche le quattro nel mezzo dell'intervallo — 9, 10 e 11 — compaiono spesso, ma puoi ricavarle rapidamente e raramente decidono una cella da sole."
+  },
+  "two-cell-combinations:32": {
+    "h": "9ae5a3f3ff29e652",
+    "t": "## Dove compaiono le sequenze a due celle in una griglia"
+  },
+  "two-cell-combinations:33": {
+    "h": "4c6de2138dfa35cd",
+    "t": "Le sequenze brevi si raggruppano vicino ai bordi dell'area bianca e ovunque un creatore voglia garantirti un punto d'appoggio. Una griglia senza sequenze a due celle è sensibilmente più difficile di una con diverse, e questo è uno dei motivi per cui la difficoltà è correlata alla densità della griglia più che alle dimensioni grezze."
+  },
+  "two-cell-combinations:34": {
+    "h": "76b17596995c2fdf",
+    "t": "Se sei bloccato su una griglia più grande, controlla se hai davvero cercato le sequenze a due celle o se sei stato attirato da quelle lunghe, visivamente più interessanti."
+  },
+  "two-cell-combinations:35": {
+    "h": "4dbf18776b7dfa93",
+    "t": "## Cosa ricordare"
+  },
+  "two-cell-combinations:36": {
+    "h": "9886ed16c86c8389",
+    "t": "Le sequenze a due celle sono le deduzioni più economiche nel Kakuro. Quattro somme sono forzate, altre quattro hanno solo due possibilità e le restanti ti danno esclusioni forti. Impara le otto voci utili e il resto della tabella segue dalla simmetria."
+  },
+  "two-cell-combinations:37": {
+    "h": "00c0f0f726751224",
+    "t": "Quando vuoi controllare una somma mentre risolvi, l'[aiuto per le combinazioni](/kakuro-combinations) mostra all'istante ogni coppia per qualsiasi somma, e il [Kakuro Solver gratuito](/kakuro-combinations) ti mostrerà esattamente dove si inserisce ogni coppia forzata in una griglia reale.\n## Confrontare due somme tra loro"
+  },
+  "two-cell-combinations:38": {
+    "h": "c3d1b27445cb2c82",
+    "t": "Supponi che una cella incroci un 5 a due celle con candidati 1, 2, 3 e 4, e un 16 a due celle che è unicamente 7 e 9. L'intersezione è vuota, il che significa che la griglia è contraddittoria o che un indizio è stato letto male."
+  },
+  "two-cell-combinations:39": {
+    "h": "917b1c636fd40e42",
+    "t": "Ora supponi che incroci un 7 a due celle con candidati da 1 a 6, e un 4 a due celle, unicamente 1 e 3. L'intersezione è {1,3}. Sei candidati ridotti a due in un solo passo."
+  },
+  "two-cell-combinations:40": {
+    "h": "179adeecd318ac4b",
+    "t": "Se l'altra cella del 4 nell'incrocio esclude già 1, la cella condivisa è 3 e la sequenza si risolve."
+  },
+  "two-cell-combinations:41": {
+    "h": "7c72dd6cd6e29de2",
+    "t": ":::tip\nLe sequenze a due celle sono il punto in cui l'intersezione dà i frutti più rapidamente, perché entrambi gli insiemi di candidati sono piccoli. Esercitati con questa tecnica qui prima di provarla sulle sequenze lunghe.\n:::"
+  },
+  "two-cell-combinations:42": {
+    "h": "0b00a4ea169d92ea",
+    "t": ":::mistake\nLeggere un 4 a due celle come \"1, 2 o 3\". La coppia è 1 e 3: la cifra 2 non fa affatto parte della combinazione.\n:::"
+  },
+  "two-cell-combinations:43": {
+    "h": "5bedc02209f55567",
+    "t": "Quali sono le combinazioni a due celle nel Kakuro?"
+  },
+  "two-cell-combinations:44": {
+    "h": "21a1d40e07bf3521",
+    "t": "Sono le coppie di cifre che sommano da 3 a 17: 3=(1,2), 4=(1,3), 5=(1,4)(2,3), e così via fino a 17=(8,9). La somma 10 ha il maggior numero di coppie, quattro."
+  },
+  "two-cell-combinations:45": {
+    "h": "54358595394d74e4",
+    "t": "Quali somme a due celle sono uniche?"
+  },
+  "two-cell-combinations:46": {
+    "h": "c0a6fb768be85604",
+    "t": "3, 4, 16 e 17 hanno ciascuna esattamente una coppia di cifre, quindi vederne una qualsiasi forza immediatamente entrambe le celle."
+  },
+  "two-cell-combinations:47": {
+    "h": "ec715bc1d4f9d309",
+    "t": "il riferimento completo delle combinazioni"
+  },
+  "two-cell-combinations:48": {
+    "h": "39b92596c645cc40",
+    "t": "combinazioni a tre celle"
+  },
+  "two-cell-combinations:49": {
+    "h": "34c098edb95a8c2b",
+    "t": "come risolvere il Kakuro"
+  }
+}

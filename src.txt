@@ -1,0 +1,228 @@
+﻿
+TITLE: How to Solve Kakuro: A Complete Beginner's Walkthrough
+DESCRIPTION: Learn Kakuro from the rules up: how runs work, how combinations decide cells, and the exact order of 
+techniques that takes you from your first grid to a full solve.
+TITLE TAG: How to Solve Kakuro: Step-by-Step Beginner Guide
+META: Learn how to solve Kakuro step by step: the two rules, how combinations decide cells, and the exact technique 
+order that unlocks harder grids.
+
+--- BODY (48 blocks) ---
+
+[0]
+Kakuro looks like a crossword that swallowed an arithmetic workbook. It is neither. Once you understand two 
+constraints — every run adds to its printed clue, and no digit repeats inside a run — the puzzle becomes a sequence of 
+small, reliable deductions. This guide walks the whole path: notation, first moves, the technique ladder, and how to 
+recover when you get stuck.
+
+[1]
+## What a Kakuro grid actually contains
+
+[2]
+A Kakuro grid has three kinds of information:
+
+[3]
+- **White cells** hold a single digit from 1 to 9. These are the cells you fill.
+- **Black clue cells** print one or two totals. The number in the upper-right corner belongs to the run going right. 
+The number in the lower-left corner belongs to the run going down.
+- **Runs** are the horizontal or vertical stretches of white cells between black cells. Every run has exactly one clue 
+total and a fixed length.
+
+[4]
+A cell that sits in both an across run and a down run is the interesting case. It must satisfy both clues 
+simultaneously, and that overlap is where nearly all of Kakuro's power comes from.
+
+[5]
+## The two rules that do all the work
+
+[6]
+**Rule one: a run sums to its clue.** If a horizontal run of three cells prints 12, those three digits must add to 
+exactly 12.
+
+[7]
+**Rule two: digits never repeat within a run.** A run of three cells cannot be 4-4-4, even though that sums to 12. It 
+must be three different digits from 1 to 9.
+
+[8]
+The second rule is what makes Kakuro solvable without guessing. It also imposes a hard length limit: a run can never 
+be longer than nine cells, because there are only nine distinct digits available. It imposes sum limits too. A run of 
+*n* cells can never total less than 1+2+…+*n*, and never more than the sum of the *n* largest digits. A two-cell run 
+therefore ranges from 3 to 17; a three-cell run from 6 to 24.
+
+[9]
+## Why combinations are the real language of Kakuro
+
+[10]
+Before you place a single digit, you can ask a question with a precise answer: given a run of three cells totalling 7, 
+which digit sets are possible?
+
+[11]
+Only one: 1, 2 and 4.
+
+[12]
+That is a complete deduction without looking at the rest of the grid. A three-cell 7 cannot be 1-2-3 (too small), 
+cannot contain a 5 (too large), and cannot use a repeated digit. The cell is not just *constrained*; its content is 
+known as a set.
+
+[13]
+This is the difference between Kakuro and Sudoku. In Sudoku, early moves are almost always positional — you eliminate 
+candidates until one cell has a single option. In Kakuro, the clue itself frequently hands you the entire digit set at 
+once. Learning to read clues as sets rather than individual numbers is the single biggest step from beginner to 
+competent.
+
+[14]
+Our [combination reference](/kakuro-combinations) lists every run length from 2 to 9 cells, with all valid digit sets, 
+the count for each total, and which digits appear in every combination. Keep it open while you learn.
+
+[15]
+## The order of techniques
+
+[16]
+Kakuro rewards a consistent scan order. Apply these in sequence, and restart from the top whenever you place a digit.
+
+[17]
+### 1. Unique combinations
+
+[18]
+Scan the printed clues for totals with only one valid digit set. These force digits immediately.
+
+[19]
+For two cells: 3 is (1,2) and 17 is (8,9). For three cells: 6 is (1,2,3) and 24 is (7,8,9). For four cells: 10 is 
+(1,2,3,4) and 30 is (6,7,8,9).
+
+[20]
+The extremes are easy to memorise. The valuable ones are the near-extremes: a three-cell 7 has exactly one combination 
+(1,2,4), and a three-cell 23 has exactly one (6,8,9). These appear constantly in real puzzles.
+
+[21]
+### 2. Always-included digits
+
+[22]
+Some totals have several combinations, but one digit appears in all of them. A two-cell 4 can only be 1+3, so both 
+digits are forced — the same as a unique combination. But consider a three-cell 8: the combinations are (1,2,5) and 
+(1,3,4). The digit 1 appears in both. Every cell in that run may now exclude 2 through 9 as far as this run is 
+concerned, and one of the three cells must eventually be 1.
+
+[23]
+Always-included digits are powerful in the middle of a solve, where you are eliminating rather than placing.
+
+[24]
+### 3. Naked singles
+
+[25]
+A cell whose two crossing runs each leave only one surviving option is a naked single. Place it and continue.
+
+[26]
+### 4. Hidden singles
+
+[27]
+A cell may have three candidate digits, but if one of those digits fits no other cell in the run, it must go here. 
+This is the same idea as a Sudoku hidden single, applied to runs rather than rows.
+
+[28]
+### 5. Intersection
+
+[29]
+Take a cell and intersect the digit set of its across run with the digit set of its down run. Often the intersection 
+is a single digit. This is the highest-yield technique on medium grids and the one most beginners under-use, because 
+it requires holding two clue sets in mind at once.
+
+[30]
+### 6. Contradiction chains
+
+[31]
+When nothing else applies, pick the most constrained cell, assume a digit, and propagate. If the assumption breaks a 
+rule, eliminate that digit. This is deduction, not guessing, provided you record the branch so you can undo it 
+cleanly. Our [techniques guide](/kakuro-techniques) covers the disciplined version.
+
+[32]
+## A worked first grid
+
+[33]
+Consider a 5×5 grid with a single three-cell across run totalling 7, crossed in the middle by a two-cell down run 
+totalling 3.
+
+[34]
+The across run must be 1, 2 and 4. The down run must be 1 and 2. The shared middle cell belongs to both, so its digit 
+must be in {1,2,4} and in {1,2} — leaving 1 or 2.
+
+[35]
+Now look at the across run's ends. If the middle cell is 2, the remaining digits 1 and 4 fill the ends. If the middle 
+cell is 1, the ends take 2 and 4. Both are possible, so the middle is not yet forced. But you have eliminated 4 from 
+the middle cell and 3 from both runs — information you did not have a minute ago.
+
+[36]
+Add one more clue — suppose the left end cell also belongs to a down run totalling 4 with one other cell. That run 
+needs digits from {1,3}, so the left cell is 1 or 3. Intersect with {1,2,4}: the left cell must be 1. The across run 
+now resolves to 1, 2, 4 with the middle forced to 2 by the two-cell 3. The whole puzzle collapses in three deductions.
+
+[37]
+That is the shape of every Kakuro solve: a small local deduction creates the next one.
+
+[38]
+## When you get stuck
+
+[39]
+Stuck usually means one of four things:
+
+[40]
+- **You placed a digit that violates a run.** Check every run containing your most recent placement for duplicates 
+before going further.
+- **You are working in the wrong region.** Abandon a stalled area and solve elsewhere. New digits elsewhere reduce 
+candidates back here.
+- **You missed an always-included digit.** Re-read the long runs; they often hide forced digits that short runs do not.
+- **You are treating a candidate as a placement.** A digit being *possible* is not a digit being *required*. Only 
+unique combinations, single candidates, and hidden singles justify writing.
+
+[41]
+## Checking your work
+
+[42]
+Before trusting a solve, verify three things: every run sums to its clue, no digit repeats inside any run, and every 
+white cell is filled. Any solver that does not show you these checks is asking you to trust it blindly.
+
+[43]
+The Kakuro Solver does all three, and shows each deduction with the run and clue that produced it — which is the 
+point. A solved grid teaches you nothing. A sequence of deductions you can follow teaches you the puzzle.
+## What to do when it does not resolve that cleanly
+
+[44]
+Real grids at 9×9 do not hand you four forced clues in a row. The method survives, but the rhythm changes.
+
+[45]
+You will place one or two digits from forced totals, then need to work a crossing, then place another, then sweep 
+again. The technique order stays the same; the number of dedicated sweeps goes up.
+
+[46]
+:::tip
+Keep a running count of how many clues you have identified as forced but not yet placed. Any time that count is above 
+zero, you have work to do that requires no new reasoning. Clear it before scanning again.
+:::
+
+[47]
+:::mistake
+Solving a small illustrative puzzle and concluding you understand Kakuro. The 4×4 example above is deliberately 
+degenerate — every clue is forced. A real 9×9 will have runs with eight or ten combinations, and the skill you 
+actually need is working with those, not with the trivial ones.
+:::
+
+--- FAQ ---
+
+[Q0] What is the difference between a Kakuro and a crossword?
+[A0] A crossword fills words into a grid; Kakuro fills the digits 1 to 9 so that each run adds up to its printed clue. 
+Logic alone determines every digit, which is why Kakuro is often described as a number crossword.
+
+[Q1] Can a digit repeat in a Kakuro run?
+[A1] No. Within a single across or down run, a digit may appear at most once. That restriction is what makes 
+combination tables useful: a two-cell run totalling 4 can only be 1 and 3.
+
+[Q2] How long does a beginner Kakuro take?
+[A2] A 5×5 or 6×6 grid usually takes a beginner five to fifteen minutes. Once combination recall improves, many 
+solvers finish the same size in two or three minutes.
+
+--- LINKS ---
+[L0] Kakuro combination chart
+[L1] the full technique ladder
+[L2] Kakuro rules for beginners
+[L3] free Kakuro solver
+
+

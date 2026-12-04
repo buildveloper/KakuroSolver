@@ -25,7 +25,16 @@ import { createHash } from "node:crypto";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
 const sourcePath = join(here, "articles-en.json");
-const cachePath = join(here, "articles-cache.json");
+/**
+ * One cache file per locale.
+ *
+ * A single shared file meant two concurrent runs each held the whole object in
+ * memory and saved over each other, silently dropping the other's progress.
+ * Per-locale files make concurrent runs safe, since a run only ever writes its
+ * own locale's file.
+ */
+const cachePathFor = (locale: string) => join(here, "cache", `${locale}.json`);
+const legacyCachePath = join(here, "articles-cache.json");
 const outDir = join(root, "content", "articles", "i18n");
 
 /**
@@ -41,6 +50,19 @@ const PROVIDERS = {
   groq: {
     url: "https://api.groq.com/openai/v1/chat/completions",
     model: "qwen/qwen3.8-27b",
+    keyEnv: "GROQ_API_KEY",
+    tpm: 8000,
+    maxChars: 9000,
+  },
+  /**
+   * Same key, different model — and Groq meters each model separately. qwen is
+   * capped at 1,000 output tokens per minute, which is roughly a third of one
+   * CJK article, so this exists mainly to get a second quota for the scripts
+   * whose output is token-dense.
+   */
+  groq120: {
+    url: "https://api.groq.com/openai/v1/chat/completions",
+    model: "openai/gpt-oss-120b",
     keyEnv: "GROQ_API_KEY",
     tpm: 8000,
     maxChars: 9000,
@@ -66,10 +88,19 @@ const onlySlug = arg("--slug");
 
 const providerName = (arg("--provider") ?? "groq") as ProviderName;
 if (!(providerName in PROVIDERS)) {
-  throw new Error(`Unknown provider "${providerName}" — use groq or deepseek`);
+  throw new Error(`Unknown provider "${providerName}" — use groq, groq120 or deepseek`);
 }
 const PROVIDER = PROVIDERS[providerName];
-const MAX_CHARS_PER_REQUEST = PROVIDER.maxChars;
+
+/**
+ * Chunk size, in source characters.
+ *
+ * This is driven by the output budget rather than the input budget: Groq meters
+ * output tokens per minute, and a CJK translation of N characters of English
+ * produces roughly 0.6N characters of output. Keeping a chunk near this size
+ * means one request's completion fits inside a single minute's allowance.
+ */
+const MAX_CHARS_PER_REQUEST = providerName === "deepseek" ? 24_000 : 2_200;
 
 const LANGUAGES = {
   es: "Spanish (neutral Latin American)",
@@ -213,7 +244,12 @@ async function callGroq(
       body: JSON.stringify({
         model: PROVIDER.model,
         temperature: 0.1,
-        max_completion_tokens: 4000,
+        // Groq enforces a per-minute OUTPUT ceiling, so this cannot be raised
+        // freely — but it must be large enough that a chunk's whole answer fits.
+        // Truncation produces "Unterminated string in JSON", which is why the
+        // chunk size is kept small as well.
+        max_completion_tokens: 3000,
+        ...(providerName === "groq120" ? { reasoning_effort: "low" } : {}),
         messages: [
           { role: "system", content: SYSTEM },
           {
@@ -259,8 +295,18 @@ async function callGroq(
     throw new Error(`${providerName} ${response.status}: ${detail.slice(0, 300)}`);
   }
 
-  const data = (await response.json()) as { choices?: { message?: { content?: string } }[] };
-  const content = data.choices?.[0]?.message?.content?.trim() ?? "";
+  const data = (await response.json()) as {
+    choices?: { message?: { content?: string }; finish_reason?: string }[];
+  };
+  const choice = data.choices?.[0];
+  const content = choice?.message?.content?.trim() ?? "";
+
+  // A cut-off completion yields "Unterminated string in JSON", which reads like
+  // a model mistake but is really a budget problem. Name it as such.
+  if (choice?.finish_reason === "length") {
+    throw new Error("output truncated at the token limit — chunk was too large");
+  }
+
   const cleaned = content.replace(/^```(?:json)?\s*/i, "").replace(/```$/, "").trim();
 
   const parsed = JSON.parse(cleaned) as Record<string, unknown>;
@@ -293,11 +339,25 @@ async function callGroq(
 const TPM = PROVIDER.tpm;
 const SPENT: { at: number; tokens: number }[] = [];
 
-function estimateTokens(text: string, locale: string): number {
-  // CJK and Thai pack far more information per character, so each character is
-  // worth roughly a token rather than a quarter of one.
+/**
+ * Rough token count for text that is being SENT to the model.
+ *
+ * The input is always English, so it is about four characters per token
+ * regardless of the target locale. Applying the CJK ratio to input as well
+ * over-estimates by roughly 2.5x and throttles the run for no reason.
+ */
+function inputTokens(text: string): number {
+  return Math.ceil(text.length / 3.5);
+}
+
+/**
+ * Rough token count for text the model RETURNED, which is in the target
+ * language. CJK and Thai are far denser per character than English, so each
+ * character is worth close to a token rather than a quarter of one.
+ */
+function outputTokens(text: string, locale: string): number {
   const dense = ["ja", "ko", "zh-CN", "th"].includes(locale);
-  return Math.ceil(dense ? text.length / 1.5 : text.length / 3);
+  return Math.ceil(dense ? text.length / 1.2 : text.length / 3);
 }
 
 async function pace(tokens: number): Promise<void> {
@@ -323,15 +383,24 @@ function checkStructure(source: Record<string, string>, translated: Record<strin
       problems.push(`id ${id}: missing`);
       continue;
     }
-    // Markdown headings and callout fences must survive verbatim.
-    for (const token of [":::tip", ":::mistake", ":::"]) {
-      if (before.includes(token) && !after.includes(token)) problems.push(`id ${id}: lost ${token}`);
-    }
-    const headings = [...before.matchAll(/^(#{2,4}) /gm)].map((m) => m[1]).join(",");
-    const headingsOut = [...after.matchAll(/^(#{2,4}) /gm)].map((m) => m[1]).join(",");
-    if (headings !== headingsOut) problems.push(`id ${id}: heading levels changed`);
 
-    // Table row pipes are structural.
+    // Only a heading marker at the very start of the value is structural.
+    // The `m` flag must not be used here: a URL with a `#anchor` in the middle
+    // of a paragraph otherwise looks like a heading.
+    const leadingHeading = (text: string) => (text.match(/^(#{2,4}) /)?.[1] ?? "");
+    if (leadingHeading(before) !== leadingHeading(after)) {
+      problems.push(`id ${id}: heading level changed`);
+    }
+
+    // A callout fence must survive if the source had one, but a translation is
+    // allowed to place it on its own line rather than inline.
+    for (const token of [":::tip", ":::mistake"]) {
+      const want = before.split(token).length - 1;
+      const got = after.split(token).length - 1;
+      if (want !== got) problems.push(`id ${id}: ${token} count ${want} -> ${got}`);
+    }
+
+    // Table rows must keep their pipe count, or the table won't render.
     if (before.trim().startsWith("|")) {
       const pipes = (before.match(/\|/g) ?? []).length;
       const pipesOut = (after.match(/\|/g) ?? []).length;
@@ -380,24 +449,42 @@ async function translateArticle(
     const batch: Record<string, string> = {};
     for (const index of chunk) batch[index] = segments[index];
 
+    /** Translates one batch, halving it if the answer does not fit. */
+    async function attempt(batchToSend: Record<string, string>): Promise<Record<string, string>> {
+      try {
+        const result = await callGroq(apiKey, locale, batchToSend);
+        const problems = checkStructure(batchToSend, result);
+        if (problems.length) throw new Error(problems.slice(0, 3).join("; "));
+        return result;
+      } catch (error) {
+        const message = (error as Error).message;
+        const ids = Object.keys(batchToSend);
+        // A truncated or structurally broken answer is usually just too much
+        // text at once. Halving it succeeds where retrying the same size fails.
+        if (ids.length > 1 && /truncated|Unterminated|missing translation|heading|pipes|fence/i.test(message)) {
+          const half = Math.ceil(ids.length / 2);
+          const left: Record<string, string> = {};
+          const right: Record<string, string> = {};
+          ids.forEach((id, position) => {
+            if (position < half) left[id] = batchToSend[id];
+            else right[id] = batchToSend[id];
+          });
+          const [a, b] = await Promise.all([attempt(left), attempt(right)]);
+          return { ...a, ...b };
+        }
+        throw error;
+      }
+    }
+
     let result: Record<string, string>;
     try {
-      result = await callGroq(apiKey, locale, batch);
-      const problems = checkStructure(batch, result);
-      if (problems.length) throw new Error(problems.slice(0, 3).join("; "));
+      result = await attempt(batch);
     } catch (error) {
-      if (error instanceof FatalError) throw error;
-      try {
-        console.warn(`  ${locale}/${article.slug}: retrying — ${(error as Error).message}`);
-        result = await callGroq(apiKey, locale, batch);
-      } catch (retryError) {
-        if (retryError instanceof FatalError) throw retryError;
-        console.warn(
-          `  ${locale}/${article.slug}: ${chunk.length} segments failed — ${(retryError as Error).message}`,
-        );
-        failed.push(...chunk);
-        return;
-      }
+      console.warn(
+        `  ${locale}/${article.slug}: ${chunk.length} segments failed — ${(error as Error).message}`,
+      );
+      failed.push(...chunk);
+      return;
     }
 
     for (const index of chunk) {
@@ -409,7 +496,7 @@ async function translateArticle(
     console.log(`  ${locale}/${article.slug}: ${done}/${segments.length}`);
 
     const tokens =
-      estimateTokens(JSON.stringify(batch), locale) + estimateTokens(JSON.stringify(result), locale);
+      inputTokens(JSON.stringify(batch)) + outputTokens(JSON.stringify(result), locale);
     const t0 = Date.now();
     await pace(tokens);
     if (Date.now() - t0 > 2000) {
@@ -460,28 +547,40 @@ async function translateArticle(
 }
 
 /**
- * Serialises writes to the shared cache file.
- *
- * Locales run concurrently and each owns its own `cache[locale]` subtree, so the
- * in-memory object needs no locking. The file does: two saves interleaving would
- * truncate each other. Every write goes through this queue.
+ * Serialises writes to one locale's cache file. Locales no longer share a file,
+ * but a single run may still save from several chunk tasks at once.
  */
-let writeQueue: Promise<void> = Promise.resolve();
+const writeQueues = new Map<string, Promise<void>>();
 
-function save(cache: Cache): Promise<void> {
-  writeQueue = writeQueue.then(async () => {
+function save(locale: string, segments: Record<string, { h: string; t: string }>): Promise<void> {
+  const path = cachePathFor(locale);
+  const previous = writeQueues.get(locale) ?? Promise.resolve();
+  const next = previous.then(async () => {
     if (DRY_RUN) return;
-    writeFileSync(cachePath, `${JSON.stringify(cache, null, 2)}\n`);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, `${JSON.stringify(segments, null, 2)}\n`);
   });
-  return writeQueue;
+  writeQueues.set(locale, next);
+  return next;
+}
+
+function loadCache(locale: string): Record<string, { h: string; t: string }> {
+  const path = cachePathFor(locale);
+  if (existsSync(path)) {
+    return JSON.parse(readFileSync(path, "utf8")) as Record<string, { h: string; t: string }>;
+  }
+  // The old shared file is still a valid source of segments for locales that
+  // had completed before it was split; take what it has for this locale.
+  if (existsSync(legacyCachePath)) {
+    const legacy = JSON.parse(readFileSync(legacyCachePath, "utf8")) as Cache;
+    return legacy[locale] ?? {};
+  }
+  return {};
 }
 
 async function main() {
   const articles = JSON.parse(readFileSync(sourcePath, "utf8")) as Article[];
   const { locales } = (await import("../../src/i18n/routing.ts")) as { locales: readonly string[] };
-  const cache: Cache = existsSync(cachePath)
-    ? (JSON.parse(readFileSync(cachePath, "utf8")) as Cache)
-    : {};
 
   const targets = locales.filter((l) => l !== "en" && (!onlyLocale || l === onlyLocale));
   const slugs = articles.filter((a) => !onlySlug || a.slug === onlySlug);
@@ -491,6 +590,7 @@ async function main() {
   if (!apiKey && !DRY_RUN) throw new Error(`${PROVIDER.keyEnv} is not set.`);
 
   if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
+  mkdirSync(join(here, "cache"), { recursive: true });
 
   // Turbopack resolves the locale imports at build time, so every locale needs a
   // file to exist even before its translation has started. An empty object means
@@ -500,9 +600,8 @@ async function main() {
     if (!existsSync(path)) writeFileSync(path, "{}\n");
   }
 
-  // Locales are independent — separate output files, separate cache subtrees —
-  // so run several at once. Groq's 8k TPM makes that pointless there, but
-  // DeepSeek has room for real parallelism.
+  // Each locale reads and writes only its own cache file, so separate runs can
+  // be started for different locales at the same time.
   const CONCURRENCY = Number(arg("--concurrency") ?? (providerName === "deepseek" ? 4 : 1));
 
   for (let i = 0; i < targets.length; i += CONCURRENCY) {
@@ -513,6 +612,8 @@ async function main() {
         const existing: Record<string, Article> = existsSync(outPath)
           ? (JSON.parse(readFileSync(outPath, "utf8")) as Record<string, Article>)
           : {};
+        const segments = loadCache(locale);
+        const cache: Cache = { [locale]: segments };
 
         for (const article of slugs) {
           if (existing[article.slug]) continue;
@@ -521,7 +622,7 @@ async function main() {
           // Persist after every article so an interrupted run loses nothing.
           if (!DRY_RUN) {
             writeFileSync(outPath, `${JSON.stringify(existing, null, 2)}\n`);
-            await save(cache);
+            await save(locale, segments);
           }
         }
 
