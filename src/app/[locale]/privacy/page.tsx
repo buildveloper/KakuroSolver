@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
-import { Link } from "@/i18n/navigation";
 import { alternatesFor } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -40,13 +39,6 @@ export default async function PrivacyPage({
 
       <h2>{t("photoTitle")}</h2>
       <p>{t("photoBody")}</p>
-
-      <h2>{t("paymentsTitle")}</h2>
-      <p>
-        {t.rich("paymentsBody", {
-          refunds: (chunks) => <Link href="/refunds">{chunks}</Link>,
-        })}
-      </p>
 
       <h2>{t("adsTitle")}</h2>
       <p>{t("adsBody")}</p>

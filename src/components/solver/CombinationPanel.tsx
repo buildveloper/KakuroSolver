@@ -14,11 +14,9 @@ interface RunInfo {
 export function CombinationPanel({
   across,
   down,
-  isPremium,
 }: {
   across: RunInfo | null;
   down: RunInfo | null;
-  isPremium: boolean;
 }) {
   const t = useTranslations("combinations");
   const solver = useTranslations("solver");
@@ -37,8 +35,8 @@ export function CombinationPanel({
         {solver("combinationsTitle")}
       </h3>
       <div className="mt-3 flex flex-col gap-4">
-        {across && <RunRow label={solver("across")} run={across} isPremium={isPremium} />}
-        {down && <RunRow label={solver("down")} run={down} isPremium={isPremium} />}
+        {across && <RunRow label={solver("across")} run={across} />}
+        {down && <RunRow label={solver("down")} run={down} />}
       </div>
       <p className="mt-4 text-xs text-ink-faint">
         {t("rangeHint", {
@@ -54,15 +52,12 @@ export function CombinationPanel({
 function RunRow({
   label,
   run,
-  isPremium,
 }: {
   label: string;
   run: RunInfo;
-  isPremium: boolean;
 }) {
   const t = useTranslations("combinations");
   const solver = useTranslations("solver");
-  const limit = isPremium ? 9 : 4;
 
   if (!run.info) {
     return (
@@ -81,7 +76,6 @@ function RunRow({
   const every = digitsInEveryCombination(run.length, run.sum);
   const never = digitsInNoCombination(run.length, run.sum);
   const unique = run.info.count === 1;
-  const locked = run.length > limit;
 
   return (
     <div>
@@ -92,11 +86,7 @@ function RunRow({
         </span>
       </div>
 
-      {locked ? (
-        <p className="mt-1 text-sm text-ink-muted">
-          {solver("expertGridLocked")}
-        </p>
-      ) : unique ? (
+      {unique ? (
         <p className="mt-1 text-sm text-accent">
           {solver("onlyCombination")}: {(run.info.masks[0] ? digitsOfMask(run.info.masks[0]) : []).join(", ")}
         </p>
@@ -106,22 +96,20 @@ function RunRow({
         </p>
       )}
 
-      {!locked && (
-        <dl className="mt-2 grid grid-cols-1 gap-1 text-xs">
-          {every.length > 0 && (
-            <div className="flex justify-between gap-2">
-              <dt className="text-ink-faint">{t("alwaysIncluded")}</dt>
-              <dd className="tnum text-ink">{every.join(", ")}</dd>
-            </div>
-          )}
-          {never.length > 0 && (
-            <div className="flex justify-between gap-2">
-              <dt className="text-ink-faint">{t("neverIncluded")}</dt>
-              <dd className="tnum text-ink">{never.join(", ")}</dd>
-            </div>
-          )}
-        </dl>
-      )}
+      <dl className="mt-2 grid grid-cols-1 gap-1 text-xs">
+        {every.length > 0 && (
+          <div className="flex justify-between gap-2">
+            <dt className="text-ink-faint">{t("alwaysIncluded")}</dt>
+            <dd className="tnum text-ink">{every.join(", ")}</dd>
+          </div>
+        )}
+        {never.length > 0 && (
+          <div className="flex justify-between gap-2">
+            <dt className="text-ink-faint">{t("neverIncluded")}</dt>
+            <dd className="tnum text-ink">{never.join(", ")}</dd>
+          </div>
+        )}
+      </dl>
     </div>
   );
 }

@@ -1,13 +1,23 @@
 import { v } from "convex/values";
-import { action, internalMutation, mutation, query } from "./_generated/server";
+import { action, internalMutation, internalQuery, query, type MutationCtx, type QueryCtx } from "./_generated/server";
 import { internal } from "./_generated/api";
 import { getAuthUserId } from "@convex-dev/auth/server";
-import { isPremium } from "./users";
 
-const LIMITS = {
-  free: { day: 3, month: 20, burstPerMinute: 2 },
-  premium: { day: 30, month: 400, burstPerMinute: 8 },
-};
+/**
+ * Everything on this site is free, but AI transcription costs money per call,
+ * so it is the one metered feature. The limits are generous and identical for
+ * every account — there is no paid tier to upgrade into.
+ */
+const LIMITS = { day: 15, month: 100, perMinute: 3 };
+
+/**
+ * Deployment-wide circuit breaker. At $0 this is only reached under abuse;
+ * if it is, photo import stops rather than the bill running on.
+ */
+const GLOBAL_DAILY_CAP = 1500;
+
+const GLOBAL_KEY = "global";
+const MAX_IMAGE_BASE64 = 2_600_000;
 
 function dayKey(date = new Date()): string {
   return date.toISOString().slice(0, 10);
@@ -17,135 +27,142 @@ function monthKey(date = new Date()): string {
   return date.toISOString().slice(0, 7);
 }
 
-export const tierForOwner = internalMutation({
-  args: { ownerKey: v.string() },
-  handler: async (ctx, args): Promise<"free" | "premium"> => {
-    if (args.ownerKey.startsWith("guest:")) return "free";
-    return (await isPremium(ctx, args.ownerKey)) ? "premium" : "free";
-  },
-});
+async function hashImage(imageBase64: string): Promise<string> {
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(imageBase64),
+  );
+  return [...new Uint8Array(digest)]
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+/**
+ * Reads one usage row without `.unique()`: Convex has no unique indexes, so a
+ * concurrent first write can create a second row and `.unique()` would then
+ * throw forever for that owner, permanently locking them out of the feature.
+ */
+async function findUsage(ctx: QueryCtx | MutationCtx, ownerKey: string) {
+  const rows = await ctx.db
+    .query("aiUsage")
+    .withIndex("by_owner", (q) => q.eq("ownerKey", ownerKey))
+    .take(2);
+  return rows[0] ?? null;
+}
 
 export const quotaStatus = query({
-  args: { guestToken: v.optional(v.string()) },
-  handler: async (ctx, args) => {
+  args: {},
+  handler: async (ctx) => {
     const authUserId = await getAuthUserId(ctx);
-    const ownerKey = authUserId ?? (args.guestToken ? `guest:${args.guestToken}` : null);
-    if (!ownerKey) return { allowed: false, reason: "anonymous" as const };
+    if (!authUserId) {
+      return { allowed: false, reason: "signin" as const, remaining: 0, dayLimit: LIMITS.day };
+    }
 
-    const premium = authUserId ? await isPremium(ctx, authUserId) : false;
-    const limits = premium ? LIMITS.premium : LIMITS.free;
-
-    const usage = await ctx.db
-      .query("aiUsage")
-      .withIndex("by_owner", (q) => q.eq("ownerKey", ownerKey))
-      .unique();
-
+    const usage = await findUsage(ctx, authUserId);
     const today = dayKey();
     const month = monthKey();
     const dayCount = usage?.dayKey === today ? usage.dayCount : 0;
     const monthCount = usage?.monthKey === month ? usage.monthCount : 0;
 
+    const global = await findUsage(ctx, GLOBAL_KEY);
+    const globalCount = global?.dayKey === today ? global.dayCount : 0;
+
+    const exhausted = dayCount >= LIMITS.day || monthCount >= LIMITS.month;
+    const atCeiling = globalCount >= GLOBAL_DAILY_CAP;
+
     return {
-      allowed: dayCount < limits.day && monthCount < limits.month,
-      tier: premium ? ("premium" as const) : ("free" as const),
+      allowed: !exhausted && !atCeiling,
+      reason: exhausted
+        ? (dayCount >= LIMITS.day ? ("day" as const) : ("month" as const))
+        : atCeiling
+          ? ("global" as const)
+          : undefined,
       dayCount,
-      monthCount,
-      dayLimit: limits.day,
-      monthLimit: limits.month,
-      remaining: Math.max(0, limits.day - dayCount),
-      warn: dayCount / limits.day >= 0.8,
+      dayLimit: LIMITS.day,
+      remaining: Math.max(0, LIMITS.day - dayCount),
     };
   },
 });
 
+/**
+ * The only place quota changes. It runs as a mutation, so the read, the check
+ * and the increment are one transaction — two concurrent imports cannot both
+ * see "1 remaining" and both proceed.
+ */
 export const consumeQuota = internalMutation({
-  args: { ownerKey: v.string(), tier: v.union(v.literal("free"), v.literal("premium")) },
+  args: { ownerKey: v.string() },
   handler: async (ctx, args) => {
-    const limits = args.tier === "premium" ? LIMITS.premium : LIMITS.free;
+    const now = Date.now();
     const today = dayKey();
     const month = monthKey();
 
-    const usage = await ctx.db
-      .query("aiUsage")
-      .withIndex("by_owner", (q) => q.eq("ownerKey", args.ownerKey))
-      .unique();
+    const global = await findUsage(ctx, GLOBAL_KEY);
+    const globalCount = global?.dayKey === today ? global.dayCount : 0;
+    if (globalCount >= GLOBAL_DAILY_CAP) {
+      return { ok: false as const, reason: "global" as const, remaining: 0 };
+    }
 
-    if (!usage) {
+    const usage = await findUsage(ctx, args.ownerKey);
+    const dayCount = usage?.dayKey === today ? usage.dayCount : 0;
+    const monthCount = usage?.monthKey === month ? usage.monthCount : 0;
+
+    if (dayCount >= LIMITS.day || monthCount >= LIMITS.month) {
+      return {
+        ok: false as const,
+        reason: dayCount >= LIMITS.day ? ("day" as const) : ("month" as const),
+        remaining: 0,
+      };
+    }
+
+    const minuteStart = usage?.minuteWindowStart ?? 0;
+    const minuteCount = now - minuteStart < 60_000 ? (usage?.minuteCount ?? 0) : 0;
+    if (minuteCount >= LIMITS.perMinute) {
+      return { ok: false as const, reason: "burst" as const, remaining: LIMITS.day - dayCount };
+    }
+
+    if (usage) {
+      await ctx.db.patch("aiUsage", usage._id, {
+        dayKey: today,
+        monthKey: month,
+        dayCount: dayCount + 1,
+        monthCount: monthCount + 1,
+        minuteWindowStart: minuteStart,
+        minuteCount: minuteCount + 1,
+        updatedAt: now,
+      });
+    } else {
       await ctx.db.insert("aiUsage", {
         ownerKey: args.ownerKey,
         dayKey: today,
         monthKey: month,
         dayCount: 1,
         monthCount: 1,
-        updatedAt: Date.now(),
+        minuteWindowStart: now,
+        minuteCount: 1,
+        updatedAt: now,
       });
-      return { ok: true, dayCount: 1, remaining: limits.day - 1 };
     }
 
-    const dayCount = usage.dayKey === today ? usage.dayCount : 0;
-    const monthCount = usage.monthKey === month ? usage.monthCount : 0;
-
-    if (dayCount >= limits.day || monthCount >= limits.month) {
-      return {
-        ok: false,
-        reason: dayCount >= limits.day ? "day" : "month",
-        dayCount,
-        remaining: 0,
-      };
+    if (global) {
+      await ctx.db.patch("aiUsage", global._id, {
+        dayKey: today,
+        monthKey: month,
+        dayCount: globalCount + 1,
+        monthCount: global?.monthKey === month ? global.monthCount + 1 : 1,
+        updatedAt: now,
+      });
+    } else {
+      await ctx.db.insert("aiUsage", {
+        ownerKey: GLOBAL_KEY,
+        dayKey: today,
+        monthKey: month,
+        dayCount: 1,
+        monthCount: 1,
+        updatedAt: now,
+      });
     }
 
-    await ctx.db.patch("aiUsage", usage._id, {
-      dayKey: today,
-      monthKey: month,
-      dayCount: dayCount + 1,
-      monthCount: monthCount + 1,
-      updatedAt: Date.now(),
-    });
-
-    return { ok: true, dayCount: dayCount + 1, remaining: limits.day - dayCount - 1 };
-  },
-});
-
-export const recordFeedback = mutation({
-  args: {
-    kind: v.string(),
-    ref: v.string(),
-    vote: v.union(v.literal("up"), v.literal("down")),
-    comment: v.optional(v.string()),
-    locale: v.string(),
-    guestToken: v.optional(v.string()),
-  },
-  handler: async (ctx, args) => {
-    const authUserId = await getAuthUserId(ctx);
-    const ownerKey = authUserId ?? (args.guestToken ? `guest:${args.guestToken}` : undefined);
-
-    await ctx.db.insert("aiFeedback", {
-      ownerKey,
-      kind: args.kind,
-      ref: args.ref,
-      vote: args.vote,
-      comment: args.comment?.slice(0, 400),
-      locale: args.locale,
-      createdAt: Date.now(),
-    });
-
-    return { recorded: true };
-  },
-});
-
-export const feedbackSummary = query({
-  args: { kind: v.optional(v.string()) },
-  handler: async (ctx, args) => {
-    const rows = args.kind
-      ? await ctx.db
-          .query("aiFeedback")
-          .withIndex("by_kind_vote", (q) => q.eq("kind", args.kind!))
-          .collect()
-      : await ctx.db.query("aiFeedback").collect();
-
-    const up = rows.filter((row) => row.vote === "up").length;
-    const down = rows.filter((row) => row.vote === "down").length;
-    return { up, down, total: up + down };
+    return { ok: true as const, dayCount: dayCount + 1, remaining: LIMITS.day - dayCount - 1 };
   },
 });
 
@@ -173,49 +190,69 @@ const OCR_SCHEMA = {
   additionalProperties: false,
 };
 
-const EXPLAIN_SCHEMA = {
-  type: "object",
-  properties: {
-    explanation: { type: "string" },
-    technique: { type: "string" },
-    confidence: { type: "number" },
-  },
-  required: ["explanation", "technique", "confidence"],
-  additionalProperties: false,
+type OcrResult = {
+  width: number;
+  height: number;
+  cells: { kind: "white" | "black"; across: number | null; down: number | null }[];
+  confidence: number;
 };
 
 /**
  * Photo import. The model only transcribes clue cells; the client validates
  * and shows a correction UI before anything is solved.
+ *
+ * Sign-in is required: a caller-supplied guest token cannot be trusted (it is
+ * trivially minted), and an unauthenticated endpoint that costs money per call
+ * is an open invitation to drain the account.
  */
 export const parsePuzzlePhoto = action({
-  args: { imageBase64: v.string(), locale: v.string(), guestToken: v.optional(v.string()) },
+  args: { imageBase64: v.string(), locale: v.string() },
   handler: async (
     ctx,
     args,
   ): Promise<
-    | { ok: true; grid: unknown; confidence: number; remaining: number; tier: "free" | "premium" }
+    | { ok: true; grid: unknown; confidence: number; remaining: number; cached: boolean }
     | {
         ok: false;
-        reason: "anonymous" | "quota" | "not-configured" | "provider" | "empty" | "malformed" | "network";
+        reason:
+          | "signin"
+          | "quota"
+          | "not-configured"
+          | "provider"
+          | "empty"
+          | "malformed"
+          | "network"
+          | "too-large";
         remaining: number;
       }
   > => {
-    const authUserId = await getAuthUserId(ctx);
-    const ownerKey = authUserId ?? (args.guestToken ? `guest:${args.guestToken}` : null);
-    if (!ownerKey) return { ok: false, reason: "anonymous", remaining: 0 };
+    const ownerKey = await getAuthUserId(ctx);
+    if (!ownerKey) return { ok: false, reason: "signin", remaining: 0 };
 
-    const tier = await ctx.runMutation(internal.tier.tierForOwner, { ownerKey });
-
-    const quota = await ctx.runMutation(internal.ai.consumeQuota, { ownerKey, tier });
-    if (!quota.ok) {
-      return { ok: false, reason: "quota", remaining: 0 };
+    if (args.imageBase64.length > MAX_IMAGE_BASE64) {
+      return { ok: false, reason: "too-large", remaining: 0 };
     }
 
     const apiKey = process.env.GROQ_API_KEY;
-    if (!apiKey) {
-      return { ok: false, reason: "not-configured", remaining: quota.remaining };
+    if (!apiKey) return { ok: false, reason: "not-configured", remaining: 0 };
+
+    // Re-uploading the same photo after a bad transcription is common, and the
+    // hash is cheap compared to a vision call. Cache hits do not touch quota.
+    const hash = await hashImage(args.imageBase64);
+    const cached = await ctx.runQuery(internal.ai.cachedGrid, { hash });
+    if (cached) {
+      const remaining = await ctx.runQuery(internal.ai.remainingFor, { ownerKey });
+      return {
+        ok: true,
+        grid: cached.grid,
+        confidence: cached.confidence,
+        remaining,
+        cached: true,
+      };
     }
+
+    const quota = await ctx.runMutation(internal.ai.consumeQuota, { ownerKey });
+    if (!quota.ok) return { ok: false, reason: "quota", remaining: 0 };
 
     const prompt = [
       "You are transcribing a printed Kakuro puzzle from a photo into a grid.",
@@ -268,12 +305,7 @@ export const parsePuzzlePhoto = action({
         return { ok: false as const, reason: "empty" as const, remaining: quota.remaining };
       }
 
-      const parsed = JSON.parse(content) as {
-        width: number;
-        height: number;
-        cells: { kind: "white" | "black"; across: number | null; down: number | null }[];
-        confidence: number;
-      };
+      const parsed = JSON.parse(content) as OcrResult;
 
       if (
         !Number.isInteger(parsed.width) ||
@@ -287,131 +319,82 @@ export const parsePuzzlePhoto = action({
         return { ok: false as const, reason: "malformed" as const, remaining: quota.remaining };
       }
 
-      return {
-        ok: true as const,
-        grid: {
-          width: parsed.width,
-          height: parsed.height,
-          cells: parsed.cells.map((cell) => ({
-            kind: cell.kind,
-            across: cell.across,
-            down: cell.down,
-            value: null,
-          })),
-        },
-        confidence: parsed.confidence,
-        remaining: quota.remaining,
-        tier,
+      const grid = {
+        width: parsed.width,
+        height: parsed.height,
+        cells: parsed.cells.map((cell) => ({
+          kind: cell.kind,
+          across: cell.across,
+          down: cell.down,
+          value: null,
+        })),
       };
-    } catch {
-      return { ok: false as const, reason: "network" as const, remaining: quota.remaining };
-    }
-  },
-});
 
-/**
- * Grounded explanation for a single step. The prompt contains only the
- * deterministic step record, so the model explains given facts rather than
- * inventing a solution.
- */
-export const explainStep = action({
-  args: {
-    locale: v.string(),
-    stepKind: v.string(),
-    cellLabel: v.string(),
-    runLength: v.number(),
-    runSum: v.number(),
-    digit: v.number(),
-    direction: v.string(),
-    guestToken: v.optional(v.string()),
-  },
-  handler: async (
-    ctx,
-    args,
-  ): Promise<
-    | { ok: true; explanation: string; technique: string; confidence: number; remaining: number; tier: "free" | "premium" }
-    | {
-        ok: false;
-        reason: "anonymous" | "quota" | "not-configured" | "provider" | "empty" | "network";
-        remaining: number;
-      }
-  > => {
-    const authUserId = await getAuthUserId(ctx);
-    const ownerKey = authUserId ?? (args.guestToken ? `guest:${args.guestToken}` : null);
-    if (!ownerKey) return { ok: false, reason: "anonymous", remaining: 0 };
-
-    const tier = await ctx.runMutation(internal.tier.tierForOwner, { ownerKey });
-
-    const quota = await ctx.runMutation(internal.ai.consumeQuota, { ownerKey, tier });
-    if (!quota.ok) {
-      return { ok: false as const, reason: "quota" as const, remaining: 0 };
-    }
-
-    const apiKey = process.env.GROQ_API_KEY;
-    if (!apiKey) {
-      return { ok: false as const, reason: "not-configured" as const, remaining: quota.remaining };
-    }
-
-    const system = [
-      "You explain one already-determined Kakuro step to a learner.",
-      "Use only the facts given. Do not add cells, digits, or techniques that are not implied.",
-      "Write 2 sentences maximum, in the user's language.",
-      'Respond as JSON: {"explanation": string, "technique": string, "confidence": number}.',
-    ].join(" ");
-
-    const facts = [
-      `Step type: ${args.stepKind}.`,
-      `Cell: ${args.cellLabel}.`,
-      `Run: ${args.runLength} cells ${args.direction}, clue total ${args.runSum}.`,
-      `Digit placed: ${args.digit}.`,
-      `Answer in this language: ${args.locale}.`,
-    ].join(" ");
-
-    try {
-      const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model: "openai/gpt-oss-20b",
-          temperature: 0.2,
-          max_completion_tokens: 300,
-          messages: [
-            { role: "system", content: system },
-            { role: "user", content: facts },
-          ],
-          response_format: {
-            type: "json_schema",
-            json_schema: { name: "step_explanation", strict: true, schema: EXPLAIN_SCHEMA },
-          },
-        }),
+      await ctx.runMutation(internal.ai.cacheGrid, {
+        hash,
+        payload: JSON.stringify({ grid, confidence: parsed.confidence }),
       });
 
-      if (!response.ok) {
-        return { ok: false as const, reason: "provider" as const, remaining: quota.remaining };
-      }
-
-      const data = (await response.json()) as {
-        choices?: { message?: { content?: string } }[];
+      return {
+        ok: true as const,
+        grid,
+        confidence: parsed.confidence,
+        remaining: quota.remaining,
+        cached: false,
       };
-      const content = data.choices?.[0]?.message?.content;
-      if (!content) {
-        return { ok: false as const, reason: "empty" as const, remaining: quota.remaining };
-      }
-
-      const parsed = JSON.parse(content) as {
-        explanation: string;
-        technique: string;
-        confidence: number;
-      };
-
-      return { ok: true as const, ...parsed, remaining: quota.remaining, tier };
     } catch {
       return { ok: false as const, reason: "network" as const, remaining: quota.remaining };
     }
   },
 });
 
-export { LIMITS };
+export const cachedGrid = internalQuery({
+  args: { hash: v.string() },
+  handler: async (ctx, args) => {
+    const row = await ctx.db
+      .query("aiCache")
+      .withIndex("by_hash", (q) => q.eq("hash", args.hash))
+      .first();
+    if (!row) return null;
+    try {
+      const parsed = JSON.parse(row.payload) as { grid: unknown; confidence: number };
+      return { grid: parsed.grid, confidence: parsed.confidence };
+    } catch {
+      return null;
+    }
+  },
+});
+
+export const cacheGrid = internalMutation({
+  args: { hash: v.string(), payload: v.string() },
+  handler: async (ctx, args) => {
+    const row = await ctx.db
+      .query("aiCache")
+      .withIndex("by_hash", (q) => q.eq("hash", args.hash))
+      .first();
+    if (row) {
+      await ctx.db.patch("aiCache", row._id, { payload: args.payload });
+      return null;
+    }
+    await ctx.db.insert("aiCache", {
+      hash: args.hash,
+      kind: "ocr",
+      locale: "any",
+      payload: args.payload,
+      hits: 0,
+      createdAt: Date.now(),
+    });
+    return null;
+  },
+});
+
+export const remainingFor = internalQuery({
+  args: { ownerKey: v.string() },
+  handler: async (ctx, args) => {
+    const usage = await findUsage(ctx, args.ownerKey);
+    const dayCount = usage?.dayKey === dayKey() ? usage.dayCount : 0;
+    return Math.max(0, LIMITS.day - dayCount);
+  },
+});
+
+export { LIMITS, GLOBAL_DAILY_CAP };

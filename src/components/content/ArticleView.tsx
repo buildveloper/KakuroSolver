@@ -5,6 +5,7 @@ import { getLocalizedArticle, getLocalizedArticles, isArticleTranslated } from "
 import { Markdown } from "@/components/content/Markdown";
 import { JsonLd } from "@/components/content/JsonLd";
 import { ArticleFooter } from "@/components/content/ArticleFooter";
+import { AdSlot } from "@/components/monetization/AdSlot";
 import { absoluteUrl, siteUrl, alternatesFor } from "@/lib/seo";
 
 export async function articleMetadata(slug: string, locale: string) {
@@ -63,7 +64,8 @@ export async function ArticleView({
     publisher: { "@type": "Organization", name: site("name"), url: siteUrl() },
     keywords: [article.primaryKeyword, ...article.secondary].join(", "),
     articleSection: clusterLabel,
-    image: absoluteUrl(`/images/${article.images[0]?.filename ?? "kakuro-grid.png"}`, locale),
+    // No per-article artwork is committed; /og always resolves.
+    image: absoluteUrl("/og"),
   };
 
   const faqSchema =
@@ -158,6 +160,8 @@ export async function ArticleView({
         </header>
 
         <Markdown content={article.body} tipLabel={t("tip")} mistakeLabel={t("mistake")} />
+
+        <AdSlot slot="article-mid" className="mt-10" />
 
         {article.internalLinks.length > 0 && (
           <nav aria-labelledby="related-reading" className="mt-12 border-t border-line pt-8">

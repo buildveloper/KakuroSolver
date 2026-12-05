@@ -1,7 +1,7 @@
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import { getAuthUserId } from "@convex-dev/auth/server";
-import { ensureAppUser, isPremium, getAppUser, requireAuthId } from "./users";
+import { ensureAppUser, requireAuthId } from "./users";
 
 const difficulty = v.union(
   v.literal("easy"),
@@ -10,7 +10,11 @@ const difficulty = v.union(
   v.literal("expert"),
 );
 
-const FREE_SAVES = 3;
+/**
+ * A storage ceiling, not a plan limit. Everything on the site is free; this
+ * only stops a single account from filling the deployment.
+ */
+const MAX_SAVES = 100;
 
 function dayKey(date = new Date()): string {
   return date.toISOString().slice(0, 10);
@@ -46,11 +50,6 @@ export const recordSolve = mutation({
 
     const authUserId = await requireAuthId(ctx);
     const user = await ensureAppUser(ctx, authUserId);
-    const premium = await isPremium(ctx, authUserId);
-
-    if (!premium && (args.width > 9 || args.height > 9)) {
-      return { recorded: false, reason: "premium-grid" };
-    }
 
     const now = Date.now();
     const today = dayKey();
@@ -294,15 +293,14 @@ export const savePuzzle = mutation({
   },
   handler: async (ctx, args) => {
     const authUserId = await requireAuthId(ctx);
-    const premium = await isPremium(ctx, authUserId);
 
     const existing = await ctx.db
       .query("saves")
       .withIndex("by_owner", (q) => q.eq("ownerKey", authUserId))
       .collect();
 
-    if (!premium && existing.length >= FREE_SAVES) {
-      return { saved: false, reason: "limit" as const, limit: FREE_SAVES };
+    if (existing.length >= MAX_SAVES) {
+      return { saved: false, reason: "limit" as const, limit: MAX_SAVES };
     }
 
     const now = Date.now();
@@ -413,16 +411,4 @@ export const dailyLeaderboard = query({
   },
 });
 
-export const usageStats = query({
-  args: {},
-  handler: async (ctx) => {
-    const authUserId = await requireAuthId(ctx);
-    const user = await getAppUser(ctx, authUserId);
-    return {
-      handle: user?.handle ?? null,
-      tier: (await isPremium(ctx, authUserId)) ? "premium" : "free",
-    };
-  },
-});
-
-export { dayKey, periodKeys, FREE_SAVES };
+export { dayKey, periodKeys, MAX_SAVES };

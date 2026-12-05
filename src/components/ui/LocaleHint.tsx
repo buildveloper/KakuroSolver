@@ -28,6 +28,9 @@ export function LocaleHint({ currentLocale }: { currentLocale: Locale }) {
 
   useEffect(() => {
     if (currentLocale !== "en") return;
+    // When geography already drives the choice, a browser-language hint would
+    // fight it. The banner is the fallback for hosts without a country header.
+    if (process.env.NEXT_PUBLIC_GEO_LOCALE === "on") return;
     try {
       if (window.localStorage.getItem(STORAGE_KEY) === "1") return;
     } catch {
@@ -56,6 +59,7 @@ export function LocaleHint({ currentLocale }: { currentLocale: Locale }) {
   function switchLocale() {
     if (!suggestion) return;
     try {
+      document.cookie = `KKS_LOCALE=${suggestion}; path=/; max-age=31536000; SameSite=Lax`;
       window.localStorage.setItem(STORAGE_KEY, "1");
     } catch {
       // Best-effort; the navigation below is what matters.

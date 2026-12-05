@@ -12,4 +12,13 @@ crons.daily(
   { days: 30 },
 );
 
+// Top up the practice bank hourly. Generation is CPU-bound, so a small batch
+// keeps each run comfortably inside the action budget.
+crons.hourly(
+  "top up practice puzzles",
+  { minuteUTC: 20 },
+  internal.practice.generateBank,
+  { perDifficulty: 3 },
+);
+
 export default crons;

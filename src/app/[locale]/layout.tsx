@@ -8,8 +8,10 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { LocaleHint } from "@/components/ui/LocaleHint";
 import { JsonLd } from "@/components/content/JsonLd";
+import { AdSenseScript } from "@/components/monetization/AdSenseScript";
+import { ConsentBanner } from "@/components/monetization/ConsentBanner";
 import { ConvexClientProvider } from "@/components/providers/ConvexClientProvider";
-import { siteUrl, alternatesFor } from "@/lib/seo";
+import { siteUrl, absoluteUrl, alternatesFor } from "@/lib/seo";
 import "../globals.css";
 
 export const viewport: Viewport = {
@@ -81,10 +83,30 @@ export default async function LocaleLayout({
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${siteUrl()}/#website`,
     name: "Kakuro Solver",
     url: siteUrl(locale),
     description: t("description"),
     inLanguage: locale,
+    publisher: { "@id": `${siteUrl()}/#organization` },
+  };
+
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${siteUrl()}/#organization`,
+    name: "Kakuro Solver",
+    url: siteUrl(),
+    logo: absoluteUrl("/og"),
+    description: t("description"),
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: "kakurosolver@gmail.com",
+        availableLanguage: ["English"],
+      },
+    ],
   };
 
   return (
@@ -98,13 +120,15 @@ export default async function LocaleLayout({
         </a>
         <NextIntlClientProvider>
           <ConvexClientProvider>
-            <JsonLd data={websiteSchema} />
+            <JsonLd data={[websiteSchema, organizationSchema]} />
+            <AdSenseScript />
             <LocaleHint currentLocale={locale} />
             <SiteHeader locale={locale} />
             <main id="main" className="min-h-[60vh] pb-12">
               {children}
             </main>
             <SiteFooter locale={locale} />
+            <ConsentBanner />
           </ConvexClientProvider>
         </NextIntlClientProvider>
       </body>

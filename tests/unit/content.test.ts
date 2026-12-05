@@ -99,10 +99,12 @@ describe("article standards", () => {
       "/how-to-solve-kakuro",
       "/kakuro-rules",
       "/daily-kakuro",
+      "/practice",
+      "/tools",
+      "/sponsor",
       "/learn",
       "/stats",
       "/leaderboards",
-      "/pricing",
     ]);
     const slugs = new Set(allArticles.map((article) => article.slug));
 

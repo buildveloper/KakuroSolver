@@ -45,17 +45,21 @@ function loadSiteConfig() {
   const STATIC_PATHS = [
     "",
     "/daily-kakuro",
+    "/practice",
+    "/tools",
     "/kakuro-combinations",
     "/how-to-solve-kakuro",
     "/kakuro-techniques",
     "/learn",
-    "/pricing",
     "/leaderboards",
+    "/sponsor",
     "/contact",
-    "/refunds",
     "/privacy",
     "/terms",
   ];
+
+  // Mirrors COMBINATION_LENGTHS in src/app/sitemap.ts.
+  const COMBINATION_LENGTHS = [2, 3, 4, 5, 6, 7, 8, 9];
 
   // Routes that are noindex or disallowed in robots.ts.
   const EXCLUDED = ["/stats", "/login", "/signup", "/puzzle"];
@@ -74,6 +78,9 @@ function loadSiteConfig() {
     }
     for (const slug of slugs) {
       for (const locale of locales) urls.push(localized(`/learn/${slug}`, locale));
+    }
+    for (const length of COMBINATION_LENGTHS) {
+      for (const locale of locales) urls.push(localized(`/kakuro-combinations/${length}`, locale));
     }
     return urls;
   };

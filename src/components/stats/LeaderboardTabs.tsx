@@ -16,7 +16,7 @@ export function LeaderboardTabs() {
   const [period, setPeriod] = useState<Period>("day");
 
   if (!hasConvex()) {
-    return <EmptyState title={t("empty")} description={t("premiumNote")} />;
+    return <EmptyState title={t("empty")} description={t("emptyBody")} />;
   }
 
   return <ConnectedBoard period={period} onPeriod={setPeriod} />;
@@ -64,7 +64,7 @@ function ConnectedBoard({
       {board === undefined ? (
         <Skeleton className="h-64 w-full" />
       ) : board.rows.length === 0 ? (
-        <EmptyState title={t("empty")} description={t("premiumNote")} />
+        <EmptyState title={t("empty")} description={t("emptyBody")} />
       ) : (
         <Card className="overflow-hidden">
           <table className="w-full text-sm">

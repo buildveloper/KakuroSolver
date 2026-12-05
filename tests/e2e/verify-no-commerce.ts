@@ -3,13 +3,14 @@ import { chromium } from "playwright";
 const BASE = "http://localhost:3114";
 const PAGES = [
   "/",
-  "/pricing",
+  "/tools",
+  "/practice",
   "/how-to-solve-kakuro",
   "/learn",
   "/learn/choosing-kakuro-puzzles",
   "/learn/printable-kakuro-puzzles",
   "/kakuro-combinations",
-  "/refunds",
+  "/terms",
   "/contact",
 ];
 

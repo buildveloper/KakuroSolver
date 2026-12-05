@@ -10,17 +10,17 @@ const COLUMNS = [
     links: [
       { href: "/", labelKey: "solver" },
       { href: "/daily-kakuro", labelKey: "daily" },
-      { href: "/pricing", labelKey: "pricing" },
+      { href: "/practice", labelKey: "practice" },
       { href: "/leaderboards", labelKey: "leaderboards" },
     ],
   },
   {
     titleKey: "learn",
     links: [
+      { href: "/tools", labelKey: "tools" },
       { href: "/how-to-solve-kakuro", labelKey: "howTo" },
       { href: "/kakuro-combinations", labelKey: "combinations" },
       { href: "/kakuro-techniques", labelKey: "techniques" },
-      { href: "/learn", labelKey: "learn" },
     ],
   },
 ] as const;
@@ -70,8 +70,8 @@ export function SiteFooter({ locale }: { locale: string }) {
                 </Link>
               </li>
               <li>
-                <Link href="/refunds" className="text-sm text-ink-muted hover:text-ink">
-                  {t("refunds")}
+                <Link href="/sponsor" className="text-sm text-ink-muted hover:text-ink">
+                  {t("sponsor")}
                 </Link>
               </li>
               <li>
@@ -92,9 +92,7 @@ export function SiteFooter({ locale }: { locale: string }) {
           <p className="text-sm text-ink-faint">{t("copyright", { year })}</p>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
             <FeedbackDialog locale={locale} />
-            <p className="text-sm text-ink-faint">
-              {monetization("affiliateDisclosure")}
-            </p>
+            <p className="text-sm text-ink-faint">{monetization("adDisclosure")}</p>
           </div>
         </div>
       </div>

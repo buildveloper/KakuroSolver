@@ -15,7 +15,13 @@ export function LanguageSwitcher({ currentLocale }: { currentLocale: string }) {
 
   function onChange(event: React.ChangeEvent<HTMLSelectElement>) {
     const next = event.target.value as Locale;
-    // An explicit choice is the only thing that should persist across visits.
+    // This cookie outranks geo and Accept-Language in src/proxy.ts, so an
+    // explicit choice survives every later visit.
+    try {
+      document.cookie = `KKS_LOCALE=${next}; path=/; max-age=31536000; SameSite=Lax`;
+    } catch {
+      // Cookies unavailable; the navigation below still works for this visit.
+    }
     try {
       window.localStorage.setItem("kks:locale-hint-dismissed", "1");
     } catch {

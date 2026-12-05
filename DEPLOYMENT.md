@@ -12,37 +12,39 @@ What is already done, and the exact remaining steps.
 - 29 daily puzzles pre-generated (the cron tops this up nightly)
 - Verified end to end: signup → recovery code → stats page → solve → stats updated
 
-**Paddle sandbox** — product and prices created
-
-| Item | ID |
-|---|---|
-| Product | `pro_01m8nwwrzxjmdq4vnvr5z7xdcr` |
-| Monthly $4.99 | `pri_01m8nwx7swny2kb56bh7ft0tzg` |
-| Yearly $39.00 | `pri_01m8nwx7yqr5883n19epcdycqt` |
-| Webhook destination | `ntfset_01m8nx1dt7sp21nzwjb10nwgtj` |
-
-The webhook points at `https://elegant-aardvark-664.convex.site/paddle/webhook`
-and its signing secret is already set in the Convex production environment.
+**Paddle** — removed. The site has no paid tier and no merchant account; every
+table (`subscriptions`, `entitlements`, `billingEvents`), the webhook route and
+the client SDK are deleted, and `/pricing` and `/refunds` 301 to `/` and
+`/terms`. Leaving the Paddle account open costs nothing but should be archived.
 
 ## Remaining steps
 
-### 1. Add the two secrets I could not retrieve
+### 1. Add the one secret this needs
 
 ```bash
 npx convex env set --prod GROQ_API_KEY <your-groq-key>
-npx convex env set --prod PADDLE_API_KEY <your-paddle-api-key>
 ```
 
-`GROQ_API_KEY` enables photo OCR and AI step explanations. Without it, those two
-features return "not configured" and everything else works.
+`GROQ_API_KEY` powers photo import, the only feature that costs money per use.
+Without it, photo import returns "not configured" and every other feature works.
 
-`PADDLE_API_KEY` is only needed for the "Manage subscription" button.
+### 2. Set the advertising and locale variables
 
-### 2. Get the Paddle client-side token
+On the host (Vercel → Settings → Environment Variables), not Convex:
 
-Paddle dashboard → Developer tools → Authentication → create a client-side token
-(`test_...` for sandbox). You will paste it into the host's env as
-`NEXT_PUBLIC_PADDLE_CLIENT_TOKEN`.
+```bash
+NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXXX
+ADSENSE_PUB_ID=pub-XXXXXXXXXXXXXXXX
+NEXT_PUBLIC_ADSENSE_SLOT_SOLVER=0000000000
+NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE=0000000000
+NEXT_PUBLIC_ADSENSE_SLOT_FOOTER=0000000000
+NEXT_PUBLIC_SPONSOR_URL=                 # optional; /sponsor falls back to mailto
+GEO_LOCALE_REDIRECT=on
+NEXT_PUBLIC_GEO_LOCALE=on
+```
+
+`ADSENSE_PUB_ID` is what `/ads.txt` serves. Until it is set that route returns
+404, which is what AdSense expects for an unverified site.
 
 ### 3. Deploy the Next.js app
 
@@ -54,45 +56,41 @@ Install command: `npm install`
 Environment variables to set:
 
 ```
-NEXT_PUBLIC_SITE_URL=https://kakurosolver.com
+NEXT_PUBLIC_SITE_URL=https://www.kakurosolver.com
 NEXT_PUBLIC_CONVEX_URL=https://elegant-aardvark-664.convex.cloud
 NEXT_PUBLIC_CONVEX_SITE_URL=https://elegant-aardvark-664.convex.site
-NEXT_PUBLIC_PADDLE_CLIENT_TOKEN=test_...
-NEXT_PUBLIC_PADDLE_ENV=sandbox
-NEXT_PUBLIC_PADDLE_PRICE_MONTHLY=pri_01m8nwx7swny2kb56bh7ft0tzg
-NEXT_PUBLIC_PADDLE_PRICE_YEARLY=pri_01m8nwx7yqr5883n19epcdycqt
-NEXT_PUBLIC_ADS_ENABLED=false
+NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXXX
+ADSENSE_PUB_ID=pub-XXXXXXXXXXXXXXXX
+NEXT_PUBLIC_ADSENSE_SLOT_SOLVER=0000000000
+NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE=0000000000
+NEXT_PUBLIC_ADSENSE_SLOT_FOOTER=0000000000
+NEXT_PUBLIC_SPONSOR_URL=
+GEO_LOCALE_REDIRECT=on
+NEXT_PUBLIC_GEO_LOCALE=on
 ```
 
 ### 4. Point the domain at the host
 
 Add `kakurosolver.com` in the host's domain settings, then update
 `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin and redeploy so canonical URLs
-and the sitemap are correct.
+and the sitemap are correct. Use the `www` origin: the sitemap, every canonical
+and the IndexNow payload are built from it.
 
-### 5. Test a real sandbox purchase
+### 5. Check the free-tier path end to end
 
-1. Sign up for an account on the live site
-2. Go to `/pricing`, pick a plan, pay with `4242 4242 4242 4242`, any future expiry, CVC `100`
-3. Within a few seconds your account should be premium: the ads disappear and the
-   step log stops truncating at five steps
-4. Check the Convex dashboard → `subscriptions` and `entitlements`
+There is no purchase to test. Instead:
 
-If premium does not activate, the webhook signature or URL is wrong — check
-Paddle → Events → Notifications → your destination → delivery logs.
-
-### 6. Before taking real money
-
-- Replace the sandbox keys with live keys and set `PADDLE_ENV=production`
-- Re-register the webhook destination against the live account
-- Confirm the customer portal endpoint works (see Known gaps)
+1. Open `/` and solve a 21 × 21 grid: **every** step is listed, and selecting a
+   long run in the combination panel shows all 2–9 cell combinations.
+2. Signed out, open **Import from photo** — it asks you to sign in rather than
+   reporting a quota error.
+3. Signed in, import the same photo twice: the second result is served from
+   `aiCache` and the daily remaining counter does not drop.
+4. `curl -I https://www.kakurosolver.com/pricing` → 301 to `/`.
+5. From an EU/UK VPN, the consent banner shows and no ad script loads until you
+   accept.
 
 ## Known gaps
-
-**Customer portal** — `billing.createPortalSession` calls
-`POST /customers/{id}/portal-sessions`. That endpoint's response shape was never
-verified against the sandbox, so the "Manage subscription" button may fail. Test
-it once you have `PADDLE_API_KEY` set.
 
 **Article translations** — all 30 articles are translated into every locale by
 `npm run i18n:articles`, which writes `content/articles/i18n/<locale>.json`
@@ -109,26 +107,43 @@ Two providers, both OpenAI-compatible:
 | `npm run i18n:articles -- --provider deepseek` | far higher | ~$0.40 per locale |
 
 DeepSeek is the one to use for a full run; a corpus costs about $2.50 in total.
-The corpus currently stands at 194/720 (Spanish, French and German complete).
-An article that is not translated yet renders in English and is marked `noindex`,
-so partial coverage is safe to deploy.
+The corpus currently stands at 240/720 (de, es, fr, it, ja, nl, pt complete;
+zh-CN and ko partial). An article that is not translated yet renders in English
+and is marked `noindex`, so partial coverage is safe to deploy — but geo
+redirects now send visitors in the other 16 locales to a localized interface
+around English article bodies, which is a bigger contrast than before.
 
 **UI translation coverage** — 100% of the 506 message keys are translated into
 all 24 locales (`npm run i18n:check` enforces it). Regenerate after editing
 `messages/en/common.json` with `npm run i18n:build`, which only pays for changed
-strings. A native-speaker review is still worthwhile for the legal pages.
+strings. Then run `node --experimental-strip-types scripts/i18n/prune.ts` to drop
+keys English no longer has — the coverage test fails on extra keys too.
 
-**Affiliate links** — `content/affiliates.ts` ships placeholders marked
-`// TODO` and links to `#replace-with-affiliate-link`. Replace before enabling.
+**Article paywall copy** — `content/articles/bodies/supporting-b.ts` still says
+"the full step log and grids above 9×9 are part of a paid tier" and "free
+accounts can save three puzzles". Edit those paragraphs, then:
+
+```bash
+npm run i18n:dump-articles
+npm run i18n:articles -- --provider deepseek
+```
+
+Without that, 8 locale files keep rendering stale English paywall copy.
 
 **OCR accuracy** — untested on real photographed puzzles. The mandatory
 correction step contains the risk.
 
-**Ads** — `NEXT_PUBLIC_ADS_ENABLED` defaults to off pending AdSense approval.
+**Practice bank** — `convex/crons.ts` tops the practice puzzle bank up hourly.
+The first hour after deploy may show "Preparing puzzles" for some difficulty;
+`npx convex run --prod practice:generateBank` seeds it immediately.
+
+**Ads** — `NEXT_PUBLIC_ADSENSE_CLIENT` unset means no ad script, no `<ins>` slot
+and no consent banner render at all. Ads stay off until AdSense approves the site.
 
 ## Routine maintenance
 
 - Daily puzzles top up automatically at 00:05 UTC via `convex/crons.ts`
+- Practice puzzles top up hourly
 - To top up manually: `npx convex run --prod pregenerate:generateUpcoming`
 - To redeploy functions after a change: `npx convex deploy`
 - Regenerate the homepage grid if needed:

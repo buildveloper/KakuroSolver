@@ -44,28 +44,6 @@ export default defineSchema({
     badges: v.array(v.string()),
   }).index("by_auth_user", ["authUserId"]),
 
-  subscriptions: defineTable({
-    authUserId: v.string(),
-    paddleCustomerId: v.optional(v.string()),
-    paddleSubscriptionId: v.optional(v.string()),
-    status: v.string(),
-    priceId: v.optional(v.string()),
-    plan: v.union(v.literal("monthly"), v.literal("yearly"), v.literal("none")),
-    currentPeriodEnd: v.optional(v.number()),
-    cancelAtPeriodEnd: v.boolean(),
-    updatedAt: v.number(),
-  })
-    .index("by_auth_user", ["authUserId"])
-    .index("by_paddle_sub", ["paddleSubscriptionId"])
-    .index("by_paddle_customer", ["paddleCustomerId"]),
-
-  entitlements: defineTable({
-    authUserId: v.string(),
-    tier: v.union(v.literal("free"), v.literal("premium")),
-    expiresAt: v.optional(v.number()),
-    updatedAt: v.number(),
-  }).index("by_auth_user", ["authUserId"]),
-
   puzzles: defineTable({
     ownerId: v.optional(v.string()),
     visibility: v.union(v.literal("private"), v.literal("shared"), v.literal("public")),
@@ -122,6 +100,9 @@ export default defineSchema({
     expert: v.number(),
     hints: v.number(),
     aiCalls: v.number(),
+    rating: v.optional(v.number()),
+    ratingPeak: v.optional(v.number()),
+    ratedCount: v.optional(v.number()),
   }).index("by_owner", ["ownerKey"]),
 
   dailyPuzzles: defineTable({
@@ -157,10 +138,32 @@ export default defineSchema({
     monthKey: v.string(),
     dayCount: v.number(),
     monthCount: v.number(),
+    minuteWindowStart: v.optional(v.number()),
+    minuteCount: v.optional(v.number()),
     updatedAt: v.number(),
   })
     .index("by_owner", ["ownerKey"])
     .index("by_owner_day", ["ownerKey", "dayKey"]),
+
+  practicePuzzles: defineTable({
+    difficulty: difficultyValidator,
+    grid: gridValidator,
+    solution: gridValidator,
+    rating: v.number(),
+    seed: v.string(),
+    createdAt: v.number(),
+  }).index("by_difficulty", ["difficulty"]),
+
+  practiceAttempts: defineTable({
+    ownerKey: v.string(),
+    puzzleId: v.id("practicePuzzles"),
+    solved: v.boolean(),
+    seconds: v.number(),
+    ratingDelta: v.number(),
+    createdAt: v.number(),
+  })
+    .index("by_owner_puzzle", ["ownerKey", "puzzleId"])
+    .index("by_owner", ["ownerKey"]),
 
   aiCache: defineTable({
     hash: v.string(),
@@ -217,12 +220,6 @@ export default defineSchema({
     .index("by_slug_locale", ["slug", "locale"])
     .index("by_cluster", ["cluster"])
     .index("by_locale", ["locale"]),
-
-  billingEvents: defineTable({
-    eventId: v.string(),
-    eventType: v.string(),
-    processedAt: v.number(),
-  }).index("by_event", ["eventId"]),
 
   usageEvents: defineTable({
     kind: v.string(),

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
-import { Link } from "@/i18n/navigation";
 import { alternatesFor } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -43,18 +42,11 @@ export default async function TermsPage({
       <h2>{t("useTitle")}</h2>
       <p>{t("useBody")}</p>
 
-      <h2>{t("subscriptionsTitle")}</h2>
-      <p>
-        {t.rich("subscriptionsBody", {
-          refunds: (chunks) => <Link href="/refunds">{chunks}</Link>,
-        })}
-      </p>
-
       <h2>{t("accuracyTitle")}</h2>
       <p>{t("accuracyBody")}</p>
 
-      <h2>{t("affiliateTitle")}</h2>
-      <p>{t("affiliateBody")}</p>
+      <h2>{t("adsTitle")}</h2>
+      <p>{t("adsBody")}</p>
 
       <h2>{t("changesTitle")}</h2>
       <p>{t("changesBody")}</p>

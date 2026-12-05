@@ -18,12 +18,8 @@ import { StatsBar } from "@/components/solver/StatsBar";
 import { OcrImport } from "@/components/solver/OcrImport";
 import { hasConvex } from "@/components/providers/ConvexClientProvider";
 
-const FREE_STEP_LIMIT = 5;
-
 export interface SolverProps {
   initialGrid: Grid;
-  freeStepLimit?: number;
-  isPremium?: boolean;
   maxSize?: number;
   mode?: "custom" | "daily" | "practice";
   dateKey?: string;
@@ -35,8 +31,6 @@ export interface SolverProps {
 
 export function Solver({
   initialGrid,
-  freeStepLimit = FREE_STEP_LIMIT,
-  isPremium = false,
   maxSize = 21,
   mode = "custom",
   dateKey,
@@ -91,11 +85,7 @@ export function Solver({
     };
   }, [startedAt]);
 
-  const visibleSteps = useMemo(() => {
-    if (!result) return [];
-    if (isPremium) return result.steps;
-    return result.steps.slice(0, freeStepLimit);
-  }, [result, isPremium, freeStepLimit]);
+  const visibleSteps = useMemo(() => result?.steps ?? [], [result]);
 
   useEffect(() => {
     if (!playing) return;
@@ -199,11 +189,6 @@ export function Solver({
     };
   }, [grid, revealed, result, visibleSteps, stepIndex]);
 
-  const lockedCount =
-    !isPremium && result?.status === "solved"
-      ? Math.max(0, result.steps.length - freeStepLimit)
-      : 0;
-
   const handleShare = useCallback(async () => {
     const url = `${window.location.origin}/puzzle/${encodeGrid(grid)}`;
     try {
@@ -227,7 +212,7 @@ export function Solver({
           ? outcome.updated
             ? t("noticePuzzleUpdated")
             : t("saved")
-          : t("saveLimit"),
+          : t("saveLimit", { limit: outcome.limit }),
       );
     } catch {
       setNotice(t("noticeSignInToSave"));
@@ -348,11 +333,7 @@ export function Solver({
         </Card>
 
         {selected != null && runSummary && (
-          <CombinationPanel
-            across={runSummary.across}
-            down={runSummary.down}
-            isPremium={isPremium}
-          />
+          <CombinationPanel across={runSummary.across} down={runSummary.down} />
         )}
 
         {result?.status === "solved" && (
@@ -374,8 +355,6 @@ export function Solver({
               }}
               onPlay={() => setPlaying((p) => !p)}
               playing={playing}
-              showAll={isPremium}
-              lockedCount={lockedCount}
             />
           </Card>
         )}
@@ -399,7 +378,7 @@ export function Solver({
   );
 }
 
-export { FREE_STEP_LIMIT, EmptyState };
+export { EmptyState };
 
 const VALIDATION_KEYS = {
   BAD_DIMENSIONS: "badDimensions",

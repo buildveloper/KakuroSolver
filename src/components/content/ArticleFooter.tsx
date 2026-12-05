@@ -1,9 +1,7 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/Button";
-import { AffiliateCard, RelatedProducts } from "@/components/monetization/AffiliateCard";
 import { AdSlot } from "@/components/monetization/AdSlot";
 
 export function ArticleFooter({
@@ -21,10 +19,6 @@ export function ArticleFooter({
 }) {
   return (
     <>
-      <div className="my-12">
-        <AdSlot slot="article-mid" />
-      </div>
-
       <section className="rounded-card border border-line bg-surface p-6 sm:p-8">
         <h2 className="font-display text-xl font-semibold text-ink">{ctaTitle}</h2>
         <p className="mt-2 max-w-[52ch] text-[0.9375rem] text-ink-muted">{ctaBody}</p>
@@ -53,9 +47,9 @@ export function ArticleFooter({
         </section>
       )}
 
-      <RelatedProducts />
+      <div className="my-10">
+        <AdSlot slot="article-footer" />
+      </div>
     </>
   );
 }
-
-export { AffiliateCard };

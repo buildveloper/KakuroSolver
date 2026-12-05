@@ -9,8 +9,8 @@ import { UserMenu } from "@/components/auth/UserMenu";
 const NAV_ITEMS = [
   { href: "/", key: "solver" },
   { href: "/daily-kakuro", key: "daily" },
-  { href: "/kakuro-combinations", key: "combinations" },
-  { href: "/kakuro-techniques", key: "techniques" },
+  { href: "/practice", key: "practice" },
+  { href: "/tools", key: "tools" },
   { href: "/learn", key: "learn" },
 ] as const;
 
@@ -56,10 +56,10 @@ export function SiteHeader({ locale }: { locale: string }) {
         <div className="ms-auto flex items-center gap-2">
           <LanguageSwitcher currentLocale={locale} />
           <Link
-            href="/pricing"
+            href="/sponsor"
             className="hidden rounded-control px-3 py-2 text-sm text-ink-muted transition-colors hover:text-ink sm:block"
           >
-            {t("pricing")}
+            {t("sponsor")}
           </Link>
           <UserMenu />
           <button
@@ -99,11 +99,32 @@ export function SiteHeader({ locale }: { locale: string }) {
           ))}
           <div className="mt-2 border-t border-line pt-2">
             <Link
-              href="/pricing"
+              href="/tools"
               onClick={() => setOpen(false)}
               className="block rounded-control px-3 py-2.5 text-sm text-ink-muted hover:bg-accent-soft hover:text-ink"
             >
-              {t("pricing")}
+              {t("tools")}
+            </Link>
+            <Link
+              href="/kakuro-combinations"
+              onClick={() => setOpen(false)}
+              className="block rounded-control px-3 py-2.5 text-sm text-ink-muted hover:bg-accent-soft hover:text-ink"
+            >
+              {t("combinations")}
+            </Link>
+            <Link
+              href="/kakuro-techniques"
+              onClick={() => setOpen(false)}
+              className="block rounded-control px-3 py-2.5 text-sm text-ink-muted hover:bg-accent-soft hover:text-ink"
+            >
+              {t("techniques")}
+            </Link>
+            <Link
+              href="/sponsor"
+              onClick={() => setOpen(false)}
+              className="block rounded-control px-3 py-2.5 text-sm text-ink-muted hover:bg-accent-soft hover:text-ink"
+            >
+              {t("sponsor")}
             </Link>
             <Link
               href="/signup"

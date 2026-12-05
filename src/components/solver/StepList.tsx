@@ -13,8 +13,6 @@ interface StepListProps {
   onNext: () => void;
   onPlay: () => void;
   playing: boolean;
-  showAll: boolean;
-  lockedCount?: number;
 }
 
 export function StepList({
@@ -25,7 +23,6 @@ export function StepList({
   onNext,
   onPlay,
   playing,
-  lockedCount = 0,
 }: StepListProps) {
   const t = useTranslations("solver");
   const common = useTranslations("common");
@@ -108,16 +105,6 @@ export function StepList({
             </button>
           </li>
         ))}
-        {lockedCount > 0 && (
-          <li className="mt-2 rounded-control border border-dashed border-line px-3 py-3">
-            <p className="text-sm text-ink-muted">
-              {t("freeStepsLimit", { limit: steps.length })}
-            </p>
-            <Button size="sm" className="mt-2" onClick={() => {}}>
-              {t("unlockSteps")}
-            </Button>
-          </li>
-        )}
       </ol>
     </div>
   );

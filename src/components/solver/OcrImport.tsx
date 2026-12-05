@@ -71,9 +71,13 @@ export function OcrImport({
         setMessage(
           result.reason === "quota"
             ? t("ocrLimitReached")
-            : result.reason === "not-configured"
-              ? t("ocrNotConfigured")
-              : t("ocrFailedHelp"),
+            : result.reason === "signin"
+              ? t("ocrSignIn")
+              : result.reason === "too-large"
+                ? t("ocrTooLarge")
+                : result.reason === "not-configured"
+                  ? t("ocrNotConfigured")
+                  : t("ocrFailedHelp"),
         );
         return;
       }
@@ -120,10 +124,14 @@ export function OcrImport({
 
         <p className="mt-2 text-sm text-ink-muted">{t("uploadHelp")}</p>
 
-        {quota && quota.tier === "free" && quota.allowed && (
+        {quota && quota.allowed && (
           <p className="mt-2 text-xs text-ink-faint">
-            {quota.remaining} photo import{quota.remaining === 1 ? "" : "s"} left today
+            {t("ocrRemaining", { remaining: quota.remaining })}
           </p>
+        )}
+
+        {quota && quota.reason === "signin" && (
+          <p className="mt-2 text-xs text-ink-muted">{t("ocrSignIn")}</p>
         )}
 
         <input

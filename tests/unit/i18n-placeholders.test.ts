@@ -97,7 +97,7 @@ describe("translation placeholders and rich-text tags", () => {
         ["solver.combinationsCount", "{count}"],
         ["a11y.gridLabel", "{width}"],
         ["feedback.messageHint", "{max}"],
-        ["pricing.yearlyNote", "{percent}"],
+        ["practice.progress", "{solved}"],
         ["footer.copyright", "{year}"],
       ];
       for (const [key, placeholder] of checks) {

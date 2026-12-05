@@ -1150,17 +1150,11 @@ Run the deliberately-wrong-clue test on any solver before you trust it. It takes
 
 **Themed skins.** Cosmetic.
 
-## Free versus premium, honestly
+## Free versus paid, honestly
 
-The core solve should be free — it costs almost nothing to run and gating it produces no goodwill. Reasonable premium features are:
+The core solve should be free — it costs almost nothing to run, and gating it produces no goodwill. The part that genuinely costs money to operate is photo import, because reading a puzzle from an image calls a paid model. That is the only feature a fair site should ever meter, and even then generously.
 
-- Unlimited step explanations
-- Larger grid sizes
-- Unlimited saved puzzles
-- Ad removal
-- Export and print
-
-Unreasonable gating: putting the solution itself behind a paywall, or limiting solves per day.
+Unreasonable gating: putting the solution itself behind a paywall, truncating the step log, or limiting solves per day. Those are artificial limits on something that costs nothing to serve.
 
 :::mistake
 Assuming a paid solver is better than a free one. The expensive part of a solver is the validation and explanation logic, not the serving cost. Plenty of free tools do both well, and plenty of paid ones return a bare grid.
@@ -1168,7 +1162,7 @@ Assuming a paid solver is better than a free one. The expensive part of a solver
 
 ## What this site does
 
-For transparency, since this is a comparison page: the [solver here](/kakuro-combinations) validates before solving with specific error reporting, shows every step with its technique, provides live combination analysis for any selected run, and offers photo import with a mandatory correction step. The core solve is free; the full step log and grids above 9×9 are part of a paid tier, which funds the site.
+For transparency, since this is a comparison page: the [solver here](/kakuro-combinations) validates before solving with specific error reporting, shows every step with its technique, provides live combination analysis for any selected run, and offers photo import with a mandatory correction step. Everything is free — the full step log, every grid size to 21×21, and unlimited practice. The site is paid for by advertising and by readers who choose to sponsor it.
 
 ## How to evaluate any solver in two minutes
 
@@ -1355,7 +1349,7 @@ Using the solver to get an answer before attempting the puzzle yourself. The ste
 
 **Share** produces a URL encoding the clue grid. Anyone opening it sees your puzzle ready to solve. Useful for sharing a puzzle from a book with someone else.
 
-**Save** stores the grid to your account. Free accounts can save three puzzles; premium is unlimited. Saved puzzles appear on your [stats page](/stats) and can be resumed.
+**Save** stores the grid to your account so you can resume it later. Saved puzzles appear on your [stats page](/stats). An account is only needed for saving, stats and streaks — solving never requires one.
 
 ## Importing from a photo
 

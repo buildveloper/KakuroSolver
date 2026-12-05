@@ -6,7 +6,7 @@ async function main() {
   const browser = await chromium.launch({ channel: "chromium" });
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 
-  for (const path of ["/", "/pricing", "/privacy", "/terms"]) {
+  for (const path of ["/", "/tools", "/practice", "/privacy", "/terms"]) {
     await page.goto(`${BASE}${path}`, { waitUntil: "networkidle", timeout: 45000 });
     await page.waitForTimeout(1500);
 

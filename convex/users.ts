@@ -63,12 +63,6 @@ export async function ensureAppUser(ctx: MutationCtx, authUserId: string) {
     badges: [],
   });
 
-  await ctx.db.insert("entitlements", {
-    authUserId,
-    tier: "free",
-    updatedAt: now,
-  });
-
   await ctx.db.insert("userStats", {
     ownerKey: authUserId,
     solved: 0,
@@ -89,16 +83,6 @@ export async function ensureAppUser(ctx: MutationCtx, authUserId: string) {
   return created;
 }
 
-export async function isPremium(ctx: QueryCtx | MutationCtx, authUserId: string) {
-  const entitlement = await ctx.db
-    .query("entitlements")
-    .withIndex("by_auth_user", (q) => q.eq("authUserId", authUserId))
-    .unique();
-  if (!entitlement || entitlement.tier !== "premium") return false;
-  if (entitlement.expiresAt != null && entitlement.expiresAt < Date.now()) return false;
-  return true;
-}
-
 export const me = query({
   args: {},
   handler: async (ctx) => {
@@ -107,7 +91,6 @@ export const me = query({
 
     const identity = await ctx.auth.getUserIdentity();
     const user = await getAppUser(ctx, authUserId);
-    const premium = await isPremium(ctx, authUserId);
 
     return {
       authUserId,
@@ -115,7 +98,6 @@ export const me = query({
       handle: user?.handle ?? null,
       displayName: user?.displayName ?? user?.handle ?? null,
       role: user?.role ?? "user",
-      tier: premium ? ("premium" as const) : ("free" as const),
     };
   },
 });

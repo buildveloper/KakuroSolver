@@ -67,9 +67,13 @@ export const routing = defineRouting({
   localeDetection: true,
   // The cookie is deliberately off: next-intl writes it whenever Accept-Language
   // disagrees with the resolved locale, which pins a first visit forever and
-  // outranks Accept-Language on every later request. LanguageSwitcher and
-  // LocaleHint persist an explicit choice in localStorage instead.
+  // outranks Accept-Language on every later request. LanguageSwitcher writes an
+  // explicit choice to KKS_LOCALE instead, and src/proxy.ts reads that.
   localeCookie: false,
+  // The Link: header this emits uses raw locale codes (zh-CN) while the HTML
+  // <link rel="alternate"> tags from alternatesFor() use zh-Hans. Only one
+  // hreflang source should win, and the HTML tags are the canonical one.
+  alternateLinks: false,
 });
 
 export function isLocale(value: string | undefined | null): value is Locale {

@@ -31,7 +31,6 @@ export default async function ContactPage({
   const subject = encodeURIComponent("kakurosolver.com enquiry");
 
   const strong = (chunks: ReactNode) => <strong>{chunks}</strong>;
-  const em = (chunks: ReactNode) => <em>{chunks}</em>;
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
@@ -53,13 +52,10 @@ export default async function ContactPage({
 
         <h2 className="!mt-10">{t("includeTitle")}</h2>
         <ul>
-          <li>{t.rich("billing", { strong })}</li>
+          <li>{t.rich("advertising", { strong })}</li>
           <li>{t.rich("solverProblems", { strong })}</li>
           <li>{t.rich("corrections", { strong })}</li>
         </ul>
-
-        <h2>{t("beforeTitle")}</h2>
-        <p>{t.rich("beforeBody", { em })}</p>
       </div>
     </div>
   );

@@ -91,11 +91,6 @@ export function UserMenu() {
           {initial}
         </span>
         <span className="max-w-32 truncate text-ink">{label}</span>
-        {me.tier === "premium" && (
-          <span className="rounded-pill bg-accent-soft px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
-            Premium
-          </span>
-        )}
       </button>
 
       {open && (
@@ -123,12 +118,12 @@ export function UserMenu() {
             {t("leaderboards")}
           </Link>
           <Link
-            href="/pricing"
+            href="/sponsor"
             role="menuitem"
             onClick={() => setOpen(false)}
             className="block px-3 py-2 text-sm text-ink-muted hover:bg-accent-soft hover:text-ink"
           >
-            {me.tier === "premium" ? t("pricing") : t("pricing")}
+            {t("sponsor")}
           </Link>
           <button
             type="button"
