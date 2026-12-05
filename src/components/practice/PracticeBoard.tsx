@@ -72,12 +72,16 @@ function ConnectedPractice() {
     );
   }
 
+  // Captured as a const so the discriminated-union narrowing survives into the
+  // callbacks below; narrowing on `next` itself does not cross the closure.
+  const puzzle = next;
+
   async function handleSolved(solved: boolean) {
-    if (!next.ok || busy) return;
+    if (busy) return;
     setBusy(true);
     const seconds = startedAt ? Math.round((Date.now() - startedAt) / 1000) : 0;
     try {
-      const result = await submit({ puzzleId: next.puzzleId, solved, seconds });
+      const result = await submit({ puzzleId: puzzle.puzzleId, solved, seconds });
       if (result.ok) setOutcome({ rating: result.rating, delta: result.delta });
     } finally {
       setBusy(false);
@@ -90,17 +94,17 @@ function ConnectedPractice() {
         <div>
           <p className="text-xs uppercase tracking-wide text-ink-faint">{t("yourRating")}</p>
           <p className="font-display text-2xl font-semibold tnum text-ink">
-            {rating?.rating ?? next.rating}
+            {rating?.rating ?? puzzle.rating}
           </p>
         </div>
         <div>
           <p className="text-xs uppercase tracking-wide text-ink-faint">{t("puzzleRating")}</p>
-          <p className="text-2xl font-semibold tnum text-ink-muted">{next.puzzleRating}</p>
+          <p className="text-2xl font-semibold tnum text-ink-muted">{puzzle.puzzleRating}</p>
         </div>
         <div>
           <p className="text-xs uppercase tracking-wide text-ink-faint">{t("level")}</p>
           <p className="text-2xl font-semibold text-ink-muted">
-            {t(`level_${next.level}` as never)}
+            {t(`level_${puzzle.level}` as never)}
           </p>
         </div>
         {rating && (
@@ -117,7 +121,7 @@ function ConnectedPractice() {
       )}
 
       <Solver
-        initialGrid={next.grid}
+        initialGrid={puzzle.grid}
         mode="practice"
         onSolved={() => {
           if (startedAt == null) setStartedAt(Date.now());
