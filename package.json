@@ -17,6 +17,7 @@
     "i18n:articles": "node --experimental-strip-types scripts/i18n/translate-articles.ts",
     "i18n:article-status": "node --experimental-strip-types scripts/i18n/article-status.ts",
     "indexnow": "node scripts/indexnow.mjs",
+    "seo:postdeploy": "node scripts/seo/postdeploy.mjs",
     "convex:dev": "convex dev",
     "convex:deploy": "convex deploy",
     "seed:articles": "node --experimental-strip-types scripts/seed-articles.ts"

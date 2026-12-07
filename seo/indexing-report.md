@@ -200,6 +200,16 @@ Keep the sum pages out of the sitemap for now. The 8 length pages remain the dis
 - The GSC duplicate signal `http://kakurosolver.com/` is consistent with that two-hop chain. Google is still recording 5 impressions for the http URL.
 - The repo’s `scripts/setup-vercel-domain.mjs` is wrong: it adds `www` with a redirect to the apex. Fix the script to match the live/canonical www host. The live dashboard is already in the correct direction, but the script would recreate the wrong configuration if run again.
 
+#### Critical live finding: the production sitemap and canonicals use the apex
+
+The live sitemap at `https://www.kakurosolver.com/sitemap.xml` returns 200 and contains **787 URLs on `https://kakurosolver.com`** (the apex), and the sampled pages return a canonical on the apex too. The apex redirects to www with a 308. That means:
+
+- Every URL in the sitemap redirects to the final host.
+- Every declared canonical redirects to the final host.
+- This is stronger evidence for the “Page with redirect” and duplicate-host reports than the earlier code-only assumption.
+
+The repository default is www, but the live deployment is evidently built with `NEXT_PUBLIC_SITE_URL=https://kakurosolver.com` (or an equivalent production override). **Fix the Vercel production environment variable to `https://www.kakurosolver.com` and redeploy.** Then re-run `npm run seo:postdeploy`; it now fails if the sitemap is not on the www host or a sampled canonical is not on the www host. Do not change the code canonical to the apex.
+
 ### Self-referencing canonicals
 
 All content routes call `alternatesFor(path, locale)` and return a self-canonical. The five noindex utility routes inherit the layout default `alternatesFor("/", locale)`, so they currently canonicalize to the locale home and advertise a 24-language cluster:
@@ -307,24 +317,32 @@ Next candidate: `https://www.kakurosolver.com/nl` (4 impressions, 0 clicks, posi
 
 ### Core Web Vitals
 
-Not measured in this report yet. The implementation phase will use the PageSpeed Insights API (Lighthouse lab data + CrUX field data where available) for:
+**Measured locally against the final production build**, mobile emulation, 2026-12-07, using Lighthouse with the Playwright Chromium. This is **lab data**, not field data:
 
-- `/`
-- `/kakuro-combinations`
-- `/learn/three-cell-combinations`
-- `/ja`
+| Metric | Homepage |
+|---|---:|
+| Performance score | 71 |
+| FCP | 1.0 s |
+| LCP | 1.0 s |
+| CLS | 0 |
+| TBT | 2,390 ms |
+| Speed Index | 3.0 s |
 
-Record real LCP, CLS, TBT and performance score; INP only if CrUX returns it. Do not report INP from Lighthouse.
+- LCP and CLS are good in this lab run.
+- TBT is high (2,390 ms). The likely cost is the client-side app bundle (Convex client plus solver), not images; the homepage has no images. Reducing it would mean deferring or splitting the Convex/solver client code, which is a larger change than an “easy win” and was not attempted.
+- **Field data was not available:** PageSpeed Insights returned HTTP 429 (daily quota exhausted, limit 0), so CrUX LCP/CLS/INP could not be read. INP is field-only and is not reported from Lighthouse.
+- Re-run with a PSI API key for `/`, `/kakuro-combinations`, `/learn/three-cell-combinations` and `/ja` before making field-data claims.
 
 ## 11. Manual actions
 
-1. In Vercel/DNS, make `http://kakurosolver.com/*` go directly to `https://www.kakurosolver.com/*` in one hop, and make the apex/http→https redirects permanent. The live behavior is currently two 308 hops for http apex.
-2. Decide whether 308 is acceptable for apex→www. It is permanent, but the task asked for 301. Code cannot change Vercel’s host redirect status.
-3. In Search Console, request indexing for the 10 URLs in `seo/priority-urls.txt`.
-4. Submit `https://www.kakurosolver.com/sitemap.xml` in Bing Webmaster Tools.
-5. After deploy, run `npm run indexnow` once the redirects/canonicals are verified.
-6. If a URL-level Coverage export is available, supply it so the 904/608/1,070 attribution can be replaced with exact counts.
-7. After 14 days, provide the Search Console Links report for backlink verification.
+1. **Highest priority:** In Vercel → Project → Settings → Environment Variables, set `NEXT_PUBLIC_SITE_URL=https://www.kakurosolver.com` for Production and redeploy. The live sitemap currently emits 787 apex URLs and apex canonicals, all of which redirect to www. This single change fixes the canonical/sitemap host mismatch.
+2. In Vercel/DNS, make `http://kakurosolver.com/*` go directly to `https://www.kakurosolver.com/*` in one hop, and make the apex/http→https redirects permanent. The live behavior is currently two 308 hops for http apex.
+3. Decide whether 308 is acceptable for apex→www. It is permanent, but the task asked for 301. Code cannot change Vercel’s host redirect status.
+4. In Search Console, request indexing for the 10 URLs in `seo/priority-urls.txt`.
+5. Submit `https://www.kakurosolver.com/sitemap.xml` in Bing Webmaster Tools.
+6. After deploy, run `npm run indexnow` once the redirects/canonicals are verified.
+7. If a URL-level Coverage export is available, supply it so the 904/608/1,070 attribution can be replaced with exact counts.
+8. After 14 days, provide the Search Console Links report for backlink verification.
 
 ## 12. What could not be verified
 
