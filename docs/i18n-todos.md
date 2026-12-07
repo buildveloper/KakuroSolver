@@ -20,6 +20,26 @@ currently English placeholders:
 - `solver.hiddenByElimination`
 - `solver.noCombinationForDigits`
 
+## Pencil-mark strings — TODO
+
+Hand-written for `en`, `es`, `ja`, `pt` and `nl`. These keys still hold English
+placeholders in the other 19 locales and need translating before the feature is
+shown there. The `{row}`, `{column}`, `{digit}` and `{digits}` placeholders must
+be preserved exactly.
+
+- `solver.markModeLabel`
+- `solver.markModeGrid`
+- `solver.markModeList`
+- `solver.marksForCell`
+- `solver.marksHint`
+- `solver.markPickCell`
+- `solver.markRemoved`
+- `solver.markRestored`
+- `solver.markCandidate`
+- `solver.markStruck`
+- `solver.marksNone`
+- `a11y.cellWhiteMarks`
+
 ## Review the manual translations
 
 `home.solverCapability` was translated by hand into all 23 non-English locales.
