@@ -36,10 +36,22 @@ const { SITE_URL, buildUrls } = loadSiteConfig();
  * so the small lists are restated here. `tests/unit/indexnow.test.ts` keeps
  * them in sync with the real sitemap.
  */
+function canonicalOrigin(value) {
+  const clean = value.replace(/\/$/, "");
+  try {
+    const url = new URL(clean);
+    if (url.hostname === "kakurosolver.com" || url.hostname === "www.kakurosolver.com") {
+      return "https://www.kakurosolver.com";
+    }
+  } catch {
+    // Keep non-URL values intact; the default below is valid.
+  }
+  return clean;
+}
+
 function loadSiteConfig() {
-  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.kakurosolver.com").replace(
-    /\/$/,
-    "",
+  const base = canonicalOrigin(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.kakurosolver.com",
   );
 
   const STATIC_PATHS = [

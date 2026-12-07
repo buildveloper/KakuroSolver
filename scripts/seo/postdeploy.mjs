@@ -9,14 +9,31 @@
  * checks pass.
  */
 
-const SITE = (process.env.SITE_URL ?? "https://www.kakurosolver.com").replace(/\/$/, "");
+function canonicalOrigin(value) {
+  const clean = value.replace(/\/$/, "");
+  try {
+    const url = new URL(clean);
+    if (url.hostname === "kakurosolver.com" || url.hostname === "www.kakurosolver.com") {
+      return "https://www.kakurosolver.com";
+    }
+  } catch {
+    // Keep non-URL values intact; the default below is valid.
+  }
+  return clean;
+}
+
+const SITE = canonicalOrigin(process.env.SITE_URL ?? "https://www.kakurosolver.com");
 
 async function head(url) {
   const response = await fetch(url, {
     redirect: "manual",
     headers: { "user-agent": "KakuroSolver-SEO-Check/1.0" },
   });
-  return { status: response.status, location: response.headers.get("location") };
+  const location = response.headers.get("location");
+  return {
+    status: response.status,
+    location: location ? new URL(location, url).toString() : null,
+  };
 }
 
 function report(label, ok, detail) {

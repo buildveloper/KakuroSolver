@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { articleSeo } from "@content/articles/seo";
+import { canonicalOrigin } from "@/lib/seo";
 
 const root = process.cwd();
 const load = (locale: string) =>
@@ -65,6 +66,13 @@ describe("targeted SEO metadata", () => {
     expect(en.combinationsPage.sumDescription).toContain("{length}");
     expect(en.combinationsPage.sumDescription).toContain("{sum}");
     expect(en.combinationsPage.sumDescription).not.toContain("(s)");
+  });
+
+  it("normalises the apex and http hosts to https://www.kakurosolver.com", () => {
+    expect(canonicalOrigin("https://kakurosolver.com")).toBe("https://www.kakurosolver.com");
+    expect(canonicalOrigin("http://kakurosolver.com/")).toBe("https://www.kakurosolver.com");
+    expect(canonicalOrigin("https://www.kakurosolver.com/")).toBe("https://www.kakurosolver.com");
+    expect(canonicalOrigin("http://localhost:3000")).toBe("http://localhost:3000");
   });
 
   it("uses an absolute homepage title so the brand is not appended twice", () => {

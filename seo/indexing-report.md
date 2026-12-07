@@ -208,7 +208,11 @@ The live sitemap at `https://www.kakurosolver.com/sitemap.xml` returns 200 and c
 - Every declared canonical redirects to the final host.
 - This is stronger evidence for the “Page with redirect” and duplicate-host reports than the earlier code-only assumption.
 
-The repository default is www, but the live deployment is evidently built with `NEXT_PUBLIC_SITE_URL=https://kakurosolver.com` (or an equivalent production override). **Fix the Vercel production environment variable to `https://www.kakurosolver.com` and redeploy.** Then re-run `npm run seo:postdeploy`; it now fails if the sitemap is not on the www host or a sampled canonical is not on the www host. Do not change the code canonical to the apex.
+The repository default is www, but the live deployment is evidently built with `NEXT_PUBLIC_SITE_URL=https://kakurosolver.com` (or an equivalent production override). **Fix the Vercel production environment variable to `https://www.kakurosolver.com` and redeploy.**
+
+The code now also normalises any `kakurosolver.com` or `www.kakurosolver.com` value to `https://www.kakurosolver.com` in `siteUrl()`, the sitemap, canonicals and the IndexNow payload. The next deploy should therefore emit www even if the variable is still apex. Set the variable to www as well so the deployment configuration and the code agree.
+
+Then re-run `npm run seo:postdeploy`; it fails if the sitemap is not on the www host or a sampled canonical is not on the www host. Do not change the code canonical to the apex.
 
 ### Self-referencing canonicals
 
@@ -335,7 +339,7 @@ Next candidate: `https://www.kakurosolver.com/nl` (4 impressions, 0 clicks, posi
 
 ## 11. Manual actions
 
-1. **Highest priority:** In Vercel → Project → Settings → Environment Variables, set `NEXT_PUBLIC_SITE_URL=https://www.kakurosolver.com` for Production and redeploy. The live sitemap currently emits 787 apex URLs and apex canonicals, all of which redirect to www. This single change fixes the canonical/sitemap host mismatch.
+1. **Highest priority:** In Vercel → Project → Settings → Environment Variables, set `NEXT_PUBLIC_SITE_URL=https://www.kakurosolver.com` for Production and redeploy. The live sitemap currently emits apex URLs and apex canonicals, all of which redirect to www. The code now normalises the known apex/http hosts to www, but the environment variable should match the canonical host.
 2. In Vercel/DNS, make `http://kakurosolver.com/*` go directly to `https://www.kakurosolver.com/*` in one hop, and make the apex/http→https redirects permanent. The live behavior is currently two 308 hops for http apex.
 3. Decide whether 308 is acceptable for apex→www. It is permanent, but the task asked for 301. Code cannot change Vercel’s host redirect status.
 4. In Search Console, request indexing for the 10 URLs in `seo/priority-urls.txt`.

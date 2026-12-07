@@ -1,10 +1,30 @@
 import { locales } from "@/i18n/routing";
 
+/**
+ * The production site has one canonical origin: https + www.
+ * Vercel can still hold a stale apex value in NEXT_PUBLIC_SITE_URL, so normalise
+ * the known kakurosolver.com hosts here rather than letting a bad env value
+ * produce apex canonicals and a redirecting sitemap.
+ */
+export function canonicalOrigin(raw: string): string {
+  const clean = raw.replace(/\/$/, "");
+  try {
+    const url = new URL(clean);
+    if (url.hostname === "kakurosolver.com" || url.hostname === "www.kakurosolver.com") {
+      return "https://www.kakurosolver.com";
+    }
+  } catch {
+    // Keep non-URL values intact; callers already have a safe default.
+  }
+  return clean;
+}
+
 export function siteUrl(locale?: string): string {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.kakurosolver.com";
-  const clean = base.replace(/\/$/, "");
-  if (!locale || locale === "en") return clean;
-  return `${clean}/${locale}`;
+  const base = canonicalOrigin(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.kakurosolver.com",
+  );
+  if (!locale || locale === "en") return base;
+  return `${base}/${locale}`;
 }
 
 export function absoluteUrl(path: string, locale?: string): string {
