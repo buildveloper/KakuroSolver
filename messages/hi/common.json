@@ -328,7 +328,13 @@
     "contact": "संपर्क",
     "copyright": "© {year} kakurosolver.com",
     "builtFor": "सीखने को प्राथमिकता देने वाला काकुरो सॉल्वर।",
-    "sponsor": "प्रायोजन"
+    "sponsor": "प्रायोजन",
+    "leadTitle": "ईमेल पर काकुरो टिप्स",
+    "leadBody": "तकनीक और नए टूल के बारे में कभी-कभी संदेश। कोई स्पैम नहीं, कभी भी अनसब्सक्राइब करें।",
+    "leadPlaceholder": "you@example.com",
+    "leadCta": "मुझे सूचित करें",
+    "leadThanks": "धन्यवाद, आप सूची में हैं।",
+    "leadPrivacy": "मान्य ईमेल पता दर्ज करें।"
   },
   "common": {
     "loading": "लोड हो रहा है…",

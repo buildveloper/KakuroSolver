@@ -328,7 +328,13 @@
     "contact": "Kontak",
     "copyright": "© {year} kakurosolver.com",
     "builtFor": "Pemecah Kakuro yang mengutamakan pembelajaran.",
-    "sponsor": "Dukung"
+    "sponsor": "Dukung",
+    "leadTitle": "Tips Kakuro lewat email",
+    "leadBody": "Catatan sesekali tentang teknik dan alat baru. Tanpa spam, berhenti kapan saja.",
+    "leadPlaceholder": "anda@contoh.com",
+    "leadCta": "Beri tahu saya",
+    "leadThanks": "Terima kasih, Anda sudah terdaftar.",
+    "leadPrivacy": "Masukkan alamat email yang valid."
   },
   "common": {
     "loading": "Memuat…",

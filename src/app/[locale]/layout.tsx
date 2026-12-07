@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/content/JsonLd";
 import { AdSenseScript } from "@/components/monetization/AdSenseScript";
 import { ConsentBanner } from "@/components/monetization/ConsentBanner";
 import { ConvexClientProvider } from "@/components/providers/ConvexClientProvider";
+import { PageViewTracker } from "@/components/analytics/PageViewTracker";
 import { siteUrl, absoluteUrl, alternatesFor } from "@/lib/seo";
 import "../globals.css";
 
@@ -121,6 +122,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <ConvexClientProvider>
             <JsonLd data={[websiteSchema, organizationSchema]} />
+            <PageViewTracker locale={locale} />
             <AdSenseScript />
             <LocaleHint currentLocale={locale} />
             <SiteHeader locale={locale} />

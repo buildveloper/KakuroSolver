@@ -328,7 +328,13 @@
     "contact": "Kontakt",
     "copyright": "© {year} kakurosolver.com",
     "builtFor": "Rozwiązywacz Kakuro stawiający naukę na pierwszym miejscu.",
-    "sponsor": "Wesprzyj"
+    "sponsor": "Wesprzyj",
+    "leadTitle": "Wskazówki Kakuro e-mailem",
+    "leadBody": "Od czasu do czasu o technice i nowych narzędziach. Bez spamu, można wypisać się w każdej chwili.",
+    "leadPlaceholder": "ty@example.com",
+    "leadCta": "Powiadom mnie",
+    "leadThanks": "Dziękujemy, jesteś na liście.",
+    "leadPrivacy": "Podaj prawidłowy adres e-mail."
   },
   "common": {
     "loading": "Ładowanie…",

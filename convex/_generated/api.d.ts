@@ -8,6 +8,9 @@
  * @module
  */
 
+import type * as admin from "../admin.js";
+import type * as adminGate from "../adminGate.js";
+import type * as adminSeed from "../adminSeed.js";
 import type * as ai from "../ai.js";
 import type * as articles from "../articles.js";
 import type * as auth from "../auth.js";
@@ -18,6 +21,7 @@ import type * as http from "../http.js";
 import type * as practice from "../practice.js";
 import type * as pregenerate from "../pregenerate.js";
 import type * as stats from "../stats.js";
+import type * as tracking from "../tracking.js";
 import type * as users from "../users.js";
 
 import type {
@@ -27,6 +31,9 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  admin: typeof admin;
+  adminGate: typeof adminGate;
+  adminSeed: typeof adminSeed;
   ai: typeof ai;
   articles: typeof articles;
   auth: typeof auth;
@@ -37,6 +44,7 @@ declare const fullApi: ApiFromModules<{
   practice: typeof practice;
   pregenerate: typeof pregenerate;
   stats: typeof stats;
+  tracking: typeof tracking;
   users: typeof users;
 }>;
 

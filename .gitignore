@@ -18,3 +18,4 @@ test-results
 .agents/
 .claude/
 skills-lock.json
+admin-credentials.txt

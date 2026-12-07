@@ -328,7 +328,13 @@
     "contact": "お問い合わせ",
     "copyright": "© {year} kakurosolver.com",
     "builtFor": "学ぶことを第一にしたカックロソルバー。",
-    "sponsor": "支援する"
+    "sponsor": "支援する",
+    "leadTitle": "カックロのコツをメールで",
+    "leadBody": "解き方や新しいツールについて時々お知らせします。スパムは送りません。いつでも解除できます。",
+    "leadPlaceholder": "you@example.com",
+    "leadCta": "通知を受け取る",
+    "leadThanks": "ありがとうございます。登録しました。",
+    "leadPrivacy": "有効なメールアドレスを入力してください。"
   },
   "common": {
     "loading": "読み込み中…",

@@ -328,7 +328,13 @@
     "contact": "Liên hệ",
     "copyright": "© {year} kakurosolver.com",
     "builtFor": "Trình giải Kakuro đặt việc học lên hàng đầu.",
-    "sponsor": "Ủng hộ"
+    "sponsor": "Ủng hộ",
+    "leadTitle": "Mẹo Kakuro qua email",
+    "leadBody": "Thỉnh thoảng gửi ghi chú về kỹ thuật và công cụ mới. Không spam, hủy đăng ký bất cứ lúc nào.",
+    "leadPlaceholder": "ban@vidu.com",
+    "leadCta": "Thông báo cho tôi",
+    "leadThanks": "Cảm ơn, bạn đã có trong danh sách.",
+    "leadPrivacy": "Nhập địa chỉ email hợp lệ."
   },
   "common": {
     "loading": "Đang tải…",

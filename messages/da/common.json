@@ -328,7 +328,13 @@
     "contact": "Kontakt",
     "copyright": "© {year} kakurosolver.com",
     "builtFor": "En Kakuro-løser med læring i centrum.",
-    "sponsor": "Støt"
+    "sponsor": "Støt",
+    "leadTitle": "Kakuro-tips via e-mail",
+    "leadBody": "Indimellem noter om teknik og nye værktøjer. Ingen spam, afmeld når som helst.",
+    "leadPlaceholder": "dig@eksempel.dk",
+    "leadCta": "Giv mig besked",
+    "leadThanks": "Tak, du er på listen.",
+    "leadPrivacy": "Indtast en gyldig e-mailadresse."
   },
   "common": {
     "loading": "Indlæser…",

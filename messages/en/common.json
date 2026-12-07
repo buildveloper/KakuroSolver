@@ -328,7 +328,13 @@
     "contact": "Contact",
     "copyright": "© {year} kakurosolver.com",
     "builtFor": "A learning-first Kakuro solver.",
-    "sponsor": "Sponsor"
+    "sponsor": "Sponsor",
+    "leadTitle": "Puzzle tips by email",
+    "leadBody": "Occasional notes on technique and new tools. No spam, unsubscribe anytime.",
+    "leadPlaceholder": "you@example.com",
+    "leadCta": "Notify me",
+    "leadThanks": "Thanks — you are on the list.",
+    "leadPrivacy": "Enter a valid email address."
   },
   "common": {
     "loading": "Loading…",

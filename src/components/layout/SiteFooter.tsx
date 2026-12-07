@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { FeedbackDialog } from "@/components/feedback/FeedbackDialog";
+import { LeadForm } from "@/components/leads/LeadForm";
 
 const COLUMNS = [
   {
@@ -41,6 +42,7 @@ export function SiteFooter({ locale }: { locale: string }) {
               <span className="text-sm text-ink-muted">solver</span>
             </div>
             <p className="mt-3 max-w-[34ch] text-sm text-ink-muted">{t("builtFor")}</p>
+            <LeadForm locale={locale} />
           </div>
 
           {COLUMNS.map((column) => (

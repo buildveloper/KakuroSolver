@@ -328,7 +328,13 @@
     "contact": "Contact",
     "copyright": "© {year} kakurosolver.com",
     "builtFor": "Un solveur de Kakuro pensé pour l'apprentissage.",
-    "sponsor": "Soutenir"
+    "sponsor": "Soutenir",
+    "leadTitle": "Des astuces Kakuro par e-mail",
+    "leadBody": "Quelques notes sur la technique et les nouveaux outils. Pas de spam, désinscription à tout moment.",
+    "leadPlaceholder": "vous@exemple.com",
+    "leadCta": "Prévenez-moi",
+    "leadThanks": "Merci, vous êtes inscrit.",
+    "leadPrivacy": "Saisissez une adresse e-mail valide."
   },
   "common": {
     "loading": "Chargement…",

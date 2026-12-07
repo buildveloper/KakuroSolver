@@ -237,4 +237,67 @@ export default defineSchema({
   })
     .index("by_period_solved", ["periodKey", "solved"])
     .index("by_owner_period", ["ownerKey", "periodKey"]),
+
+  affiliateLinks: defineTable({
+    code: v.string(),
+    label: v.string(),
+    url: v.string(),
+    placement: v.union(
+      v.literal("sponsor"),
+      v.literal("article"),
+      v.literal("featured"),
+      v.literal("other"),
+    ),
+    active: v.boolean(),
+    createdAt: v.number(),
+  })
+    .index("by_code", ["code"])
+    .index("by_created", ["createdAt"]),
+
+  affiliateClicks: defineTable({
+    code: v.string(),
+    locale: v.optional(v.string()),
+    path: v.optional(v.string()),
+    referrer: v.optional(v.string()),
+    country: v.optional(v.string()),
+    dayKey: v.string(),
+    createdAt: v.number(),
+  })
+    .index("by_code_created", ["code", "createdAt"])
+    .index("by_created", ["createdAt"])
+    .index("by_day", ["dayKey"]),
+
+  leads: defineTable({
+    email: v.string(),
+    source: v.union(
+      v.literal("footer"),
+      v.literal("feedback"),
+      v.literal("sponsor"),
+    ),
+    locale: v.optional(v.string()),
+    path: v.optional(v.string()),
+    createdAt: v.number(),
+  })
+    .index("by_email", ["email"])
+    .index("by_created", ["createdAt"]),
+
+  placements: defineTable({
+    name: v.string(),
+    kind: v.union(
+      v.literal("sponsor"),
+      v.literal("featured"),
+      v.literal("newsletter"),
+      v.literal("other"),
+    ),
+    slot: v.string(),
+    linkCode: v.optional(v.string()),
+    status: v.union(v.literal("draft"), v.literal("live"), v.literal("ended")),
+    monthlyCents: v.optional(v.number()),
+    startsAt: v.optional(v.number()),
+    endsAt: v.optional(v.number()),
+    notes: v.optional(v.string()),
+    createdAt: v.number(),
+  })
+    .index("by_created", ["createdAt"])
+    .index("by_status", ["status"]),
 });

@@ -328,7 +328,13 @@
     "contact": "تماس",
     "copyright": "© {year} kakurosolver.com",
     "builtFor": "یک حل‌کنندهٔ کاکورو با اولویت یادگیری.",
-    "sponsor": "حمایت"
+    "sponsor": "حمایت",
+    "leadTitle": "نکته‌های کاکورو با ایمیل",
+    "leadBody": "هر چند وقت یک‌بار یادداشت‌هایی درباره تکنیک و ابزارهای تازه. بدون هرزنامه، هر زمان لغو کنید.",
+    "leadPlaceholder": "you@example.com",
+    "leadCta": "به من خبر بده",
+    "leadThanks": "سپاس، در فهرست قرار گرفتید.",
+    "leadPrivacy": "یک نشانی ایمیل معتبر وارد کنید."
   },
   "common": {
     "loading": "در حال بارگذاری…",

@@ -328,7 +328,13 @@
     "contact": "İletişim",
     "copyright": "© {year} kakurosolver.com",
     "builtFor": "Öğrenmeyi önceleyen bir Kakuro çözücü.",
-    "sponsor": "Destek ol"
+    "sponsor": "Destek ol",
+    "leadTitle": "E-posta ile Kakuro ipuçları",
+    "leadBody": "Teknik ve yeni araçlar hakkında ara sıra notlar. Spam yok, istediğiniz zaman çıkabilirsiniz.",
+    "leadPlaceholder": "siz@ornek.com",
+    "leadCta": "Bana haber ver",
+    "leadThanks": "Teşekkürler, listedesiniz.",
+    "leadPrivacy": "Geçerli bir e-posta adresi girin."
   },
   "common": {
     "loading": "Yükleniyor…",

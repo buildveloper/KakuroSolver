@@ -328,7 +328,13 @@
     "contact": "Contact",
     "copyright": "© {year} kakurosolver.com",
     "builtFor": "Een Kakuro-oplosser die leren vooropstelt.",
-    "sponsor": "Steunen"
+    "sponsor": "Steunen",
+    "leadTitle": "Kakuro-tips per e-mail",
+    "leadBody": "Af en toe een bericht over techniek en nieuwe hulpmiddelen. Geen spam, altijd opzegbaar.",
+    "leadPlaceholder": "jij@voorbeeld.nl",
+    "leadCta": "Houd me op de hoogte",
+    "leadThanks": "Bedankt, je staat op de lijst.",
+    "leadPrivacy": "Vul een geldig e-mailadres in."
   },
   "common": {
     "loading": "Laden…",

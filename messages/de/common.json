@@ -328,7 +328,13 @@
     "contact": "Kontakt",
     "copyright": "© {year} kakurosolver.com",
     "builtFor": "Ein Kakuro-Löser, bei dem Lernen an erster Stelle steht.",
-    "sponsor": "Unterstützen"
+    "sponsor": "Unterstützen",
+    "leadTitle": "Kakuro-Tipps per E-Mail",
+    "leadBody": "Gelegentliche Hinweise zu Technik und neuen Werkzeugen. Kein Spam, jederzeit abbestellbar.",
+    "leadPlaceholder": "du@beispiel.de",
+    "leadCta": "Benachrichtige mich",
+    "leadThanks": "Danke, du stehst auf der Liste.",
+    "leadPrivacy": "Bitte eine gültige E-Mail-Adresse eingeben."
   },
   "common": {
     "loading": "Wird geladen…",

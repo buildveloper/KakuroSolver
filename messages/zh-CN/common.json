@@ -328,7 +328,13 @@
     "contact": "联系",
     "copyright": "© {year} kakurosolver.com",
     "builtFor": "以学习为先的数和求解器。",
-    "sponsor": "赞助"
+    "sponsor": "赞助",
+    "leadTitle": "通过邮件获取数谜技巧",
+    "leadBody": "偶尔分享解题方法和新工具。不发垃圾邮件，随时可以退订。",
+    "leadPlaceholder": "you@example.com",
+    "leadCta": "通知我",
+    "leadThanks": "谢谢，你已加入名单。",
+    "leadPrivacy": "请输入有效的邮箱地址。"
   },
   "common": {
     "loading": "加载中…",

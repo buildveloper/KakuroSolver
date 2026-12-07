@@ -328,7 +328,13 @@
     "contact": "Yhteystiedot",
     "copyright": "© {year} kakurosolver.com",
     "builtFor": "Oppimislähtöinen Kakuro-ratkaisija.",
-    "sponsor": "Tue"
+    "sponsor": "Tue",
+    "leadTitle": "Kakuro-vinkkejä sähköpostilla",
+    "leadBody": "Silloin tällöin muistiinpanoja tekniikasta ja uusista työkaluista. Ei roskapostia, voit perua milloin tahansa.",
+    "leadPlaceholder": "sina@esimerkki.fi",
+    "leadCta": "Ilmoita minulle",
+    "leadThanks": "Kiitos, olet listalla.",
+    "leadPrivacy": "Anna kelvollinen sähköpostiosoite."
   },
   "common": {
     "loading": "Ladataan…",

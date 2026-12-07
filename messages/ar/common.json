@@ -328,7 +328,13 @@
     "contact": "اتصل بنا",
     "copyright": "© {year} kakurosolver.com",
     "builtFor": "حلّال كاكورو يضع التعلّم أولًا.",
-    "sponsor": "الرعاية"
+    "sponsor": "الرعاية",
+    "leadTitle": "نصائح الكاكورو عبر البريد",
+    "leadBody": "ملاحظات من حين لآخر عن التقنية والأدوات الجديدة. لا رسائل مزعجة، ويمكنك إلغاء الاشتراك متى شئت.",
+    "leadPlaceholder": "you@example.com",
+    "leadCta": "أبلغني",
+    "leadThanks": "شكرًا، تمت إضافتك إلى القائمة.",
+    "leadPrivacy": "أدخل بريدًا إلكترونيًا صالحًا."
   },
   "common": {
     "loading": "جارٍ التحميل…",

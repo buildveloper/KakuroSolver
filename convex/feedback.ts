@@ -81,6 +81,25 @@ export const submit = mutation({
       createdAt: now,
     });
 
+    // A feedback email is also a contactable lead. Deduped by address so the
+    // same person writing twice is one lead, not two.
+    if (email) {
+      const stored = email.slice(0, MAX_EMAIL);
+      const existing = await ctx.db
+        .query("leads")
+        .withIndex("by_email", (q) => q.eq("email", stored))
+        .unique();
+      if (!existing) {
+        await ctx.db.insert("leads", {
+          email: stored,
+          source: "feedback",
+          locale: args.locale.slice(0, 16),
+          path: args.page.slice(0, MAX_PAGE),
+          createdAt: now,
+        });
+      }
+    }
+
     return { ok: true as const };
   },
 });
