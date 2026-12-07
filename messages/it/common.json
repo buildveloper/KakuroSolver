@@ -36,6 +36,7 @@
   "home": {
     "h1": "Risolutore Kakuro che mostra i passaggi",
     "sub": "Inserisci una griglia o carica una foto. Ottieni la soluzione e ogni passaggio logico che la giustifica, in pochi secondi e su qualsiasi dispositivo.",
+    "solverCapability": "Mostra la soluzione e spiega ogni passaggio utilizzato.",
     "primaryCta": "Apri il risolutore",
     "secondaryCta": "Scopri come funziona la risoluzione",
     "featuresTitle": "Pensato per chi vuole imparare",
@@ -51,6 +52,8 @@
     "how3": "Risolvi e scorri i passaggi. Ogni passaggio indica la tecnica e i numeri coinvolti.",
     "learningTitle": "Impara il metodo, non solo la soluzione",
     "learningBody": "Kakuro premia la tecnica, non i tentativi. Le nostre guide coprono l'intera scala, dalle combinazioni uniche alle catene di contraddizione.",
+    "introTitle": "What this Kakuro solver does",
+    "introBody": "This free Kakuro solver takes the clues you enter, or a photo of a printed grid, and returns the completed solution along with the logic behind every placement. It checks each run for impossible totals before it searches, so a typo is reported instead of guessed around. After solving, you can step through the deductions one at a time and see which combination or single forced each cell. The combination reference covers every run length from 2 to 9 cells and shows the digits that are forced or ruled out. The solver works on grids up to 21 × 21, needs no account, and runs in the browser. Photo import has a daily allowance.",
     "faqTitle": "Domande frequenti",
     "faq1Q": "È davvero tutto gratis?",
     "faq1A": "Sì. Ogni soluzione mostra tutti i suoi passaggi, ogni dimensione di schema fino a 21 × 21 è disponibile e non c'è limite al numero di puzzle. Il sito è finanziato dalla pubblicità e dai lettori che scelgono di sostenerlo.",
@@ -58,6 +61,10 @@
     "faq2A": "Non per risolvere. Un account serve solo per salvare puzzle, conservare cronologia e serie, comparire nelle classifiche o tenere un punteggio di allenamento.",
     "faq3Q": "Cosa è limitato?",
     "faq3A": "Solo l'importazione delle foto, perché leggere una foto costa. Ogni account riceve una generosa quota giornaliera; il risolutore, le tabelle delle combinazioni e le spiegazioni non hanno alcun limite.",
+    "faq4Q": "How do I use the solver, and how do Kakuro combinations work?",
+    "faq4A": "Select a black clue cell and enter its across and down totals, then fill the white cells with digits 1–9 and press Solve. The solver validates the clues first, then shows the solution and the deduction behind each placement. A run of white cells must use distinct digits that add up to its clue; the combination reference lists every valid set for runs of 2 to 9 cells and shows which digits are forced or ruled out.",
+    "faq5Q": "What is the difference between Kakuro and Sudoku?",
+    "faq5A": "Kakuro gives you arithmetic clues for each run of cells; the digits in a run must add up to the clue and cannot repeat. Sudoku gives you no sums: it asks for digits 1–9 once per row, column and box. Kakuro is usually solved by combination logic, Sudoku by positional elimination.",
     "adSupported": "Gratis e finanziato dalla pubblicità: ecco come funziona."
   },
   "solver": {

@@ -36,6 +36,7 @@
   "home": {
     "h1": "Kakuro-lösare som visar hur den löser",
     "sub": "Ange ett rutnät eller ladda upp ett foto. Få lösningen plus varje logiskt steg bakom den – på sekunder, på vilken enhet som helst.",
+    "solverCapability": "Visar lösningen och förklarar varje steg som används.",
     "primaryCta": "Öppna lösaren",
     "secondaryCta": "Se hur lösningen går till",
     "featuresTitle": "Byggd för dig som vill lära dig",
@@ -51,6 +52,8 @@
     "how3": "Lös och stega igenom. Varje steg namnger tekniken och siffrorna som ingår.",
     "learningTitle": "Lär dig metoden, inte bara svaret",
     "learningBody": "Kakuro belönar teknik, inte gissningar. Våra guider täcker hela skalan från unika kombinationer till motsägelsekedjor.",
+    "introTitle": "What this Kakuro solver does",
+    "introBody": "This free Kakuro solver takes the clues you enter, or a photo of a printed grid, and returns the completed solution along with the logic behind every placement. It checks each run for impossible totals before it searches, so a typo is reported instead of guessed around. After solving, you can step through the deductions one at a time and see which combination or single forced each cell. The combination reference covers every run length from 2 to 9 cells and shows the digits that are forced or ruled out. The solver works on grids up to 21 × 21, needs no account, and runs in the browser. Photo import has a daily allowance.",
     "faqTitle": "Vanliga frågor",
     "faq1Q": "Är verkligen allt gratis?",
     "faq1A": "Ja. Varje lösning visar alla sina steg, alla rutnät upp till 21 × 21 är tillgängliga och antalet pussel är obegränsat. Sajten betalas av annonser och av läsare som väljer att stödja den.",
@@ -58,6 +61,10 @@
     "faq2A": "Inte för att lösa. Ett konto behövs bara för att spara pussel, behålla historik och svit, synas i topplistorna eller ha en övningsrating.",
     "faq3Q": "Vad är begränsat?",
     "faq3A": "Bara fotoimporten, eftersom det kostar pengar att läsa ett foto. Varje konto får en generös daglig kvot; lösaren, kombinationstabellerna och förklaringarna har ingen gräns alls.",
+    "faq4Q": "How do I use the solver, and how do Kakuro combinations work?",
+    "faq4A": "Select a black clue cell and enter its across and down totals, then fill the white cells with digits 1–9 and press Solve. The solver validates the clues first, then shows the solution and the deduction behind each placement. A run of white cells must use distinct digits that add up to its clue; the combination reference lists every valid set for runs of 2 to 9 cells and shows which digits are forced or ruled out.",
+    "faq5Q": "What is the difference between Kakuro and Sudoku?",
+    "faq5A": "Kakuro gives you arithmetic clues for each run of cells; the digits in a run must add up to the clue and cannot repeat. Sudoku gives you no sums: it asks for digits 1–9 once per row, column and box. Kakuro is usually solved by combination logic, Sudoku by positional elimination.",
     "adSupported": "Gratis och annonsfinansierat — så fungerar det."
   },
   "solver": {

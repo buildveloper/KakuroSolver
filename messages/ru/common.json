@@ -36,6 +36,7 @@
   "home": {
     "h1": "Решатель Какуро, который показывает ход решения",
     "sub": "Введите сетку или загрузите фото. Получите решение и каждый логический шаг к нему — за секунды, на любом устройстве.",
+    "solverCapability": "Показывает решение и объясняет каждый использованный шаг.",
     "primaryCta": "Открыть решатель",
     "secondaryCta": "Как работает решение",
     "featuresTitle": "Создано для тех, кто хочет учиться",
@@ -51,6 +52,8 @@
     "how3": "Решите и проходите по шагам. Каждый шаг называет технику и задействованные числа.",
     "learningTitle": "Изучайте метод, а не только ответ",
     "learningBody": "Какуро вознаграждает технику, а не угадывание. Наши руководства охватывают всю лестницу — от уникальных комбинаций до цепочек противоречий.",
+    "introTitle": "What this Kakuro solver does",
+    "introBody": "This free Kakuro solver takes the clues you enter, or a photo of a printed grid, and returns the completed solution along with the logic behind every placement. It checks each run for impossible totals before it searches, so a typo is reported instead of guessed around. After solving, you can step through the deductions one at a time and see which combination or single forced each cell. The combination reference covers every run length from 2 to 9 cells and shows the digits that are forced or ruled out. The solver works on grids up to 21 × 21, needs no account, and runs in the browser. Photo import has a daily allowance.",
     "faqTitle": "Частые вопросы",
     "faq1Q": "Действительно всё бесплатно?",
     "faq1A": "Да. Каждое решение показывает все свои шаги, доступен любой размер сетки до 21 × 21, а число головоломок не ограничено. Сайт финансируется рекламой и читателями, которые решают его поддержать.",
@@ -58,6 +61,10 @@
     "faq2A": "Для решения — нет. Аккаунт нужен только для сохранения головоломок, истории и серии, участия в таблицах лидеров и ведения рейтинга тренировки.",
     "faq3Q": "Что ограничено?",
     "faq3A": "Только импорт фотографий, потому что чтение фото стоит денег. У каждого аккаунта щедрый дневной лимит; у решателя, таблиц комбинаций и объяснений ограничений нет вовсе.",
+    "faq4Q": "How do I use the solver, and how do Kakuro combinations work?",
+    "faq4A": "Select a black clue cell and enter its across and down totals, then fill the white cells with digits 1–9 and press Solve. The solver validates the clues first, then shows the solution and the deduction behind each placement. A run of white cells must use distinct digits that add up to its clue; the combination reference lists every valid set for runs of 2 to 9 cells and shows which digits are forced or ruled out.",
+    "faq5Q": "What is the difference between Kakuro and Sudoku?",
+    "faq5A": "Kakuro gives you arithmetic clues for each run of cells; the digits in a run must add up to the clue and cannot repeat. Sudoku gives you no sums: it asks for digits 1–9 once per row, column and box. Kakuro is usually solved by combination logic, Sudoku by positional elimination.",
     "adSupported": "Бесплатно и за счёт рекламы — вот как это работает."
   },
   "solver": {

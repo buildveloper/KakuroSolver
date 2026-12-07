@@ -36,6 +36,7 @@
   "home": {
     "h1": "풀이 과정을 보여주는 카쿠로 풀이기",
     "sub": "그리드를 입력하거나 사진을 업로드하세요. 어떤 기기에서든 몇 초 만에 정답과 그 뒤의 모든 논리 단계를 확인할 수 있습니다.",
+    "solverCapability": "해답과 사용된 각 단계를 설명합니다.",
     "primaryCta": "풀이기 열기",
     "secondaryCta": "풀이 방식 보기",
     "featuresTitle": "배우고 싶은 사람을 위해 만들었습니다",
@@ -51,6 +52,8 @@
     "how3": "풀고 단계별로 넘겨보세요. 각 단계에는 사용된 기법과 관련 숫자가 표시됩니다.",
     "learningTitle": "정답만이 아니라 방법을 배우세요",
     "learningBody": "카쿠로는 추측이 아니라 기법이 중요합니다. 가이드에서는 유일 조합부터 모순 연쇄까지 전체 단계를 다룹니다.",
+    "introTitle": "What this Kakuro solver does",
+    "introBody": "This free Kakuro solver takes the clues you enter, or a photo of a printed grid, and returns the completed solution along with the logic behind every placement. It checks each run for impossible totals before it searches, so a typo is reported instead of guessed around. After solving, you can step through the deductions one at a time and see which combination or single forced each cell. The combination reference covers every run length from 2 to 9 cells and shows the digits that are forced or ruled out. The solver works on grids up to 21 × 21, needs no account, and runs in the browser. Photo import has a daily allowance.",
     "faqTitle": "자주 묻는 질문",
     "faq1Q": "정말 전부 무료인가요?",
     "faq1A": "네. 모든 풀이는 전체 단계를 보여 주고, 21 × 21까지 모든 크기를 쓸 수 있으며, 푸는 문제 수에 제한이 없습니다. 사이트는 광고와 후원을 선택한 독자들로 운영됩니다.",
@@ -58,6 +61,10 @@
     "faq2A": "푸는 데는 필요 없습니다. 계정은 퍼즐 저장, 기록과 연속 일수 유지, 순위표 참여, 연습 레이팅 보관에만 필요합니다.",
     "faq3Q": "무엇이 제한되나요?",
     "faq3A": "사진 불러오기만 제한됩니다. 사진을 읽는 데 비용이 들기 때문입니다. 모든 계정에는 넉넉한 일일 한도가 주어지며, 풀이기·조합표·설명에는 제한이 전혀 없습니다.",
+    "faq4Q": "How do I use the solver, and how do Kakuro combinations work?",
+    "faq4A": "Select a black clue cell and enter its across and down totals, then fill the white cells with digits 1–9 and press Solve. The solver validates the clues first, then shows the solution and the deduction behind each placement. A run of white cells must use distinct digits that add up to its clue; the combination reference lists every valid set for runs of 2 to 9 cells and shows which digits are forced or ruled out.",
+    "faq5Q": "What is the difference between Kakuro and Sudoku?",
+    "faq5A": "Kakuro gives you arithmetic clues for each run of cells; the digits in a run must add up to the clue and cannot repeat. Sudoku gives you no sums: it asks for digits 1–9 once per row, column and box. Kakuro is usually solved by combination logic, Sudoku by positional elimination.",
     "adSupported": "무료이며 광고로 운영됩니다. 어떻게 운영되는지 확인하세요."
   },
   "solver": {

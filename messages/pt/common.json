@@ -36,6 +36,7 @@
   "home": {
     "h1": "Resolvedor de Kakuro que mostra o raciocínio",
     "sub": "Insira uma grade ou envie uma foto. Receba a solução e cada passo lógico por trás dela — em segundos, em qualquer dispositivo.",
+    "solverCapability": "Mostra a solução e explica cada passo que utiliza.",
     "primaryCta": "Abrir o resolvedor",
     "secondaryCta": "Veja como funciona a resolução",
     "featuresTitle": "Feito para quem quer aprender",
@@ -51,6 +52,8 @@
     "how3": "Resolva e avance passo a passo. Cada etapa informa a técnica e os números envolvidos.",
     "learningTitle": "Aprenda o método, não apenas a resposta",
     "learningBody": "Kakuro recompensa técnica, não chute. Nossos guias cobrem toda a escada, das combinações únicas às cadeias de contradição.",
+    "introTitle": "What this Kakuro solver does",
+    "introBody": "This free Kakuro solver takes the clues you enter, or a photo of a printed grid, and returns the completed solution along with the logic behind every placement. It checks each run for impossible totals before it searches, so a typo is reported instead of guessed around. After solving, you can step through the deductions one at a time and see which combination or single forced each cell. The combination reference covers every run length from 2 to 9 cells and shows the digits that are forced or ruled out. The solver works on grids up to 21 × 21, needs no account, and runs in the browser. Photo import has a daily allowance.",
     "faqTitle": "Perguntas comuns",
     "faq1Q": "É tudo realmente grátis?",
     "faq1A": "Sim. Cada solução mostra todos os seus passos, qualquer tamanho de grade até 21 × 21 está disponível e não há limite de quebra-cabeças. O site é mantido por publicidade e por leitores que decidem apoiá-lo.",
@@ -58,6 +61,10 @@
     "faq2A": "Não para resolver. Uma conta só é necessária para salvar quebra-cabeças, manter histórico e sequência, aparecer nas classificações ou ter uma pontuação de treino.",
     "faq3Q": "O que é limitado?",
     "faq3A": "Somente a importação de fotos, porque ler uma foto custa dinheiro. Cada conta recebe uma cota diária generosa; o solucionador, as tabelas de combinações e as explicações não têm limite algum.",
+    "faq4Q": "How do I use the solver, and how do Kakuro combinations work?",
+    "faq4A": "Select a black clue cell and enter its across and down totals, then fill the white cells with digits 1–9 and press Solve. The solver validates the clues first, then shows the solution and the deduction behind each placement. A run of white cells must use distinct digits that add up to its clue; the combination reference lists every valid set for runs of 2 to 9 cells and shows which digits are forced or ruled out.",
+    "faq5Q": "What is the difference between Kakuro and Sudoku?",
+    "faq5A": "Kakuro gives you arithmetic clues for each run of cells; the digits in a run must add up to the clue and cannot repeat. Sudoku gives you no sums: it asks for digits 1–9 once per row, column and box. Kakuro is usually solved by combination logic, Sudoku by positional elimination.",
     "adSupported": "Grátis e mantido por publicidade — veja como funciona."
   },
   "solver": {
@@ -307,8 +314,8 @@
     "solverDescription": "Resolvedor de Kakuro gratuito. Insira dicas ou envie uma foto, resolva na hora e veja a lógica por trás de cada célula. Referência de combinações incluída.",
     "combinationsTitle": "Tabela de combinações de Kakuro — totais de 2 a 9 células",
     "combinationsDescription": "Todas as combinações válidas de dígitos de Kakuro para sequências de 2 a 9 células, com contagens, dígitos excluídos e detecção de somas únicas.",
-    "techniquesTitle": "Técnicas de Kakuro — do single nu às cadeias de contradição",
-    "techniquesDescription": "Aprenda a escada completa de técnicas de Kakuro com exemplos resolvidos, na ordem em que você deve aplicá-las.",
+    "techniquesTitle": "Técnicas de Kakuro: guia completo",
+    "techniquesDescription": "Aprenda as técnicas de Kakuro na ordem certa: combinações únicas, singelos escondidos, interseções e cadeias de contradição, com exemplos.",
     "dailyTitle": "Puzzle diário de Kakuro",
     "dailyDescription": "Um novo puzzle de Kakuro todos os dias, com ranking compartilhado e acompanhamento de ofensiva.",
     "howToTitle": "Como resolver Kakuro — do iniciante ao confiante",

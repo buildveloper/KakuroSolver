@@ -29,6 +29,7 @@ const COLUMNS = [
 export function SiteFooter({ locale }: { locale: string }) {
   const t = useTranslations("footer");
   const nav = useTranslations("nav");
+  const site = useTranslations("site");
   const monetization = useTranslations("monetization");
   const year = new Date().getFullYear();
 
@@ -55,7 +56,7 @@ export function SiteFooter({ locale }: { locale: string }) {
                       href={link.href}
                       className="text-sm text-ink-muted transition-colors hover:text-ink"
                     >
-                      {nav(link.labelKey)}
+                      {link.labelKey === "solver" ? site("name") : nav(link.labelKey)}
                     </Link>
                   </li>
                 ))}

@@ -36,6 +36,7 @@
   "home": {
     "h1": "काकुरो सॉल्वर जो अपना काम दिखाता है",
     "sub": "ग्रिड दर्ज करें या फ़ोटो अपलोड करें। किसी भी डिवाइस पर सेकंडों में हल और उसके पीछे का हर तार्किक चरण पाएँ।",
+    "solverCapability": "समाधान दिखाता है और हर इस्तेमाल किए गए चरण को समझाता है।",
     "primaryCta": "सॉल्वर खोलें",
     "secondaryCta": "देखें हल कैसे होता है",
     "featuresTitle": "सीखने वालों के लिए बनाया गया",
@@ -51,6 +52,8 @@
     "how3": "हल करें और चरणों में आगे बढ़ें। हर चरण तकनीक और शामिल संख्याओं का नाम बताता है।",
     "learningTitle": "केवल उत्तर नहीं, विधि सीखें",
     "learningBody": "काकुरो अनुमान नहीं, तकनीक को पुरस्कृत करता है। हमारी मार्गदर्शिकाएँ अद्वितीय संयोजनों से लेकर विरोधाभास श्रृंखलाओं तक पूरी सीढ़ी कवर करती हैं।",
+    "introTitle": "What this Kakuro solver does",
+    "introBody": "This free Kakuro solver takes the clues you enter, or a photo of a printed grid, and returns the completed solution along with the logic behind every placement. It checks each run for impossible totals before it searches, so a typo is reported instead of guessed around. After solving, you can step through the deductions one at a time and see which combination or single forced each cell. The combination reference covers every run length from 2 to 9 cells and shows the digits that are forced or ruled out. The solver works on grids up to 21 × 21, needs no account, and runs in the browser. Photo import has a daily allowance.",
     "faqTitle": "सामान्य प्रश्न",
     "faq1Q": "क्या सचमुच सब कुछ मुफ़्त है?",
     "faq1A": "हाँ। हर समाधान अपने सभी चरण दिखाता है, 21 × 21 तक का हर आकार उपलब्ध है और पहेलियों की संख्या की कोई सीमा नहीं है। साइट का ख़र्च विज्ञापन और उन पाठकों से चलता है जो सहयोग चुनते हैं।",
@@ -58,6 +61,10 @@
     "faq2A": "हल करने के लिए नहीं। खाता सिर्फ़ पहेलियाँ सहेजने, इतिहास और शृंखला रखने, लीडरबोर्ड पर आने या अभ्यास रेटिंग रखने के लिए चाहिए।",
     "faq3Q": "किस पर सीमा है?",
     "faq3A": "सिर्फ़ फ़ोटो आयात पर, क्योंकि फ़ोटो पढ़ने में पैसा लगता है। हर खाते को पर्याप्त दैनिक कोटा मिलता है; सॉल्वर, संयोजन तालिकाओं और व्याख्याओं पर कोई सीमा नहीं है।",
+    "faq4Q": "How do I use the solver, and how do Kakuro combinations work?",
+    "faq4A": "Select a black clue cell and enter its across and down totals, then fill the white cells with digits 1–9 and press Solve. The solver validates the clues first, then shows the solution and the deduction behind each placement. A run of white cells must use distinct digits that add up to its clue; the combination reference lists every valid set for runs of 2 to 9 cells and shows which digits are forced or ruled out.",
+    "faq5Q": "What is the difference between Kakuro and Sudoku?",
+    "faq5A": "Kakuro gives you arithmetic clues for each run of cells; the digits in a run must add up to the clue and cannot repeat. Sudoku gives you no sums: it asks for digits 1–9 once per row, column and box. Kakuro is usually solved by combination logic, Sudoku by positional elimination.",
     "adSupported": "मुफ़्त और विज्ञापन-समर्थित — यह इस तरह चलता है।"
   },
   "solver": {

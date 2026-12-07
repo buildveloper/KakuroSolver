@@ -36,6 +36,7 @@
   "home": {
     "h1": "Kakuro-oplosser die laat zien hoe het werkt",
     "sub": "Voer een rooster in of upload een foto. Krijg de oplossing plus elke logische stap erachter, binnen enkele seconden en op elk apparaat.",
+    "solverCapability": "Toont de oplossing en legt elke gebruikte stap uit.",
     "primaryCta": "Open de oplosser",
     "secondaryCta": "Bekijk hoe het oplossen werkt",
     "featuresTitle": "Gebouwd voor mensen die willen leren",
@@ -51,6 +52,8 @@
     "how3": "Los op en stap erdoorheen. Elke stap noemt de techniek en de betrokken getallen.",
     "learningTitle": "Leer de methode, niet alleen het antwoord",
     "learningBody": "Kakuro beloont techniek, niet gokken. Onze gidsen behandelen de volledige ladder van unieke combinaties tot tegenspraakketens.",
+    "introTitle": "What this Kakuro solver does",
+    "introBody": "This free Kakuro solver takes the clues you enter, or a photo of a printed grid, and returns the completed solution along with the logic behind every placement. It checks each run for impossible totals before it searches, so a typo is reported instead of guessed around. After solving, you can step through the deductions one at a time and see which combination or single forced each cell. The combination reference covers every run length from 2 to 9 cells and shows the digits that are forced or ruled out. The solver works on grids up to 21 × 21, needs no account, and runs in the browser. Photo import has a daily allowance.",
     "faqTitle": "Veelgestelde vragen",
     "faq1Q": "Is echt alles gratis?",
     "faq1A": "Ja. Elke oplossing toont alle stappen, elk raster tot 21 × 21 is beschikbaar en er is geen limiet aan het aantal puzzels. De site wordt betaald door advertenties en door lezers die hem willen steunen.",
@@ -58,6 +61,10 @@
     "faq2A": "Niet om op te lossen. Een account is alleen nodig om puzzels op te slaan, je geschiedenis en serie te bewaren, in de ranglijsten te staan of een oefenrating te hebben.",
     "faq3Q": "Wat is er beperkt?",
     "faq3A": "Alleen foto-import, omdat het lezen van een foto geld kost. Elk account krijgt een ruim dagbudget; de oplosser, de combinatietabellen en de uitleg hebben helemaal geen limiet.",
+    "faq4Q": "How do I use the solver, and how do Kakuro combinations work?",
+    "faq4A": "Select a black clue cell and enter its across and down totals, then fill the white cells with digits 1–9 and press Solve. The solver validates the clues first, then shows the solution and the deduction behind each placement. A run of white cells must use distinct digits that add up to its clue; the combination reference lists every valid set for runs of 2 to 9 cells and shows which digits are forced or ruled out.",
+    "faq5Q": "What is the difference between Kakuro and Sudoku?",
+    "faq5A": "Kakuro gives you arithmetic clues for each run of cells; the digits in a run must add up to the clue and cannot repeat. Sudoku gives you no sums: it asks for digits 1–9 once per row, column and box. Kakuro is usually solved by combination logic, Sudoku by positional elimination.",
     "adSupported": "Gratis en advertentiegefinancierd — zo werkt dat."
   },
   "solver": {
@@ -303,8 +310,8 @@
     "combinationsItemDescription": "Elke geldige cijfercombinatie voor een reeks van {length} cellen."
   },
   "seo": {
-    "solverTitle": "Kakuro Solver — los elk rooster op met stapsgewijze uitleg",
-    "solverDescription": "Gratis Kakuro-oplosser. Voer aanwijzingen in of upload een foto, los direct op en zie de logica achter elk vak. Combinatieoverzicht inbegrepen.",
+    "solverTitle": "Kakuro-oplosser online – gratis met uitleg",
+    "solverDescription": "Gratis Kakuro-oplosser online: voer aanwijzingen in of upload een foto, bekijk de oplossing en elke stap. Met combinatieoverzicht.",
     "combinationsTitle": "Kakuro-combinatieoverzicht — totalen voor 2 tot 9 vakken",
     "combinationsDescription": "Elke geldige Kakuro-cijfercombinatie voor reeksen van 2–9 vakken, met aantallen, uitgesloten cijfers en detectie van unieke sommen.",
     "techniquesTitle": "Kakuro-technieken — van naakte enkelvouden tot tegenspraakketens",

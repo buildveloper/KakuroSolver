@@ -36,6 +36,7 @@
   "home": {
     "h1": "حل‌کنندهٔ کاکورو که کارش را نشان می‌دهد",
     "sub": "یک جدول وارد کنید یا عکس بارگذاری کنید. راه‌حل را همراه با تک تک گام‌های منطقی پشت آن بگیرید — در چند ثانیه، روی هر دستگاهی.",
+    "solverCapability": "راه‌حل را نشان می‌دهد و هر گامی را که استفاده می‌کند توضیح می‌دهد.",
     "primaryCta": "باز کردن حل‌کننده",
     "secondaryCta": "ببینید حل کردن چطور کار می‌کند",
     "featuresTitle": "ساخته‌شده برای کسانی که می‌خواهند یاد بگیرند",
@@ -51,6 +52,8 @@
     "how3": "حل کنید و گام‌به‌گام پیش بروید. هر گام نام تکنیک و اعداد درگیر را می‌گوید.",
     "learningTitle": "روش را یاد بگیرید، نه فقط جواب را",
     "learningBody": "کاکورو به تکنیک پاداش می‌دهد، نه به حدس زدن. راهنماهای ما نردبان کامل را از ترکیب‌های یکتا تا زنجیره‌های تناقض پوشش می‌دهند.",
+    "introTitle": "What this Kakuro solver does",
+    "introBody": "This free Kakuro solver takes the clues you enter, or a photo of a printed grid, and returns the completed solution along with the logic behind every placement. It checks each run for impossible totals before it searches, so a typo is reported instead of guessed around. After solving, you can step through the deductions one at a time and see which combination or single forced each cell. The combination reference covers every run length from 2 to 9 cells and shows the digits that are forced or ruled out. The solver works on grids up to 21 × 21, needs no account, and runs in the browser. Photo import has a daily allowance.",
     "faqTitle": "پرسش‌های رایج",
     "faq1Q": "آیا واقعاً همه‌چیز رایگان است؟",
     "faq1A": "بله. هر حل همهٔ گام‌هایش را نشان می‌دهد، هر اندازهٔ جدول تا ۲۱ × ۲۱ در دسترس است و تعداد جدول‌ها محدود نیست. هزینهٔ سایت از تبلیغات و خوانندگانی تأمین می‌شود که حمایت را انتخاب می‌کنند.",
@@ -58,6 +61,10 @@
     "faq2A": "برای حل کردن نه. حساب فقط برای ذخیرهٔ جدول‌ها، نگه‌داشتن تاریخچه و زنجیره، حضور در جدول رده‌بندی یا داشتن امتیاز تمرین لازم است.",
     "faq3Q": "چه چیزی محدود است؟",
     "faq3A": "فقط بارگذاری عکس، چون خواندن یک عکس هزینه دارد. هر حساب سهمیهٔ روزانهٔ کافی دارد؛ حل‌کننده، جدول‌های ترکیب و توضیحات هیچ محدودیتی ندارند.",
+    "faq4Q": "How do I use the solver, and how do Kakuro combinations work?",
+    "faq4A": "Select a black clue cell and enter its across and down totals, then fill the white cells with digits 1–9 and press Solve. The solver validates the clues first, then shows the solution and the deduction behind each placement. A run of white cells must use distinct digits that add up to its clue; the combination reference lists every valid set for runs of 2 to 9 cells and shows which digits are forced or ruled out.",
+    "faq5Q": "What is the difference between Kakuro and Sudoku?",
+    "faq5A": "Kakuro gives you arithmetic clues for each run of cells; the digits in a run must add up to the clue and cannot repeat. Sudoku gives you no sums: it asks for digits 1–9 once per row, column and box. Kakuro is usually solved by combination logic, Sudoku by positional elimination.",
     "adSupported": "رایگان و با حمایت تبلیغات — نحوهٔ کار این است."
   },
   "solver": {

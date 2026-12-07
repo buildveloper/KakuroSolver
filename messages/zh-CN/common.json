@@ -36,6 +36,7 @@
   "home": {
     "h1": "会展示解题过程的数和求解器",
     "sub": "输入网格或上传照片。几秒内即可获得答案以及背后的每一个逻辑步骤，任何设备均可使用。",
+    "solverCapability": "显示答案并解释所用的每一步。",
     "primaryCta": "打开求解器",
     "secondaryCta": "了解求解方式",
     "featuresTitle": "为想学习的人打造",
@@ -51,6 +52,8 @@
     "how3": "求解并逐步查看。每一步都会说明所用技巧及相关数字。",
     "learningTitle": "学习方法，而不只是答案",
     "learningBody": "数和讲究技巧，而非猜测。我们的指南涵盖从唯一组合到矛盾链的完整进阶路径。",
+    "introTitle": "What this Kakuro solver does",
+    "introBody": "This free Kakuro solver takes the clues you enter, or a photo of a printed grid, and returns the completed solution along with the logic behind every placement. It checks each run for impossible totals before it searches, so a typo is reported instead of guessed around. After solving, you can step through the deductions one at a time and see which combination or single forced each cell. The combination reference covers every run length from 2 to 9 cells and shows the digits that are forced or ruled out. The solver works on grids up to 21 × 21, needs no account, and runs in the browser. Photo import has a daily allowance.",
     "faqTitle": "常见问题",
     "faq1Q": "真的全部免费吗？",
     "faq1A": "是的。每次求解都会展示全部步骤，任何不超过 21 × 21 的棋盘都可使用，做题数量也没有上限。本站由广告和愿意赞助的读者支持。",
@@ -58,6 +61,10 @@
     "faq2A": "求解不需要。账号只用于保存谜题、保留历史与连续天数、参加排行榜，或保留练习评级。",
     "faq3Q": "哪些功能有限制？",
     "faq3A": "只有照片导入，因为读取照片需要花钱。每个账号都有充足的每日额度；求解器、组合表和解说完全没有限制。",
+    "faq4Q": "How do I use the solver, and how do Kakuro combinations work?",
+    "faq4A": "Select a black clue cell and enter its across and down totals, then fill the white cells with digits 1–9 and press Solve. The solver validates the clues first, then shows the solution and the deduction behind each placement. A run of white cells must use distinct digits that add up to its clue; the combination reference lists every valid set for runs of 2 to 9 cells and shows which digits are forced or ruled out.",
+    "faq5Q": "What is the difference between Kakuro and Sudoku?",
+    "faq5A": "Kakuro gives you arithmetic clues for each run of cells; the digits in a run must add up to the clue and cannot repeat. Sudoku gives you no sums: it asks for digits 1–9 once per row, column and box. Kakuro is usually solved by combination logic, Sudoku by positional elimination.",
     "adSupported": "免费并由广告支持——了解它是如何运作的。"
   },
   "solver": {

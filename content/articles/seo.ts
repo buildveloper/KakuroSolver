@@ -36,19 +36,19 @@ export const articleSeo: Record<string, ArticleSeo> = {
       "How to choose the best Kakuro book for your level: difficulty progression, full-grid solutions, cell size, page margins, and print versus digital.",
   },
   "two-cell-combinations": {
-    titleTag: "Kakuro Two-Cell Combinations: Sums 3 to 17",
+    titleTag: "Kakuro 2-Cell Combinations: Sums 3–17",
     metaDescription:
-      "Kakuro two-cell combinations for every total from 3 to 17, including the four sums that force both digits and the exclusions worth memorising.",
+      "Kakuro 2-cell combinations for every total from 3 to 17, including the four sums that force both digits and the exclusions worth memorising.",
   },
   "three-cell-combinations": {
-    titleTag: "Kakuro Three-Cell Combinations: Sums 6 to 24",
+    titleTag: "Kakuro 3-Cell Combinations: Sums 6–24",
     metaDescription:
-      "Kakuro three-cell combinations for every total from 6 to 24, with combination counts, universal digits, and the totals that decide a single cell.",
+      "Kakuro 3-cell combinations for every total from 6 to 24, with counts, forced digits, and the sums that decide a single cell.",
   },
   "four-cell-combinations": {
-    titleTag: "Kakuro Four-Cell Combinations: Sums 10 to 30",
+    titleTag: "Kakuro 4-Cell Combinations: Sums 10–30",
     metaDescription:
-      "Kakuro four-cell combinations from 10 to 30, why mid-range totals resist enumeration, and the subtraction check that replaces memorising them.",
+      "Kakuro 4-cell combinations from 10 to 30, why mid-range totals resist enumeration, and the subtraction check that replaces memorising.",
   },
   "five-cell-combinations": {
     titleTag: "Kakuro Five-Cell Combinations and How to Use Them",
@@ -91,9 +91,9 @@ export const articleSeo: Record<string, ArticleSeo> = {
       "Why some Kakuro grids are genuinely hard: low starting information, long runs, mid-range totals, and the technique depth a solve actually needs.",
   },
   "kakuro-vs-sudoku": {
-    titleTag: "Kakuro vs Sudoku: How the Constraints Differ",
+    titleTag: "Kakuro vs Sudoku: Which Is Harder?",
     metaDescription:
-      "Kakuro vs Sudoku compared: positional versus arithmetic constraints, how the difficulty curves differ, and which solving skills actually transfer.",
+      "Kakuro vs Sudoku compared: arithmetic versus positional constraints, how difficulty curves differ, and which solving skills actually transfer.",
   },
   "kakuro-vs-cross-sums": {
     titleTag: "Kakuro vs Cross Sums: Same Puzzle, Two Names",
@@ -111,9 +111,9 @@ export const articleSeo: Record<string, ArticleSeo> = {
       "Kakuro speed tips that actually work: sweep for unique totals first, scan runs rather than cells, and stop grinding regions that have stalled.",
   },
   "kakuro-beginner-mistakes": {
-    titleTag: "Seven Kakuro Mistakes Beginners Make (and Fixes)",
+    titleTag: "Kakuro Beginner Mistakes to Avoid",
     metaDescription:
-      "Seven Kakuro mistakes beginners make, from ignoring the no-repeat rule to writing candidates as facts, with a practical fix for every one.",
+      "Seven common Kakuro mistakes beginners make, from ignoring the no-repeat rule to writing candidates as facts, with a practical fix for each.",
   },
   "kakuro-practice-guide": {
     titleTag: "A Daily Kakuro Practice Plan That Works",

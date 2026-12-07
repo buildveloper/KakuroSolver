@@ -36,6 +36,7 @@
   "home": {
     "h1": "解き方を示すカックロソルバー",
     "sub": "グリッドを入力するか写真をアップロードするだけ。どの端末でも数秒で、解答とそのすべての論理ステップが手に入ります。",
+    "solverCapability": "解答と、使用したすべての手順を表示します。",
     "primaryCta": "ソルバーを開く",
     "secondaryCta": "解き方の流れを見る",
     "featuresTitle": "学びたい人のために作られています",
@@ -51,6 +52,8 @@
     "how3": "解いてステップを進めます。各ステップには使ったテクニックと関係する数字が示されます。",
     "learningTitle": "答えだけでなく、解き方を学ぶ",
     "learningBody": "カックロは当てずっぽうではなくテクニックがものを言います。ガイドでは、唯一の組み合わせから矛盾の連鎖まで、段階的に解説しています。",
+    "introTitle": "What this Kakuro solver does",
+    "introBody": "This free Kakuro solver takes the clues you enter, or a photo of a printed grid, and returns the completed solution along with the logic behind every placement. It checks each run for impossible totals before it searches, so a typo is reported instead of guessed around. After solving, you can step through the deductions one at a time and see which combination or single forced each cell. The combination reference covers every run length from 2 to 9 cells and shows the digits that are forced or ruled out. The solver works on grids up to 21 × 21, needs no account, and runs in the browser. Photo import has a daily allowance.",
     "faqTitle": "よくある質問",
     "faq1Q": "本当にすべて無料ですか？",
     "faq1A": "はい。どの解答もすべての手順を表示し、21 × 21 までのすべてのサイズが使え、解ける問題数に制限はありません。運営費は広告と、支援を選んだ読者によって賄われています。",
@@ -58,6 +61,10 @@
     "faq2A": "解くだけなら不要です。アカウントが必要なのは、問題の保存、履歴と連続記録、ランキングへの参加、練習レーティングの保持だけです。",
     "faq3Q": "制限があるのはどこですか？",
     "faq3A": "写真の読み取りだけです。写真を読むには費用がかかるためです。各アカウントには十分な1日の上限があり、ソルバー・組み合わせ表・解説には一切制限がありません。",
+    "faq4Q": "How do I use the solver, and how do Kakuro combinations work?",
+    "faq4A": "Select a black clue cell and enter its across and down totals, then fill the white cells with digits 1–9 and press Solve. The solver validates the clues first, then shows the solution and the deduction behind each placement. A run of white cells must use distinct digits that add up to its clue; the combination reference lists every valid set for runs of 2 to 9 cells and shows which digits are forced or ruled out.",
+    "faq5Q": "What is the difference between Kakuro and Sudoku?",
+    "faq5A": "Kakuro gives you arithmetic clues for each run of cells; the digits in a run must add up to the clue and cannot repeat. Sudoku gives you no sums: it asks for digits 1–9 once per row, column and box. Kakuro is usually solved by combination logic, Sudoku by positional elimination.",
     "adSupported": "無料・広告収入で運営しています。仕組みはこちら。"
   },
   "solver": {
@@ -303,8 +310,8 @@
     "combinationsItemDescription": "{length} マスの列で有効なすべての数字の組み合わせ。"
   },
   "seo": {
-    "solverTitle": "Kakuro Solver — どんなグリッドもステップごとの解説付きで解ける",
-    "solverDescription": "無料のカックロソルバー。カギを入力するか写真をアップロードすればすぐに解け、すべてのマスの論理がわかります。組み合わせ早見表付き。",
+    "solverTitle": "カックロソルバー｜無料で解ける組み合わせ表付き",
+    "solverDescription": "無料のカックロソルバー。カギを入力するか写真をアップロードすると、解答とすべての論理ステップを表示。組み合わせ表も無料です。",
     "combinationsTitle": "カックロの組み合わせ表 — 2～9マスの合計",
     "combinationsDescription": "2～9マスの列で有効なカックロの数字の組み合わせをすべて掲載。件数、除外される数字、唯一の合計の判定付き。",
     "techniquesTitle": "カックロのテクニック — ネイキッドシングルから矛盾の連鎖まで",

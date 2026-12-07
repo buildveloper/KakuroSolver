@@ -36,6 +36,7 @@
   "home": {
     "h1": "Kakuro-ratkaisija, joka näyttää ratkaisunsa",
     "sub": "Syötä ruudukko tai lataa kuva. Saat ratkaisun ja jokaisen loogisen vaiheen sen taustalla — sekunneissa, millä tahansa laitteella.",
+    "solverCapability": "Näyttää ratkaisun ja selittää jokaisen käytetyn vaiheen.",
     "primaryCta": "Avaa ratkaisija",
     "secondaryCta": "Katso, miten ratkaiseminen toimii",
     "featuresTitle": "Tehty ihmisille, jotka haluavat oppia",
@@ -51,6 +52,8 @@
     "how3": "Ratkaise ja etene vaiheittain. Jokainen vaihe nimeää tekniikan ja siihen liittyvät numerot.",
     "learningTitle": "Opi menetelmä, älä vain vastausta",
     "learningBody": "Kakuro palkitsee tekniikasta, ei arvaamisesta. Oppaamme kattavat koko polun ainutlaatuisista yhdistelmistä ristiriitaketjuihin.",
+    "introTitle": "What this Kakuro solver does",
+    "introBody": "This free Kakuro solver takes the clues you enter, or a photo of a printed grid, and returns the completed solution along with the logic behind every placement. It checks each run for impossible totals before it searches, so a typo is reported instead of guessed around. After solving, you can step through the deductions one at a time and see which combination or single forced each cell. The combination reference covers every run length from 2 to 9 cells and shows the digits that are forced or ruled out. The solver works on grids up to 21 × 21, needs no account, and runs in the browser. Photo import has a daily allowance.",
     "faqTitle": "Usein kysytyt kysymykset",
     "faq1Q": "Onko todella kaikki ilmaista?",
     "faq1A": "Kyllä. Jokainen ratkaisu näyttää kaikki vaiheensa, jokainen ruudukko 21 × 21 asti on käytettävissä, eikä tehtävien määrää ole rajattu. Sivuston kulut katetaan mainoksilla ja tukijoiksi valittavilla lukijoilla.",
@@ -58,6 +61,10 @@
     "faq2A": "Ei ratkaisemiseen. Tiliä tarvitaan vain tehtävien tallentamiseen, historian ja putken säilyttämiseen, tulostauluilla näkymiseen tai harjoitusluokituksen pitämiseen.",
     "faq3Q": "Mikä on rajattu?",
     "faq3A": "Vain kuvien tuonti, koska kuvan lukeminen maksaa. Jokaisella tilillä on runsas päiväkiintiö; ratkaisijalla, yhdistelmätaulukoilla ja selityksillä ei ole minkäänlaista rajaa.",
+    "faq4Q": "How do I use the solver, and how do Kakuro combinations work?",
+    "faq4A": "Select a black clue cell and enter its across and down totals, then fill the white cells with digits 1–9 and press Solve. The solver validates the clues first, then shows the solution and the deduction behind each placement. A run of white cells must use distinct digits that add up to its clue; the combination reference lists every valid set for runs of 2 to 9 cells and shows which digits are forced or ruled out.",
+    "faq5Q": "What is the difference between Kakuro and Sudoku?",
+    "faq5A": "Kakuro gives you arithmetic clues for each run of cells; the digits in a run must add up to the clue and cannot repeat. Sudoku gives you no sums: it asks for digits 1–9 once per row, column and box. Kakuro is usually solved by combination logic, Sudoku by positional elimination.",
     "adSupported": "Ilmainen ja mainosrahoitteinen — näin se toimii."
   },
   "solver": {

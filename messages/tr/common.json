@@ -36,6 +36,7 @@
   "home": {
     "h1": "Adımlarını gösteren Kakuro çözücü",
     "sub": "Bir ızgara girin veya fotoğraf yükleyin. Çözümü ve arkasındaki her mantık adımını saniyeler içinde, her cihazda alın.",
+    "solverCapability": "Çözümü gösterir ve kullanılan her adımı açıklar.",
     "primaryCta": "Çözücüyü aç",
     "secondaryCta": "Çözümün nasıl işlediğini görün",
     "featuresTitle": "Öğrenmek isteyenler için tasarlandı",
@@ -51,6 +52,8 @@
     "how3": "Çözün ve adım adım ilerleyin. Her adım, kullanılan tekniği ve ilgili sayıları belirtir.",
     "learningTitle": "Sadece cevabı değil, yöntemi öğrenin",
     "learningBody": "Kakuro tahmini değil, tekniği ödüllendirir. Rehberlerimiz benzersiz kombinasyonlardan çelişki zincirlerine kadar tüm basamakları kapsar.",
+    "introTitle": "What this Kakuro solver does",
+    "introBody": "This free Kakuro solver takes the clues you enter, or a photo of a printed grid, and returns the completed solution along with the logic behind every placement. It checks each run for impossible totals before it searches, so a typo is reported instead of guessed around. After solving, you can step through the deductions one at a time and see which combination or single forced each cell. The combination reference covers every run length from 2 to 9 cells and shows the digits that are forced or ruled out. The solver works on grids up to 21 × 21, needs no account, and runs in the browser. Photo import has a daily allowance.",
     "faqTitle": "Sık sorulan sorular",
     "faq1Q": "Her şey gerçekten ücretsiz mi?",
     "faq1A": "Evet. Her çözüm tüm adımlarını gösterir, 21 × 21'e kadar her boyut kullanılabilir ve bulmaca sayısında sınır yoktur. Site, reklamlar ve destek olmayı seçen okurlarla ayakta kalıyor.",
@@ -58,6 +61,10 @@
     "faq2A": "Çözmek için değil. Hesap yalnızca bulmaca kaydetmek, geçmiş ve seri tutmak, sıralamalarda görünmek veya pratik puanı tutmak için gerekir.",
     "faq3Q": "Neyin sınırı var?",
     "faq3A": "Sadece fotoğraf içe aktarma, çünkü bir fotoğrafı okumak para maliyetlidir. Her hesabın cömert bir günlük kotası vardır; çözücü, kombinasyon tabloları ve açıklamaların hiçbir sınırı yoktur.",
+    "faq4Q": "How do I use the solver, and how do Kakuro combinations work?",
+    "faq4A": "Select a black clue cell and enter its across and down totals, then fill the white cells with digits 1–9 and press Solve. The solver validates the clues first, then shows the solution and the deduction behind each placement. A run of white cells must use distinct digits that add up to its clue; the combination reference lists every valid set for runs of 2 to 9 cells and shows which digits are forced or ruled out.",
+    "faq5Q": "What is the difference between Kakuro and Sudoku?",
+    "faq5A": "Kakuro gives you arithmetic clues for each run of cells; the digits in a run must add up to the clue and cannot repeat. Sudoku gives you no sums: it asks for digits 1–9 once per row, column and box. Kakuro is usually solved by combination logic, Sudoku by positional elimination.",
     "adSupported": "Ücretsiz ve reklamla destekleniyor — nasıl çalıştığı burada."
   },
   "solver": {
