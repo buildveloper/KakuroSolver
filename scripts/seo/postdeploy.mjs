@@ -36,7 +36,10 @@ async function head(url) {
   };
 }
 
+let failures = 0;
+
 function report(label, ok, detail) {
+  if (!ok) failures++;
   console.log(`${ok ? "PASS" : "WARN"} ${label}: ${detail}`);
   return ok;
 }
@@ -112,8 +115,8 @@ async function checkSitemap() {
   return ok;
 }
 
-const hostsOk = await checkHosts();
-const sitemapOk = await checkSitemap();
+await checkHosts();
+await checkSitemap();
 
 console.log("\nNext");
 console.log("  1. Fix any WARN above before submitting URLs.");
@@ -121,4 +124,4 @@ console.log("  2. Run: npm run indexnow");
 console.log("  3. Submit the sitemap in Bing Webmaster Tools if this is a new deployment.");
 console.log("  4. Request indexing for seo/priority-urls.txt in Search Console.");
 
-if (!hostsOk || !sitemapOk) process.exitCode = 1;
+if (failures > 0) process.exitCode = 1;
