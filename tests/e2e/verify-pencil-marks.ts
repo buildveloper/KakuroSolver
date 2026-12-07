@@ -185,6 +185,43 @@ async function runViewport(
     await page.waitForTimeout(100);
     assert.ok((await struckCount()) > 0, `${label}: undo did not restore reset-all`);
 
+    // Keyboard: palette reachable with Tab, arrows move between marks, Enter
+    // toggles the focused one, and focus stays visible.
+    await panel.getByTestId("mark-mode-grid").focus();
+    let reached = false;
+    for (let press = 0; press < 10; press++) {
+      await page.keyboard.press("Tab");
+      const focused = await page.evaluate(
+        () => document.activeElement?.getAttribute("data-testid") ?? "",
+      );
+      if (focused.startsWith("mark-cell-")) {
+        reached = true;
+        break;
+      }
+    }
+    assert.ok(reached, `${label}: palette is not reachable with Tab`);
+
+    const focusedBefore = await page.evaluate(
+      () => document.activeElement?.getAttribute("data-testid") ?? "",
+    );
+    await page.keyboard.press("ArrowRight");
+    const focusedAfter = await page.evaluate(
+      () => document.activeElement?.getAttribute("data-testid") ?? "",
+    );
+    assert.notEqual(focusedAfter, focusedBefore, `${label}: arrow keys do not move between marks`);
+
+    const pressedBefore = await page.evaluate(
+      () => document.activeElement?.getAttribute("aria-pressed") ?? "",
+    );
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(100);
+    const pressedAfter = await page.evaluate(
+      () => document.activeElement?.getAttribute("aria-pressed") ?? "",
+    );
+    assert.notEqual(pressedAfter, pressedBefore, `${label}: Enter did not toggle the mark`);
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(100);
+
     // The mode choice is remembered for the session, not reset per panel.
     await panel.getByTestId("mark-mode-list").click();
     await page.keyboard.press("Escape");
@@ -210,12 +247,59 @@ async function runViewport(
   }
 }
 
+async function runRtl(browser: import("playwright").Browser) {
+  const page = await browser.newPage({ viewport: { width: 375, height: 667 } });
+  try {
+    await page.goto(`${BASE}/ar`, { waitUntil: "networkidle" });
+    await page.locator('[role="grid"]').first().waitFor();
+
+    assert.equal(
+      await page.evaluate(() => document.documentElement.dir),
+      "rtl",
+      "rtl: Arabic page did not switch direction",
+    );
+
+    // Black clue cells are divs. Labels are localised, so probe their
+    // across/down buttons until a run with marks opens.
+    const blackCells = page.locator('div[role="gridcell"]');
+    const totalCells = await blackCells.count();
+    let marked = 0;
+    for (let index = 0; index < Math.min(totalCells, 12) && marked === 0; index++) {
+      const buttons = blackCells.nth(index).locator("button");
+      const buttonCount = await buttons.count();
+      for (let button = 0; button < buttonCount && marked === 0; button++) {
+        await buttons.nth(button).click();
+        await page.waitForTimeout(80);
+        marked = await page.locator("[data-marks]").count();
+      }
+    }
+    assert.ok(marked > 0, "rtl: no clue opened with pencil marks");
+
+    const panel = panelOf(page);
+    await panel.waitFor();
+    assert.equal(
+      await page.locator("[data-marks]").first().getAttribute("dir"),
+      "ltr",
+      "rtl: the mark keypad order should stay left-to-right",
+    );
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    assert.equal(overflow, false, "rtl: document overflows horizontally");
+    console.log("PASS rtl ar 375x667: marks render and keep keypad order");
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   const browser = await chromium.launch({ channel: "chromium" });
   try {
     for (const viewport of VIEWPORTS) {
       await runViewport(browser, viewport);
     }
+    await runRtl(browser);
   } finally {
     await browser.close();
   }

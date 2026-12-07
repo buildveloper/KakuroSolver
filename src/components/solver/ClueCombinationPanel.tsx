@@ -121,7 +121,7 @@ export function ClueCombinationPanel({
             aria-pressed={markMode === mode}
             onClick={() => onMarkModeChange(mode)}
             className={[
-              "h-9 rounded-control border px-3 text-sm font-medium transition-colors",
+              "h-10 rounded-control border px-3 text-sm font-medium transition-colors",
               markMode === mode
                 ? "border-accent bg-accent-soft text-ink"
                 : "border-line bg-surface text-ink-muted hover:text-ink",
