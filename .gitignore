@@ -19,3 +19,6 @@ test-results
 .claude/
 skills-lock.json
 admin-credentials.txt
+seo/imports/
+kakurosolver.com-Coverage-*.zip
+kakurosolver.com-Performance-on-Search-*.zip
