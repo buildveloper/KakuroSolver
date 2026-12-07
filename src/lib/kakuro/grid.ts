@@ -130,6 +130,11 @@ export function runsAt(lookup: RunLookup, index: number): Run[] {
   return result;
 }
 
+/** The across and/or down runs owned by a black clue cell. */
+export function runsForClue(grid: Grid, clueIndex: number): Run[] {
+  return runsOf(grid).filter((run) => run.startIndex === clueIndex);
+}
+
 export function runLabel(run: Run, grid: Grid): string {
   const r = rowOf(grid, run.cells[0]);
   const c = colOf(grid, run.cells[0]);

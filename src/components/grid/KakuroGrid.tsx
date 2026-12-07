@@ -13,6 +13,8 @@ interface KakuroGridProps {
   onChange: (grid: Grid) => void;
   selected: number | null;
   onSelect: (index: number | null) => void;
+  selectedClue?: { cellIndex: number; direction: "across" | "down" } | null;
+  onSelectClue?: (cellIndex: number, direction: "across" | "down") => void;
   highlight?: number[];
   activeDigit?: number | null;
   readOnly?: boolean;
@@ -33,6 +35,8 @@ export function KakuroGrid({
   onChange,
   selected,
   onSelect,
+  selectedClue = null,
+  onSelectClue,
   highlight = [],
   activeDigit = null,
   readOnly = false,
@@ -109,9 +113,25 @@ export function KakuroGrid({
 
   function handleCellClick(index: number) {
     const cell = grid.cells[index];
-    onSelect(index);
     setEditing(null);
-    if (onFocusRun && cell.kind === "white") onFocusRun(index);
+
+    if (cell.kind === "black") {
+      const direction =
+        cell.across != null && cell.across > 0
+          ? "across"
+          : cell.down != null && cell.down > 0
+            ? "down"
+            : null;
+      if (direction && onSelectClue) {
+        onSelectClue(index, direction);
+        return;
+      }
+      onSelect(null);
+      return;
+    }
+
+    onSelect(index);
+    if (onFocusRun) onFocusRun(index);
   }
 
   function handleClueEdit(index: number, field: "across" | "down") {
@@ -123,12 +143,12 @@ export function KakuroGrid({
   const cellSize = step;
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex min-w-0 flex-col gap-3">
       <div
         ref={gridRef}
         role="grid"
         aria-label={labels.grid(grid.width, grid.height)}
-        className="mx-auto w-full max-w-full overflow-x-auto rounded-card border border-line bg-line p-[1px]"
+        className="mx-auto w-full min-w-0 max-w-full overflow-x-auto rounded-card border border-line bg-line p-[1px]"
         style={{ touchAction: "manipulation" }}
       >
         <div
@@ -146,6 +166,8 @@ export function KakuroGrid({
             const isInvalid = invalidSet.has(index);
 
             if (cell.kind === "black") {
+              const selectedDirection =
+                selectedClue?.cellIndex === index ? selectedClue.direction : null;
               return (
                 <BlackCell
                   key={index}
@@ -154,6 +176,8 @@ export function KakuroGrid({
                   selected={isSelected}
                   invalid={isInvalid}
                   editing={isSelected ? editing : null}
+                  selectedDirection={selectedDirection}
+                  onSelectDirection={(field) => onSelectClue?.(index, field)}
                   onEdit={(field) => handleClueEdit(index, field)}
                   onEnter={handleCellClick.bind(null, index)}
                   onChange={(patch) => setCell(index, patch)}
@@ -231,6 +255,8 @@ function BlackCell({
   selected,
   invalid,
   editing,
+  selectedDirection,
+  onSelectDirection,
   onEdit,
   onEnter,
   onChange,
@@ -243,6 +269,8 @@ function BlackCell({
   selected: boolean;
   invalid: boolean;
   editing: "across" | "down" | null;
+  selectedDirection: "across" | "down" | null;
+  onSelectDirection: (field: "across" | "down") => void;
   onEdit: (field: "across" | "down") => void;
   onEnter: () => void;
   onChange: (patch: Partial<Cell>) => void;
@@ -268,25 +296,39 @@ function BlackCell({
       <div className="absolute inset-0 flex flex-col justify-between p-[1px]">
         <button
           type="button"
-          tabIndex={-1}
+          tabIndex={0}
+          aria-pressed={selectedDirection === "across"}
           onClick={(e) => {
             e.stopPropagation();
-            onEdit("across");
+            if (selectedDirection === "across") onEdit("across");
+            else onSelectDirection("across");
           }}
-          className="flex flex-1 items-start justify-end pe-[2px] text-[10px] leading-none text-surface/95 hover:text-accent-soft"
-          aria-label={acrossLabel}
+          className={[
+            "flex flex-1 items-start justify-end rounded-[2px] pe-[2px] text-[10px] leading-none",
+            selectedDirection === "across"
+              ? "bg-accent font-semibold text-surface"
+              : "text-surface/95 hover:text-accent-soft",
+          ].join(" ")}
+          aria-label={`${acrossLabel}${hasAcross ? ` ${cell.across}` : ""}`}
         >
           {hasAcross ? cell.across : ""}
         </button>
         <button
           type="button"
-          tabIndex={-1}
+          tabIndex={0}
+          aria-pressed={selectedDirection === "down"}
           onClick={(e) => {
             e.stopPropagation();
-            onEdit("down");
+            if (selectedDirection === "down") onEdit("down");
+            else onSelectDirection("down");
           }}
-          className="flex flex-1 items-end justify-start ps-[2px] text-[10px] leading-none text-surface/95 hover:text-accent-soft"
-          aria-label={downLabel}
+          className={[
+            "flex flex-1 items-end justify-start rounded-[2px] ps-[2px] text-[10px] leading-none",
+            selectedDirection === "down"
+              ? "bg-accent font-semibold text-surface"
+              : "text-surface/95 hover:text-accent-soft",
+          ].join(" ")}
+          aria-label={`${downLabel}${hasDown ? ` ${cell.down}` : ""}`}
         >
           {hasDown ? cell.down : ""}
         </button>

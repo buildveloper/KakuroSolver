@@ -82,9 +82,21 @@ Branch: `feature/clue-combinations` (stacked on `seo/technical-audit-2026-12-07`
 
 Do not implement a new reason API now. If it is needed later, start with the small option (expose the existing localized explanation) and add a completeness test before claiming full coverage.
 
-## Bundle baseline
+## Bundle and verification
 
-- Built on the SEO branch before feature code with `npm run build`.
-- `.next/diagnostics/route-bundle-stats.json`, route `/[locale]`:
-  - `firstLoadUncompressedJsBytes`: **705,583**.
-- The after-feature measurement will be appended here and in the final summary.
+- Before feature code: `705,583` bytes first-load uncompressed JS for `/[locale]`
+  (`.next/diagnostics/route-bundle-stats.json`).
+- After the clue panel and elimination feature: `712,459` bytes.
+- Delta: **+6,876 bytes** (~6.7 KB). No new dependencies.
+- `npm run typecheck` passes.
+- `npm test` passes: 121 tests across 16 files.
+- `npm run build` passes; 1,326 static pages generate.
+- `tests/e2e/verify-clue-panel.ts` passes all checks at:
+  - 375 × 667
+  - 768 × 1024
+  - 1280 × 900
+- Checks covered: panel opens, no document-level horizontal overflow, 44×44 digit
+  targets, known-digit filtering, elimination, show-all, per-clue reset, whole-grid
+  reset, Escape, keyboard selection, click-away, and new-puzzle reset.
+- The header's desktop nav was moved to the `lg` breakpoint because the 768px header
+  overflowed before the feature; the tablet now uses the existing mobile menu.

@@ -3,16 +3,25 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMutation } from "convex/react";
 import { useTranslations } from "next-intl";
-import type { Grid, SolveResult } from "@/lib/kakuro/types";
+import type { Grid, RunDirection, SolveResult } from "@/lib/kakuro/types";
 import { solveGrid } from "@/lib/kakuro/solver";
-import { validateGrid } from "@/lib/kakuro/grid";
+import { runsForClue, validateGrid } from "@/lib/kakuro/grid";
 import { encodeGrid } from "@/lib/kakuro/encode";
+import {
+  cluesChanged,
+  resetAllEliminations,
+  resetRunEliminations,
+  runKey,
+  toggleEliminatedDigit,
+  type EliminationMap,
+} from "@/lib/kakuro/eliminations";
 import { api } from "../../../convex/_generated/api";
 import { KakuroGrid, useRunCombinationSummary } from "@/components/grid/KakuroGrid";
 import { Button } from "@/components/ui/Button";
 import { Card, EmptyState, ErrorState } from "@/components/ui/Card";
 import { StepList } from "@/components/solver/StepList";
 import { CombinationPanel } from "@/components/solver/CombinationPanel";
+import { ClueCombinationPanel } from "@/components/solver/ClueCombinationPanel";
 import { SolverToolbar } from "@/components/solver/SolverToolbar";
 import { StatsBar } from "@/components/solver/StatsBar";
 import { OcrImport } from "@/components/solver/OcrImport";
@@ -49,6 +58,11 @@ export function Solver({
 
   const [grid, setGrid] = useState<Grid>(initialGrid);
   const [selected, setSelected] = useState<number | null>(null);
+  const [selectedClue, setSelectedClue] = useState<{
+    cellIndex: number;
+    direction: RunDirection;
+  } | null>(null);
+  const [eliminations, setEliminations] = useState<EliminationMap>({});
   const [result, setResult] = useState<SolveResult | null>(null);
   const [revealed, setRevealed] = useState<Grid | null>(null);
   const [stepIndex, setStepIndex] = useState(0);
@@ -60,9 +74,13 @@ export function Solver({
   const v = useTranslations("validation");
   const [ocrOpen, setOcrOpen] = useState(false);
   const timerRef = useRef<number | null>(null);
+  const solverRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setGrid(initialGrid);
+    setSelected(null);
+    setSelectedClue(null);
+    setEliminations({});
     setResult(null);
     setRevealed(null);
     setStepIndex(0);
@@ -100,13 +118,22 @@ export function Solver({
   const validation = useMemo(() => validateGrid(grid), [grid]);
   const runSummary = useRunCombinationSummary(grid, selected);
   const activeStep = visibleSteps[stepIndex];
+  const clueRuns = useMemo(() => {
+    if (!selectedClue) return [];
+    return runsForClue(grid, selectedClue.cellIndex);
+  }, [grid, selectedClue]);
+  const selectedRun = useMemo(() => {
+    if (!selectedClue) return null;
+    return clueRuns.find((run) => run.direction === selectedClue.direction) ?? clueRuns[0] ?? null;
+  }, [clueRuns, selectedClue]);
 
   const highlight = useMemo(() => {
+    if (selectedRun) return [selectedRun.startIndex, ...selectedRun.cells];
     const set = new Set<number>();
     if (activeStep?.cell != null) set.add(activeStep.cell);
     if (activeStep?.run) for (const idx of activeStep.run.cells) set.add(idx);
     return [...set];
-  }, [activeStep]);
+  }, [selectedRun, activeStep]);
 
   const invalidCells = useMemo(
     () =>
@@ -116,7 +143,57 @@ export function Solver({
     [validation],
   );
 
+  const handleSelectCell = useCallback(
+    (index: number | null) => {
+      // Keep the clue panel open while the visitor enters a digit in its run;
+      // selecting anything outside the run still clears the clue.
+      if (index != null && selectedClue && selectedRun?.cells.includes(index)) {
+        setSelected(index);
+        return;
+      }
+      setSelected(index);
+      setSelectedClue(null);
+    },
+    [selectedClue, selectedRun],
+  );
+
+  const handleSelectClue = useCallback((cellIndex: number, direction: RunDirection) => {
+    setSelected(cellIndex);
+    setSelectedClue({ cellIndex, direction });
+  }, []);
+
+  const handleGridChange = useCallback(
+    (next: Grid) => {
+      if (cluesChanged(grid, next)) {
+        setEliminations({});
+        setSelectedClue(null);
+      }
+      setGrid(next);
+      setResult(null);
+      setStepIndex(0);
+    },
+    [grid],
+  );
+
+  useEffect(() => {
+    if (!selectedClue) return;
+
+    function onPointerDown(event: PointerEvent) {
+      const target = event.target as Node;
+      if (solverRef.current && !solverRef.current.contains(target)) {
+        setSelectedClue(null);
+        setSelected(null);
+      }
+    }
+
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [selectedClue]);
+
   const handleSolve = useCallback(() => {
+    setSelectedClue(null);
+    setSelected(null);
+
     if (!validation.ok) {
       setResult({
         status: "invalid",
@@ -227,6 +304,8 @@ export function Solver({
       setRevealed(null);
       setStepIndex(0);
       setSelected(null);
+      setSelectedClue(null);
+      setEliminations({});
       setNotice(t("ocrReview"));
     },
     [t],
@@ -239,31 +318,29 @@ export function Solver({
         onClose={() => setOcrOpen(false)}
         onApply={handleOcrApply}
       />
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
-      <div className="flex flex-col gap-4">
+    <div ref={solverRef} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
+      <div className="flex min-w-0 flex-col gap-4">
         <SolverToolbar
           grid={grid}
           onChange={(next) => {
-            setGrid(next);
-            setResult(null);
             setRevealed(null);
-            setStepIndex(0);
+            handleGridChange(next);
           }}
           onUpload={() => setOcrOpen(true)}
           maxSize={maxSize}
         />
 
-        <Card className="p-3 sm:p-4">
+        <Card className="min-w-0 p-3 sm:p-4">
           <KakuroGrid
             grid={displayGrid}
             onChange={(next) => {
               if (revealed) return;
-              setGrid(next);
-              setResult(null);
-              setStepIndex(0);
+              handleGridChange(next);
             }}
             selected={selected}
-            onSelect={setSelected}
+            onSelect={handleSelectCell}
+            selectedClue={selectedClue}
+            onSelectClue={handleSelectClue}
             highlight={highlight}
             invalidCells={invalidCells}
             labels={{
@@ -276,6 +353,31 @@ export function Solver({
             }}
           />
         </Card>
+
+        {selectedClue && selectedRun && (
+          <ClueCombinationPanel
+            grid={grid}
+            run={selectedRun}
+            runs={clueRuns}
+            onSelectDirection={(direction) =>
+              handleSelectClue(selectedClue.cellIndex, direction)
+            }
+            eliminations={eliminations}
+            onToggleDigit={(digit) =>
+              setEliminations((map) =>
+                toggleEliminatedDigit(map, runKey(selectedRun), digit),
+              )
+            }
+            onResetRun={() =>
+              setEliminations((map) => resetRunEliminations(map, runKey(selectedRun)))
+            }
+            onResetAll={() => setEliminations(resetAllEliminations())}
+            onClose={() => {
+              setSelectedClue(null);
+              setSelected(null);
+            }}
+          />
+        )}
 
         <div className="flex flex-wrap items-center gap-2">
           <Button size="lg" onClick={handleSolve} disabled={busy || grid.cells.every((c) => c.kind === "black")}>
@@ -322,7 +424,7 @@ export function Solver({
         )}
       </div>
 
-      <div className="flex flex-col gap-4">
+      <div className="flex min-w-0 flex-col gap-4">
         <Card className="p-4">
           <StatsBar
             elapsed={elapsed}
@@ -332,7 +434,7 @@ export function Solver({
           />
         </Card>
 
-        {selected != null && runSummary && (
+        {selectedClue == null && selected != null && runSummary && (
           <CombinationPanel across={runSummary.across} down={runSummary.down} />
         )}
 
