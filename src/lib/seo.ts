@@ -31,17 +31,22 @@ export function hreflangOf(locale: string): string {
  * Next.js *replaces* the `alternates` object rather than deep-merging it, so a
  * page that sets only `canonical` silently drops the layout's `languages`.
  * Every page must therefore build both here.
+ *
+ * `available` narrows the cluster to locales that actually serve this content.
+ * Articles pass their real translation set, because an untranslated article is
+ * English prose under a foreign URL and is served noindex — advertising it as
+ * an alternate would point crawlers at a page that refuses indexing.
  */
-export function alternatesFor(path: string, locale: string) {
+export function alternatesFor(path: string, locale: string, available?: readonly string[]) {
   const cleanPath = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
+  const pathFor = (code: string) =>
+    code === "en" ? cleanPath || "/" : `/${code}${cleanPath}`;
 
   return {
-    canonical: locale === "en" ? cleanPath || "/" : `/${locale}${cleanPath}`,
-    languages: Object.fromEntries(
-      locales.map((code) => [
-        hreflangOf(code),
-        code === "en" ? cleanPath || "/" : `/${code}${cleanPath}`,
-      ]),
-    ),
+    canonical: pathFor(locale),
+    languages: {
+      ...Object.fromEntries((available ?? locales).map((code) => [hreflangOf(code), pathFor(code)])),
+      "x-default": cleanPath || "/",
+    },
   };
 }

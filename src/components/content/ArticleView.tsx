@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getRelated, getPillarFor, CLUSTER_KEYS } from "@content/articles";
-import { getLocalizedArticle, getLocalizedArticles, isArticleTranslated } from "@/lib/articles-i18n";
+import { getLocalizedArticle, getLocalizedArticles, translatedLocalesFor } from "@/lib/articles-i18n";
 import { Markdown } from "@/components/content/Markdown";
 import { JsonLd } from "@/components/content/JsonLd";
 import { ArticleFooter } from "@/components/content/ArticleFooter";
@@ -14,14 +14,16 @@ export async function articleMetadata(slug: string, locale: string) {
 
   // An untranslated article is byte-identical to its English original. Serving
   // it indexable at /ja/learn/... is duplicate content, so it stays reachable
-  // but out of the index until a translation exists.
-  const translated = await isArticleTranslated(slug, locale);
+  // but out of the index until a translation exists. The same set of locales
+  // feeds hreflang: advertising a noindex URL as an alternate is contradictory.
+  const available = await translatedLocalesFor(slug);
+  const translated = locale === "en" || available.includes(locale);
 
   return {
     title: article.titleTag,
     description: article.metaDescription,
     keywords: [article.primaryKeyword, ...article.secondary],
-    alternates: alternatesFor(`/learn/${slug}`, locale),
+    alternates: alternatesFor(`/learn/${slug}`, locale, available),
     ...(translated ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       type: "article" as const,

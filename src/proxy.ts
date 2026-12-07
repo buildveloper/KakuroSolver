@@ -5,6 +5,15 @@ import { COUNTRY_LOCALE, BOT_USER_AGENT } from "./lib/geo";
 
 const intlMiddleware = createMiddleware(routing);
 
+/**
+ * Crawlers get a variant with language detection off. With
+ * `localePrefix: "as-needed"` English already lives at the unprefixed URL, so
+ * this renders "/" with a 200 instead of 307-ing to whichever locale the
+ * request's Accept-Language happens to name. A redirect on the canonical root
+ * is what Search Console reports as "Page with redirect".
+ */
+const crawlMiddleware = createMiddleware({ ...routing, localeDetection: false });
+
 /** Written by LanguageSwitcher. Absent until the visitor makes a choice. */
 export const LOCALE_COOKIE = "KKS_LOCALE";
 
@@ -36,12 +45,19 @@ export default function proxy(request: NextRequest) {
 
   if (hasLocalePrefix(pathname)) return intlMiddleware(request);
 
+  // Checked before the locale cookie: a crawler that happens to carry
+  // KKS_LOCALE would otherwise be 307'd to that language, and the canonical
+  // root must stay a 200 for crawlers.
+  if (BOT_USER_AGENT.test(request.headers.get("user-agent") ?? "")) {
+    const res = crawlMiddleware(request);
+    // Bots resolve to English while humans on the same URL resolve to their
+    // language, so the response must not be shared through a cache.
+    res.headers.set("Cache-Control", "private, no-store");
+    return res;
+  }
+
   const chosen = request.cookies.get(LOCALE_COOKIE)?.value;
   if (isLocale(chosen)) return intlMiddleware(request);
-
-  if (BOT_USER_AGENT.test(request.headers.get("user-agent") ?? "")) {
-    return intlMiddleware(request);
-  }
 
   // Dev override: /?__geo=JP exercises the production path locally, where the
   // country header does not exist.

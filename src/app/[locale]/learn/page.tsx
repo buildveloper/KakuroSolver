@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import Link from "next/link";
 import { articlesByCluster, CLUSTER_KEYS } from "@content/articles";
-import { getLocalizedArticles } from "@/lib/articles-i18n";
-import { alternatesFor } from "@/lib/seo";
+import { getLocalizedArticles, isArticleTranslated } from "@/lib/articles-i18n";
+import { alternatesFor, localizedPath } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({
@@ -41,6 +41,18 @@ export default async function LearnIndex({
     ]),
   );
 
+  // An untranslated article is served noindex at this locale, so linking to it
+  // here would build a crawl path into an excluded page. Those links point at
+  // the English URL instead, which serves the same prose and is indexable.
+  const untranslated = new Set<string>();
+  if (locale !== "en") {
+    await Promise.all(
+      localized.map(async (article) => {
+        if (!(await isArticleTranslated(article.slug, locale))) untranslated.add(article.slug);
+      }),
+    );
+  }
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
       <header className="mb-12 max-w-[46rem]">
@@ -60,7 +72,10 @@ export default async function LearnIndex({
               {list.map((article) => (
                 <li key={article.slug}>
                   <Link
-                    href={`/learn/${article.slug}`}
+                    href={localizedPath(
+                      `/learn/${article.slug}`,
+                      untranslated.has(article.slug) ? "en" : locale,
+                    )}
                     className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
                   >
                     <div>

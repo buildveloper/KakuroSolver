@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { allArticles } from "@content/articles";
+import { translatedLocalesFor } from "@/lib/articles-i18n";
 import { siteUrl, hreflangOf } from "@/lib/seo";
 
 const STATIC_PATHS = [
@@ -27,7 +28,7 @@ const STATIC_PATHS = [
  */
 const COMBINATION_LENGTHS = [2, 3, 4, 5, 6, 7, 8, 9];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
   const entries: MetadataRoute.Sitemap = [];
 
@@ -36,9 +37,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return `${base}/${locale}${path}`;
   };
 
-  const alternatesFor = (path: string) => ({
+  const alternatesFor = (path: string, available: readonly string[] = routing.locales) => ({
     languages: Object.fromEntries(
-      routing.locales.map((locale) => [hreflangOf(locale), localizedUrl(path, locale)]),
+      available.map((locale) => [hreflangOf(locale), localizedUrl(path, locale)]),
     ),
   });
 
@@ -67,15 +68,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
+  /**
+   * Articles exist per locale only when a translation has been generated.
+   * Everywhere else the page renders the English prose and sends
+   * `noindex`, so submitting it here would spend crawl budget on a URL that
+   * refuses indexing — the exact cause of Search Console's
+   * "Excluded by noindex" report.
+   */
   for (const article of allArticles) {
     const path = `/learn/${article.slug}`;
-    for (const locale of routing.locales) {
+    const available = await translatedLocalesFor(article.slug);
+
+    for (const locale of available) {
       entries.push({
         url: localizedUrl(path, locale),
         lastModified: new Date(),
         changeFrequency: "monthly",
         priority: article.pillarSlug ? 0.7 : 0.65,
-        alternates: alternatesFor(path),
+        alternates: alternatesFor(path, available),
       });
     }
   }

@@ -112,3 +112,21 @@ export async function isArticleTranslated(slug: string, locale: string): Promise
   const file = await loadLocale(locale);
   return hasTranslation(file[slug]);
 }
+
+/**
+ * Locales that serve real translated prose for this slug, English first.
+ *
+ * The sitemap and hreflang must only advertise these: every other locale
+ * renders the English article and is marked noindex, so listing it would ask
+ * Google to crawl a URL that immediately says "do not index me".
+ *
+ * `loadLocale` memoises per locale, so checking 30 slugs reads 23 files once.
+ */
+export async function translatedLocalesFor(slug: string): Promise<string[]> {
+  const available = ["en"];
+  for (const locale of Object.keys(LOADERS)) {
+    const file = await loadLocale(locale);
+    if (hasTranslation(file[slug])) available.push(locale);
+  }
+  return available;
+}

@@ -66,6 +66,7 @@ function loadSiteConfig() {
 
   const locales = readLocales();
   const slugs = readArticleSlugs();
+  const translated = readTranslatedLocales();
 
   const localized = (path, locale) =>
     locale === "en" ? `${base}${path}` : `${base}/${locale}${path}`;
@@ -77,7 +78,11 @@ function loadSiteConfig() {
       for (const locale of locales) urls.push(localized(path, locale));
     }
     for (const slug of slugs) {
-      for (const locale of locales) urls.push(localized(`/learn/${slug}`, locale));
+      // Only locales that actually serve a translation. The rest render the
+      // English article under a noindex tag, and IndexNow drops those anyway.
+      for (const locale of ["en", ...(translated[slug] ?? [])]) {
+        urls.push(localized(`/learn/${slug}`, locale));
+      }
     }
     for (const length of COMBINATION_LENGTHS) {
       for (const locale of locales) urls.push(localized(`/kakuro-combinations/${length}`, locale));
@@ -100,6 +105,28 @@ function readLocales() {
 function readArticleSlugs() {
   const source = readFileSync(join(root, "content", "articles", "meta.ts"), "utf8");
   return [...source.matchAll(/^\s{4}slug:\s*"([^"]+)",/gm)].map((match) => match[1]);
+}
+
+/**
+ * slug → locales with real translated prose, read straight from the generated
+ * JSON. Mirrors `translatedLocalesFor()` in src/lib/articles-i18n.ts but without
+ * the app's module graph, which bare Node cannot resolve.
+ */
+function readTranslatedLocales() {
+  const dir = join(root, "content", "articles", "i18n");
+  const bySlug = {};
+  for (const locale of readLocales()) {
+    let file;
+    try {
+      file = JSON.parse(readFileSync(join(dir, `${locale}.json`), "utf8"));
+    } catch {
+      continue;
+    }
+    for (const [slug, translation] of Object.entries(file)) {
+      if (String(translation?.body ?? "").trim()) (bySlug[slug] ??= []).push(locale);
+    }
+  }
+  return bySlug;
 }
 
 const KEY_FILE = `${SITE_URL}/${KEY}.txt`;
