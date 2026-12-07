@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AuthForm } from "@/components/auth/AuthForm";
+import { canonicalOnly } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({
@@ -10,7 +11,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "auth" });
-  return { title: t("signUpTitle"), robots: { index: false, follow: false } };
+  return {
+    title: t("signUpTitle"),
+    robots: { index: false, follow: false },
+    alternates: canonicalOnly("/signup", locale),
+  };
 }
 
 export default async function SignupPage({

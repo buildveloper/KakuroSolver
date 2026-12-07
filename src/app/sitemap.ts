@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { allArticles } from "@content/articles";
 import { translatedLocalesFor } from "@/lib/articles-i18n";
-import { siteUrl, hreflangOf } from "@/lib/seo";
+import { siteUrl, hreflangOf, canonicalArticlePath } from "@/lib/seo";
 
 const STATIC_PATHS = [
   { path: "", priority: 1, changeFrequency: "daily" as const },
@@ -38,9 +38,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   };
 
   const alternatesFor = (path: string, available: readonly string[] = routing.locales) => ({
-    languages: Object.fromEntries(
-      available.map((locale) => [hreflangOf(locale), localizedUrl(path, locale)]),
-    ),
+    languages: {
+      ...Object.fromEntries(
+        available.map((locale) => [hreflangOf(locale), localizedUrl(path, locale)]),
+      ),
+      "x-default": localizedUrl(path, routing.defaultLocale),
+    },
   });
 
   for (const entry of STATIC_PATHS) {
@@ -76,6 +79,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    * "Excluded by noindex" report.
    */
   for (const article of allArticles) {
+    // These three articles have a canonical top-level URL already listed in
+    // STATIC_PATHS. Listing the /learn copy as well would add a duplicate.
+    if (canonicalArticlePath[article.slug]) continue;
+
     const path = `/learn/${article.slug}`;
     const available = await translatedLocalesFor(article.slug);
 

@@ -39,8 +39,17 @@ export default function proxy(request: NextRequest) {
   if (legacy) {
     const [, prefix, page] = legacy;
     const keep = prefix && isLocale(prefix) && prefix !== defaultLocale ? `/${prefix}` : "";
-    const target = page === "pricing" ? `${keep}/` : `${keep}/terms`;
+    const target = page === "pricing" ? keep || "/" : `${keep}/terms`;
     return NextResponse.redirect(new URL(target, request.url), 301);
+  }
+
+  // English lives at the unprefixed URL. next-intl would 307 /en to /, which
+  // is temporary and can leave a redirect chain after the host's trailing-slash
+  // normalisation. Make it a single permanent redirect.
+  if (pathname === "/en" || pathname.startsWith("/en/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname === "/en" ? "/" : pathname.slice(3) || "/";
+    return NextResponse.redirect(url, 301);
   }
 
   if (hasLocalePrefix(pathname)) return intlMiddleware(request);

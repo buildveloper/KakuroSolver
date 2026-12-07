@@ -6,7 +6,7 @@ import { Markdown } from "@/components/content/Markdown";
 import { JsonLd } from "@/components/content/JsonLd";
 import { ArticleFooter } from "@/components/content/ArticleFooter";
 import { AdSlot } from "@/components/monetization/AdSlot";
-import { absoluteUrl, siteUrl, alternatesFor } from "@/lib/seo";
+import { absoluteUrl, siteUrl, alternatesFor, canonicalArticlePath } from "@/lib/seo";
 
 export async function articleMetadata(slug: string, locale: string) {
   const article = await getLocalizedArticle(slug, locale);
@@ -18,18 +18,19 @@ export async function articleMetadata(slug: string, locale: string) {
   // feeds hreflang: advertising a noindex URL as an alternate is contradictory.
   const available = await translatedLocalesFor(slug);
   const translated = locale === "en" || available.includes(locale);
+  const path = canonicalArticlePath[slug] ?? `/learn/${slug}`;
 
   return {
     title: article.titleTag,
     description: article.metaDescription,
     keywords: [article.primaryKeyword, ...article.secondary],
-    alternates: alternatesFor(`/learn/${slug}`, locale, available),
+    alternates: alternatesFor(path, locale, available),
     ...(translated ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       type: "article" as const,
       title: article.titleTag,
       description: article.metaDescription,
-      url: absoluteUrl(`/learn/${slug}`, locale),
+      url: absoluteUrl(path, locale),
     },
   };
 }
@@ -54,6 +55,7 @@ export async function ArticleView({
   const localized = await getLocalizedArticles(locale);
   const titleOf = (target: string) => localized.find((item) => item.slug === target)?.title ?? "";
   const clusterLabel = t(CLUSTER_KEYS[article.cluster] ?? "clusterFundamentals");
+  const path = canonicalArticlePath[slug] ?? `/learn/${slug}`;
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -61,7 +63,7 @@ export async function ArticleView({
     headline: article.title,
     description: article.metaDescription,
     inLanguage: locale,
-    mainEntityOfPage: absoluteUrl(`/learn/${slug}`, locale),
+    mainEntityOfPage: absoluteUrl(path, locale),
     author: { "@type": "Organization", name: site("name") },
     publisher: { "@type": "Organization", name: site("name"), url: siteUrl() },
     keywords: [article.primaryKeyword, ...article.secondary].join(", "),
@@ -153,7 +155,10 @@ export async function ArticleView({
             {pillar && (
               <>
                 {" · "}
-                <Link href={`/learn/${pillar.slug}`} className="text-accent hover:underline">
+                <Link
+                  href={canonicalArticlePath[pillar.slug] ?? `/learn/${pillar.slug}`}
+                  className="text-accent hover:underline"
+                >
                   {t("partOf", { title: titleOf(pillar.slug) || pillar.title })}
                 </Link>
               </>
@@ -210,7 +215,7 @@ export async function ArticleView({
           ctaButton={t("ctaButton")}
           relatedTitle={t("related")}
           related={related.map((item) => ({
-            slug: item.slug,
+            href: canonicalArticlePath[item.slug] ?? `/learn/${item.slug}`,
             title: titleOf(item.slug) || item.title,
           }))}
         />

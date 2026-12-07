@@ -15,7 +15,7 @@ export function ArticleFooter({
   ctaBody: string;
   ctaButton: string;
   relatedTitle: string;
-  related: { slug: string; title: string }[];
+  related: { href: string; title: string }[];
 }) {
   return (
     <>
@@ -34,9 +34,9 @@ export function ArticleFooter({
           </h2>
           <ul className="flex flex-col gap-2">
             {related.map((item) => (
-              <li key={item.slug}>
+              <li key={item.href}>
                 <Link
-                  href={`/learn/${item.slug}`}
+                  href={item.href}
                   className="text-[0.9375rem] text-ink-muted underline-offset-2 hover:text-ink hover:underline"
                 >
                   {item.title}

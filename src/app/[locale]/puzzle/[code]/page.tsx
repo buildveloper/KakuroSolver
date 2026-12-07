@@ -3,16 +3,21 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PuzzleFromLink } from "@/components/solver/PuzzleFromLink";
 import { decodeGrid } from "@/lib/kakuro/encode";
+import { canonicalOnly } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: string }>;
+  params: Promise<{ locale: string; code: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
+  const { locale, code } = await params;
   const t = await getTranslations({ locale, namespace: "puzzle" });
-  return { title: t("title"), robots: { index: false, follow: true } };
+  return {
+    title: t("title"),
+    robots: { index: false, follow: true },
+    alternates: canonicalOnly(`/puzzle/${code}`, locale),
+  };
 }
 
 export default async function SharedPuzzlePage({

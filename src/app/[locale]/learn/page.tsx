@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import Link from "next/link";
 import { articlesByCluster, CLUSTER_KEYS } from "@content/articles";
 import { getLocalizedArticles, isArticleTranslated } from "@/lib/articles-i18n";
-import { alternatesFor, localizedPath } from "@/lib/seo";
+import { alternatesFor, canonicalArticlePath, localizedPath } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({
@@ -73,7 +73,7 @@ export default async function LearnIndex({
                 <li key={article.slug}>
                   <Link
                     href={localizedPath(
-                      `/learn/${article.slug}`,
+                      canonicalArticlePath[article.slug] ?? `/learn/${article.slug}`,
                       untranslated.has(article.slug) ? "en" : locale,
                     )}
                     className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"

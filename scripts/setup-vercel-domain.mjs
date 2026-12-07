@@ -69,8 +69,9 @@ async function addDomain(domain, redirect) {
   }
 }
 
-await addDomain(DOMAIN);
-await addDomain(WWW, `${DOMAIN}`);
+// Canonical host is www. The apex must redirect to www, not the reverse.
+await addDomain(WWW);
+await addDomain(DOMAIN, WWW);
 
 // Report the DNS records Vercel wants.
 try {

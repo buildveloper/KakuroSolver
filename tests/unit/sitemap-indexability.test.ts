@@ -40,9 +40,10 @@ describe("hreflang", () => {
     expect(seo).toContain('"x-default"');
   });
 
-  it("passes the translation set from article metadata", () => {
+  it("passes the translation set and the canonical path from article metadata", () => {
     const view = read("src", "components", "content", "ArticleView.tsx");
-    expect(view).toMatch(/alternatesFor\(`\/learn\/\$\{slug\}`, locale, available\)/);
+    expect(view).toContain("const path = canonicalArticlePath[slug] ?? `/learn/${slug}`;");
+    expect(view).toMatch(/alternatesFor\(path, locale, available\)/);
   });
 });
 

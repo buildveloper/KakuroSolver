@@ -17,6 +17,22 @@ export function localizedPath(path: string, locale: string): string {
   return `/${locale}${path === "/" ? "" : path}`;
 }
 
+/** Canonical for a noindex utility page: self-referencing, no language cluster. */
+export function canonicalOnly(path: string, locale: string) {
+  return { canonical: localizedPath(path, locale) };
+}
+
+/**
+ * Pillar articles are rendered at both /learn/<slug> and a top-level URL.
+ * The top-level URL is the canonical one; the /learn copy stays reachable so
+ * existing links keep working.
+ */
+export const canonicalArticlePath: Record<string, string> = {
+  "kakuro-combinations": "/kakuro-combinations",
+  "how-to-solve-kakuro": "/how-to-solve-kakuro",
+  "kakuro-techniques": "/kakuro-techniques",
+};
+
 export const hreflangMap: Record<string, string> = {
   "zh-CN": "zh-Hans",
 };
@@ -37,7 +53,11 @@ export function hreflangOf(locale: string): string {
  * English prose under a foreign URL and is served noindex — advertising it as
  * an alternate would point crawlers at a page that refuses indexing.
  */
-export function alternatesFor(path: string, locale: string, available?: readonly string[]) {
+export function alternatesFor(
+  path: string,
+  locale: string,
+  available?: readonly string[],
+): { canonical: string; languages: Record<string, string> } {
   const cleanPath = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
   const pathFor = (code: string) =>
     code === "en" ? cleanPath || "/" : `/${code}${cleanPath}`;

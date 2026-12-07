@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
+import { canonicalOnly } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
   return {
     title: "Revenue proof",
     robots: { index: false, follow: false },
+    alternates: canonicalOnly("/admin", locale),
   };
 }
 

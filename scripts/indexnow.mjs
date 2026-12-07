@@ -64,6 +64,13 @@ function loadSiteConfig() {
   // Routes that are noindex or disallowed in robots.ts.
   const EXCLUDED = ["/stats", "/login", "/signup", "/puzzle"];
 
+  // These articles canonicalise to a top-level URL already in STATIC_PATHS.
+  const CANONICAL_ARTICLE_SLUGS = new Set([
+    "kakuro-combinations",
+    "how-to-solve-kakuro",
+    "kakuro-techniques",
+  ]);
+
   const locales = readLocales();
   const slugs = readArticleSlugs();
   const translated = readTranslatedLocales();
@@ -78,6 +85,8 @@ function loadSiteConfig() {
       for (const locale of locales) urls.push(localized(path, locale));
     }
     for (const slug of slugs) {
+      if (CANONICAL_ARTICLE_SLUGS.has(slug)) continue;
+
       // Only locales that actually serve a translation. The rest render the
       // English article under a noindex tag, and IndexNow drops those anyway.
       for (const locale of ["en", ...(translated[slug] ?? [])]) {
