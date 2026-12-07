@@ -36,7 +36,7 @@ export function SiteHeader({ locale }: { locale: string }) {
           <span className="text-sm font-medium text-ink-muted">solver</span>
         </Link>
 
-        <nav aria-label={t("mainLabel")} className="hidden items-center gap-1 md:flex">
+        <nav aria-label={t("mainLabel")} className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.href}
@@ -57,14 +57,14 @@ export function SiteHeader({ locale }: { locale: string }) {
           <LanguageSwitcher currentLocale={locale} />
           <Link
             href="/sponsor"
-            className="hidden rounded-control px-3 py-2 text-sm text-ink-muted transition-colors hover:text-ink sm:block"
+            className="hidden rounded-control px-3 py-2 text-sm text-ink-muted transition-colors hover:text-ink lg:block"
           >
             {t("sponsor")}
           </Link>
           <UserMenu />
           <button
             type="button"
-            className="rounded-control border border-line p-2 md:hidden"
+            className="rounded-control border border-line p-2 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? t("closeMenu") : t("openMenu")}
@@ -85,7 +85,7 @@ export function SiteHeader({ locale }: { locale: string }) {
         <nav
           id="mobile-nav"
           aria-label={t("mobileLabel")}
-          className="border-t border-line bg-surface px-4 py-3 md:hidden"
+          className="border-t border-line bg-surface px-4 py-3 lg:hidden"
         >
           {NAV_ITEMS.map((item) => (
             <Link
