@@ -576,6 +576,16 @@
     "setsHeading": "Os conjuntos de dígitos",
     "howHeading": "Como usar isto",
     "howBody": "Uma sequência de {length} células deve usar dígitos distintos de 1 a 9 que somem {sum}. Risque qualquer dígito que não apareça em nenhum dos conjuntos acima — ele nunca poderá ser colocado nesta sequência. Qualquer dígito que apareça em todos os conjuntos deve ser colocado.",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Somas próximas",
     "allSums": "Todas as somas para {length} células"
   }

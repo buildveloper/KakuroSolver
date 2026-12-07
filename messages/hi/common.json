@@ -576,6 +576,16 @@
     "setsHeading": "अंक-समूह",
     "howHeading": "इसका उपयोग कैसे करें",
     "howBody": "{length} खानों की शृंखला में 1–9 के अलग-अलग अंक होने चाहिए जिनका योग {sum} हो। ऊपर के किसी भी समूह में न दिखने वाला अंक काट दें — वह इस शृंखला में कभी नहीं आ सकता। हर समूह में दिखने वाला अंक अवश्य रखा जाएगा।",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "निकटवर्ती योग",
     "allSums": "{length} खानों के सभी योग"
   }

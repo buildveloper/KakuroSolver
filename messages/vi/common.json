@@ -576,6 +576,16 @@
     "setsHeading": "Các tập chữ số",
     "howHeading": "Cách dùng",
     "howBody": "Dãy {length} ô phải dùng các chữ số 1–9 khác nhau có tổng bằng {sum}. Gạch bỏ mọi chữ số không xuất hiện trong bất kỳ tập nào ở trên — nó không bao giờ có thể nằm trong dãy này. Mọi chữ số xuất hiện trong tất cả các tập đều phải được đặt.",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Tổng lân cận",
     "allSums": "Mọi tổng cho {length} ô"
   }

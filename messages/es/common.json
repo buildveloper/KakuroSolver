@@ -576,6 +576,16 @@
     "setsHeading": "Los conjuntos de dígitos",
     "howHeading": "Cómo usar esto",
     "howBody": "Una serie de {length} celdas debe usar dígitos distintos del 1 al 9 que sumen {sum}. Tacha cualquier dígito que no aparezca en ninguno de los conjuntos anteriores: nunca podrá colocarse en esta serie. Cualquier dígito que aparezca en todos los conjuntos debe colocarse.",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Sumas cercanas",
     "allSums": "Todas las sumas para {length} celdas"
   }

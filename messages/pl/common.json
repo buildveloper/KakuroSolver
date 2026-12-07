@@ -576,6 +576,16 @@
     "setsHeading": "Zestawy cyfr",
     "howHeading": "Jak z tego korzystać",
     "howBody": "Ciąg {length} kratek musi używać różnych cyfr od 1 do 9, dających sumę {sum}. Skreśl każdą cyfrę, której nie ma w żadnym z powyższych zestawów — nigdy nie trafi do tego ciągu. Każda cyfra występująca w każdym zestawie musi zostać wpisana.",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Sąsiednie sumy",
     "allSums": "Wszystkie sumy dla {length} kratek"
   }

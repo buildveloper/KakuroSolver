@@ -576,6 +576,16 @@
     "setsHeading": "مجموعه‌های رقم",
     "howHeading": "چگونه از این استفاده کنیم",
     "howBody": "رشته‌ای از {length} خانه باید از رقم‌های متمایز ۱ تا ۹ استفاده کند که مجموعشان {sum} شود. هر رقمی که در هیچ‌یک از مجموعه‌های بالا نیست را خط بزنید — هرگز نمی‌تواند در این رشته قرار گیرد. هر رقمی که در همهٔ مجموعه‌ها هست باید قرار گیرد.",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "مجموع‌های نزدیک",
     "allSums": "همهٔ مجموع‌ها برای {length} خانه"
   }

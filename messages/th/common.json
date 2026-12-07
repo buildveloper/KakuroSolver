@@ -576,6 +576,16 @@
     "setsHeading": "ชุดตัวเลข",
     "howHeading": "วิธีใช้หน้านี้",
     "howBody": "ชุด {length} ช่องต้องใช้ตัวเลข 1–9 ที่ไม่ซ้ำกันและรวมได้ {sum} ขีดฆ่าตัวเลขที่ไม่อยู่ในชุดใดด้านบนเลย — จะใส่ในชุดนี้ไม่ได้เด็ดขาด ตัวเลขที่อยู่ในทุกชุดต้องถูกใส่",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "ผลรวมใกล้เคียง",
     "allSums": "ผลรวมทั้งหมดสำหรับ {length} ช่อง"
   }

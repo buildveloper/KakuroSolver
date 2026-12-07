@@ -576,6 +576,16 @@
     "setsHeading": "숫자 조합",
     "howHeading": "활용 방법",
     "howBody": "{length}칸 줄에는 합이 {sum}이 되는 서로 다른 1~9 숫자를 씁니다. 위 조합 중 어디에도 없는 숫자는 지우세요 — 이 줄에는 절대 들어갈 수 없습니다. 모든 조합에 있는 숫자는 반드시 들어갑니다.",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "가까운 합계",
     "allSums": "{length}칸의 모든 합계"
   }

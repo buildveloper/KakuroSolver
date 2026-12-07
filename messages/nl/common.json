@@ -576,6 +576,16 @@
     "setsHeading": "De cijfercombinaties",
     "howHeading": "Zo gebruik je dit",
     "howBody": "Een reeks van {length} cellen moet verschillende cijfers 1–9 gebruiken die samen {sum} zijn. Streep elk cijfer weg dat in geen van de bovenstaande combinaties voorkomt — het kan nooit in deze reeks staan. Elk cijfer dat in alle combinaties voorkomt moet geplaatst worden.",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Nabije sommen",
     "allSums": "Alle sommen voor {length} cellen"
   }

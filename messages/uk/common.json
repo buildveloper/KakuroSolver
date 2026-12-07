@@ -576,6 +576,16 @@
     "setsHeading": "Набори цифр",
     "howHeading": "Як це використовувати",
     "howBody": "Серія з {length} клітинок має використовувати різні цифри від 1 до 9, що дають у сумі {sum}. Викресліть будь-яку цифру, якої немає в жодному наборі вище, — її не можна поставити в цій серії. Будь-яку цифру, що є в кожному наборі, треба поставити.",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Сусідні суми",
     "allSums": "Усі суми для {length} клітинок"
   }

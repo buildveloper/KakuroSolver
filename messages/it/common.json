@@ -576,6 +576,16 @@
     "setsHeading": "Gli insiemi di cifre",
     "howHeading": "Come usarlo",
     "howBody": "Una serie di {length} celle deve usare cifre distinte da 1 a 9 che sommano {sum}. Cancella ogni cifra che non compare in nessuno degli insiemi sopra: non potrà mai essere inserita in questa serie. Ogni cifra che compare in tutti gli insiemi deve essere inserita.",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Somme vicine",
     "allSums": "Tutte le somme per {length} celle"
   }

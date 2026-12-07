@@ -576,6 +576,16 @@
     "setsHeading": "Numeroyhdistelmät",
     "howHeading": "Näin käytät tätä",
     "howBody": "{length} ruudun sarjassa on käytettävä eri numeroita 1–9, jotka summautuvat {sum}. Yliviivaa jokainen numero, jota ei ole missään yllä olevista yhdistelmistä — sitä ei voi koskaan asettaa tähän sarjaan. Jokainen numero, joka on kaikissa yhdistelmissä, on asetettava.",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Läheiset summat",
     "allSums": "Kaikki summat {length} ruudulle"
   }

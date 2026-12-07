@@ -576,6 +576,16 @@
     "setsHeading": "数字组合",
     "howHeading": "如何使用",
     "howBody": "{length} 格连续段必须使用 1–9 中不重复且相加为 {sum} 的数字。划掉在上面任何组合中都不出现的数字——它永远不会出现在这段中。在所有组合中都出现的数字必须填入。",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "相邻总和",
     "allSums": "{length} 格的全部总和"
   }

@@ -576,6 +576,16 @@
     "setsHeading": "Sifferkombinationerna",
     "howHeading": "Så använder du det här",
     "howBody": "En serie på {length} rutor måste använda olika siffror 1–9 som summerar till {sum}. Stryk varje siffra som inte finns i någon av kombinationerna ovan — den kan aldrig placeras i serien. Varje siffra som finns i alla kombinationer måste placeras.",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Närliggande summor",
     "allSums": "Alla summor för {length} rutor"
   }

@@ -576,6 +576,16 @@
     "setsHeading": "Rakam kümeleri",
     "howHeading": "Bu nasıl kullanılır",
     "howBody": "{length} hücrelik bir dizi, toplamı {sum} olan 1–9 arası farklı rakamlar kullanmalıdır. Yukarıdaki kümelerin hiçbirinde görünmeyen rakamı çizin — bu dizide hiç bulunamaz. Her kümede görünen rakam mutlaka yerleştirilmelidir.",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Yakın toplamlar",
     "allSums": "{length} hücre için tüm toplamlar"
   }

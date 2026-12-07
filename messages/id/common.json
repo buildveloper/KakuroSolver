@@ -576,6 +576,16 @@
     "setsHeading": "Himpunan digit",
     "howHeading": "Cara menggunakannya",
     "howBody": "Deret {length} sel harus memakai digit 1–9 berbeda yang berjumlah {sum}. Coret digit yang tidak muncul di himpunan mana pun di atas — itu tidak akan pernah bisa diletakkan di deret ini. Digit yang muncul di semua himpunan harus diletakkan.",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Jumlah terdekat",
     "allSums": "Semua jumlah untuk {length} sel"
   }

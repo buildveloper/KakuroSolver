@@ -576,6 +576,16 @@
     "setsHeading": "数字の組み合わせ",
     "howHeading": "使い方",
     "howBody": "{length} マスの列には、合計が {sum} になる1〜9の異なる数字を使います。上のどの組み合わせにも現れない数字は消してください — この列には絶対に入りません。すべての組み合わせに現れる数字は必ず入ります。",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "近い合計",
     "allSums": "{length} マスのすべての合計"
   }

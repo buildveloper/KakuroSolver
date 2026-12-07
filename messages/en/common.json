@@ -576,6 +576,16 @@
     "setsHeading": "The digit sets",
     "howHeading": "How to use this",
     "howBody": "A run of {length} cells must use distinct digits 1–9 that add to {sum}. Cross out any digit that appears in none of the sets above — it can never be placed in this run. Any digit that appears in every set must be placed.",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Nearby totals",
     "allSums": "All totals for {length} cells"
   }

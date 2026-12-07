@@ -576,6 +576,16 @@
     "setsHeading": "Cifrekombinationerne",
     "howHeading": "Sådan bruger du dette",
     "howBody": "En serie på {length} felter skal bruge forskellige cifre 1–9, der summerer til {sum}. Streg hvert ciffer ud, som ikke findes i nogen af kombinationerne ovenfor — det kan aldrig placeres i serien. Hvert ciffer, der findes i alle kombinationerne, skal placeres.",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Nærliggende summer",
     "allSums": "Alle summer for {length} felter"
   }

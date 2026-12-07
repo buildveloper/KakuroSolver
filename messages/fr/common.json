@@ -576,6 +576,16 @@
     "setsHeading": "Les ensembles de chiffres",
     "howHeading": "Comment l'utiliser",
     "howBody": "Une série de {length} cases doit utiliser des chiffres distincts de 1 à 9 dont la somme fait {sum}. Barrez tout chiffre absent de tous les ensembles ci-dessus : il ne pourra jamais être placé dans cette série. Tout chiffre présent dans chaque ensemble doit être placé.",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Totaux proches",
     "allSums": "Tous les totaux pour {length} cases"
   }

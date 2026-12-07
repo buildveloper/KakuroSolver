@@ -576,6 +576,16 @@
     "setsHeading": "Sifferkombinasjonene",
     "howHeading": "Slik bruker du dette",
     "howBody": "En serie på {length} ruter må bruke ulike sifre 1–9 som summerer til {sum}. Stryk hvert siffer som ikke finnes i noen av kombinasjonene ovenfor — det kan aldri plasseres i serien. Hvert siffer som finnes i alle kombinasjonene, må plasseres.",
+    "insightHeading": "What this total tells you",
+    "insightUnique": "This is the only valid set, so every digit shown must appear in the run.",
+    "insightMultiple": "{count} valid sets fit.",
+    "insightEvery": "Digits {digits} appear in every set.",
+    "insightNever": "Digits {digits} never appear.",
+    "frequencyHeading": "Digit frequency",
+    "frequencyLine": "{digit} appears in {count} of {total} sets.",
+    "exampleHeading": "Worked example",
+    "exampleBody": "One valid set is {digits}.",
+    "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Nærliggende summer",
     "allSums": "Alle summer for {length} ruter"
   }

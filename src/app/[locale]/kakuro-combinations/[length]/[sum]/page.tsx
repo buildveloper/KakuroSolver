@@ -6,9 +6,11 @@ import { JsonLd } from "@/components/content/JsonLd";
 import { AdSlot } from "@/components/monetization/AdSlot";
 import {
   combinationInfo,
+  combinationsForLength,
   digitsInEveryCombination,
   digitsInNoCombination,
   isValidSum,
+  maskHas,
   maskToDigits,
 } from "@/lib/kakuro/combinations";
 import { alternatesFor, absoluteUrl, siteUrl } from "@/lib/seo";
@@ -74,9 +76,33 @@ export default async function CombinationDetail({
   if (!info || info.count === 0) notFound();
 
   const t = await getTranslations({ locale, namespace: "combinationsPage" });
+  const combos = await getTranslations({ locale, namespace: "combinations" });
   const every = digitsInEveryCombination(length, sum);
   const never = digitsInNoCombination(length, sum);
   const path = `/kakuro-combinations/${length}/${sum}`;
+  const isEnglish = locale === "en";
+  const frequency = Array.from({ length: 9 }, (_, index) => {
+    const digit = index + 1;
+    return {
+      digit,
+      count: info.masks.filter((mask) => maskHas(mask, digit)).length,
+    };
+  });
+  const exampleDigits = maskToDigits(info.masks[0]);
+  const exampleExcluded = Array.from({ length: 9 }, (_, index) => index + 1).filter(
+    (digit) => !maskHas(info.masks[0], digit),
+  );
+  const siblingSums = combinationsForLength(length);
+  const guideHref =
+    length === 2
+      ? "/learn/two-cell-combinations"
+      : length === 3
+        ? "/learn/three-cell-combinations"
+        : length === 4
+          ? "/learn/four-cell-combinations"
+          : length === 5
+            ? "/learn/five-cell-combinations"
+            : "/learn/unique-sums-in-kakuro";
 
   const schema = {
     "@context": "https://schema.org",
@@ -151,6 +177,29 @@ export default async function CombinationDetail({
           </div>
         </dl>
 
+        {isEnglish && (
+          <section className="mt-8 rounded-card border border-line bg-surface p-4">
+            <h2 className="font-display text-xl font-semibold text-ink">
+              {t("insightHeading")}
+            </h2>
+            <p className="mt-2 text-ink-muted">
+              {info.count === 1
+                ? t("insightUnique")
+                : t("insightMultiple", { count: info.count })}
+            </p>
+            {every.length > 0 && (
+              <p className="mt-2 text-ink-muted">
+                {t("insightEvery", { digits: every.join(", ") })}
+              </p>
+            )}
+            {never.length > 0 && (
+              <p className="mt-2 text-ink-muted">
+                {t("insightNever", { digits: never.join(", ") })}
+              </p>
+            )}
+          </section>
+        )}
+
         <h2 className="mt-10 font-display text-xl font-semibold text-ink">{t("setsHeading")}</h2>
         <ul className="mt-4 flex flex-wrap gap-2">
           {info.masks.map((mask) => (
@@ -165,6 +214,56 @@ export default async function CombinationDetail({
 
         <h2 className="mt-10 font-display text-xl font-semibold text-ink">{t("howHeading")}</h2>
         <p className="mt-3 max-w-[62ch] text-ink-muted">{t("howBody", { length, sum })}</p>
+
+        {isEnglish && (
+          <>
+            <h2 className="mt-10 font-display text-xl font-semibold text-ink">
+              {t("frequencyHeading")}
+            </h2>
+            <ul className="mt-3 grid gap-1 text-sm text-ink-muted sm:grid-cols-2">
+              {frequency.map(({ digit, count }) => (
+                <li key={digit}>{t("frequencyLine", { digit, count, total: info.count })}</li>
+              ))}
+            </ul>
+
+            <h2 className="mt-10 font-display text-xl font-semibold text-ink">
+              {t("exampleHeading")}
+            </h2>
+            <p className="mt-3 max-w-[62ch] text-ink-muted">
+              {t("exampleBody", { digits: exampleDigits.join("-") })}
+            </p>
+            {exampleExcluded.length > 0 && (
+              <p className="mt-2 max-w-[62ch] text-ink-muted">
+                {t("exampleExcluded", { digits: exampleExcluded.join(", ") })}
+              </p>
+            )}
+
+            <h2 className="mt-10 font-display text-xl font-semibold text-ink">
+              {t("allSums", { length })}
+            </h2>
+            <nav className="mt-3 flex flex-wrap gap-2" aria-label={t("allSums", { length })}>
+              {siblingSums.map((item) => (
+                <Link
+                  key={item.sum}
+                  href={`/kakuro-combinations/${length}/${item.sum}`}
+                  aria-current={item.sum === sum ? "page" : undefined}
+                  className={
+                    item.sum === sum
+                      ? "rounded-control bg-accent px-3 py-1.5 text-sm font-medium text-surface"
+                      : "rounded-control border border-line px-3 py-1.5 text-sm text-ink-muted hover:text-ink"
+                  }
+                >
+                  {item.sum}
+                </Link>
+              ))}
+            </nav>
+            <p className="mt-4 text-sm">
+              <Link href={guideHref} className="text-accent hover:underline">
+                {combos("learnMore")}
+              </Link>
+            </p>
+          </>
+        )}
 
         <nav className="mt-10 flex items-center justify-between gap-3" aria-label={t("nearby")}>
           {isValidSum(length, sum - 1) && combinationInfo(length, sum - 1) ? (
