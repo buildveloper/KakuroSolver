@@ -1,0 +1,171 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const BASE = process.env.BASE_URL ?? "http://localhost:3111";
+const VIEWPORTS = [
+  { name: "mobile", width: 375, height: 667 },
+  { name: "tablet", width: 768, height: 1024 },
+  { name: "desktop", width: 1280, height: 900 },
+];
+
+const panelOf = (page: import("playwright").Page) => page.getByTestId("clue-panel");
+
+async function runViewport(
+  browser: import("playwright").Browser,
+  viewport: { name: string; width: number; height: number },
+) {
+  const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+  const label = `${viewport.name} ${viewport.width}x${viewport.height}`;
+
+  try {
+    await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+    await page.locator('[role="grid"]').first().waitFor();
+
+    const clue = page.getByRole("button", { name: /^Across clue \d/ }).first();
+    await clue.click();
+    const panel = panelOf(page);
+    await panel.waitFor();
+
+    assert.equal(
+      await panel.getByTestId("mark-mode-grid").getAttribute("aria-pressed"),
+      "true",
+      `${label}: grid marks should be the default`,
+    );
+
+    const marked = page.locator("[data-marks]");
+    const markedCount = await marked.count();
+    assert.ok(markedCount > 0, `${label}: no pencil marks rendered`);
+    assert.equal(
+      await marked.count(),
+      await page.locator('[role="gridcell"][aria-label*="candidates"]').count(),
+      `${label}: a marked cell is not labelled for screen readers`,
+    );
+
+    const outsideRun = await page.evaluate(() => {
+      return [...document.querySelectorAll("[data-marks]")].filter((node) => {
+        const button = node.closest('[role="gridcell"]');
+        const className = button?.getAttribute("class") ?? "";
+        return !className.includes("bg-accent-soft");
+      }).length;
+    });
+    assert.equal(outsideRun, 0, `${label}: marks appear outside the selected run`);
+
+    const firstMarkedCell = page.locator('[role="gridcell"]:has([data-marks])').first();
+    await firstMarkedCell.click();
+    await page.waitForTimeout(100);
+
+    const paletteDigits = panel.locator('[data-testid^="mark-cell-"]');
+    const paletteCount = await paletteDigits.count();
+    assert.ok(paletteCount > 0, `${label}: palette is empty`);
+    const box = await paletteDigits.first().boundingBox();
+    assert.ok(box && box.width >= 40 && box.height >= 40, `${label}: mark tap target is too small`);
+
+    const digit = (await paletteDigits.first().textContent())?.trim() ?? "";
+    await paletteDigits.first().click();
+    await page.waitForTimeout(100);
+
+    assert.equal(
+      await paletteDigits.first().getAttribute("aria-pressed"),
+      "true",
+      `${label}: one click did not remove the mark`,
+    );
+    assert.match(
+      (await page.getByTestId("marks-live").textContent()) ?? "",
+      new RegExp(`${digit} removed`),
+      `${label}: removal was not announced`,
+    );
+    assert.ok(
+      await page.evaluate((value) => {
+        return [...document.querySelectorAll("[data-marks]")].every((node) => {
+          const marks = (node.getAttribute("data-marks") ?? "").split(",");
+          if (!marks.includes(String(value))) return true;
+          return (node.getAttribute("data-struck") ?? "").split(",").includes(String(value));
+        });
+      }, digit),
+      `${label}: the ruled-out digit is not struck in every cell of the run`,
+    );
+
+    await paletteDigits.first().click();
+    await page.waitForTimeout(100);
+    assert.equal(
+      await paletteDigits.first().getAttribute("aria-pressed"),
+      "false",
+      `${label}: a second click did not restore the mark`,
+    );
+    assert.match(
+      (await page.getByTestId("marks-live").textContent()) ?? "",
+      new RegExp(`${digit} restored`),
+      `${label}: restore was not announced`,
+    );
+
+    // Rule a digit out in grid mode, then confirm the side list sees the same state.
+    const sideDigit = panel.locator('[data-testid^="mark-cell-"]').first();
+    const sharedDigit = (await sideDigit.textContent())?.trim() ?? "";
+    await sideDigit.click();
+    await page.waitForTimeout(100);
+    await panel.getByTestId("mark-mode-list").click();
+    await page.waitForTimeout(100);
+    assert.equal(await page.locator("[data-marks]").count(), 0, `${label}: marks show in side-list mode`);
+    assert.equal(
+      await panel.locator(`[data-testid="clue-digit-${sharedDigit}"]`).getAttribute("aria-pressed"),
+      "true",
+      `${label}: side list did not inherit the grid elimination`,
+    );
+
+    // A side-list elimination must come back to the grid.
+    const listToggle = panel.locator('[data-testid^="clue-digit-"]:not([disabled])').last();
+    const listDigit = (await listToggle.textContent())?.trim() ?? "";
+    await listToggle.click();
+    await page.waitForTimeout(100);
+    await panel.getByTestId("mark-mode-grid").click();
+    await page.waitForTimeout(100);
+    assert.ok(
+      await page.evaluate((value) => {
+        return [...document.querySelectorAll("[data-marks]")].some((node) => {
+          const marks = (node.getAttribute("data-marks") ?? "").split(",");
+          const struck = (node.getAttribute("data-struck") ?? "").split(",");
+          return marks.includes(String(value)) && struck.includes(String(value));
+        });
+      }, listDigit),
+      `${label}: grid did not inherit the side-list elimination`,
+    );
+
+    // The mode choice is remembered for the session, not reset per panel.
+    await panel.getByTestId("mark-mode-list").click();
+    await page.keyboard.press("Escape");
+    await panel.waitFor({ state: "hidden" });
+    await clue.click();
+    await panel.waitFor();
+    assert.equal(
+      await panel.getByTestId("mark-mode-list").getAttribute("aria-pressed"),
+      "true",
+      `${label}: the mode choice was not remembered`,
+    );
+    assert.equal(await page.locator("[data-marks]").count(), 0, `${label}: marks reappeared in list mode`);
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    assert.equal(overflow, false, `${label}: document overflows horizontally`);
+    console.log(`PASS ${label}: marks, palette, one-click toggle, shared state and session mode`);
+  } finally {
+    await page.close();
+  }
+}
+
+async function main() {
+  const browser = await chromium.launch({ channel: "chromium" });
+  try {
+    for (const viewport of VIEWPORTS) {
+      await runViewport(browser, viewport);
+    }
+  } finally {
+    await browser.close();
+  }
+  console.log("\nAll pencil-mark viewport checks passed.");
+}
+
+main().catch((error) => {
+  console.error(`FAIL: ${(error as Error).message}`);
+  process.exit(1);
+});

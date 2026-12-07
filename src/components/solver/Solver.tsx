@@ -7,6 +7,7 @@ import type { Grid, RunDirection, SolveResult } from "@/lib/kakuro/types";
 import { solveGrid } from "@/lib/kakuro/solver";
 import { colOf, rowOf, runLookup, runsForClue, validateGrid } from "@/lib/kakuro/grid";
 import { marksForRun } from "@/lib/kakuro/marks";
+import { setMarkMode, useMarkMode } from "@/lib/kakuro/markMode";
 import { encodeGrid } from "@/lib/kakuro/encode";
 import {
   cluesChanged,
@@ -138,10 +139,11 @@ export function Solver({
   }, [selectedRun, activeStep]);
 
   const runIndex = useMemo(() => runLookup(grid), [grid]);
+  const markMode = useMarkMode();
   const marks = useMemo(() => {
-    if (!selectedRun || revealed) return undefined;
+    if (!selectedRun || revealed || markMode !== "grid") return undefined;
     return marksForRun(grid, selectedRun, runIndex, eliminations);
-  }, [grid, selectedRun, runIndex, eliminations, revealed]);
+  }, [grid, selectedRun, runIndex, eliminations, revealed, markMode]);
 
   const markPaletteCell = useMemo(() => {
     if (!selectedRun || selected == null) return null;
@@ -410,6 +412,8 @@ export function Solver({
             eliminations={eliminations}
             markCell={markPaletteCell}
             onToggleMark={toggleMark}
+            markMode={markMode}
+            onMarkModeChange={setMarkMode}
             onToggleDigit={(digit) =>
               setEliminations((map) =>
                 toggleEliminatedDigit(map, runKey(selectedRun), digit),

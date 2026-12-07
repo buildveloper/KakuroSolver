@@ -27,6 +27,9 @@ async function runViewport(
 
     const panel = cluePanel(page);
     await panel.waitFor();
+    // Grid marks are the default surface now; the combination chips live in the
+    // side-list mode this script exercises.
+    await panel.getByTestId("mark-mode-list").click();
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth + 1,
