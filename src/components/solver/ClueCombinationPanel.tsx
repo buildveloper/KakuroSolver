@@ -13,6 +13,7 @@ import {
 } from "@/lib/kakuro/eliminations";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { MarkPalette, type MarkCell } from "@/components/solver/MarkPalette";
 
 const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
@@ -23,6 +24,8 @@ export function ClueCombinationPanel({
   onSelectDirection,
   eliminations,
   onToggleDigit,
+  markCell,
+  onToggleMark,
   onResetRun,
   onResetAll,
   onClose,
@@ -33,6 +36,8 @@ export function ClueCombinationPanel({
   onSelectDirection: (direction: RunDirection) => void;
   eliminations: EliminationMap;
   onToggleDigit: (digit: number) => void;
+  markCell: MarkCell | null;
+  onToggleMark: (digit: number) => void;
   onResetRun: () => void;
   onResetAll: () => void;
   onClose: () => void;
@@ -129,6 +134,9 @@ export function ClueCombinationPanel({
           <p className="mt-3 text-sm text-ink">
             {solver("combinationsCount", { count: filtered.length })}
           </p>
+
+          <MarkPalette cell={markCell} onToggle={onToggleMark} />
+
           {knownDigits.length > 0 && (
             <p className="mt-1 text-xs text-ink-faint">
               {combinations("digitSet")}: <span className="tnum">{knownDigits.join(", ")}</span>

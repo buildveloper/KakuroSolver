@@ -5,7 +5,8 @@ import { useMutation } from "convex/react";
 import { useTranslations } from "next-intl";
 import type { Grid, RunDirection, SolveResult } from "@/lib/kakuro/types";
 import { solveGrid } from "@/lib/kakuro/solver";
-import { runsForClue, validateGrid } from "@/lib/kakuro/grid";
+import { colOf, rowOf, runLookup, runsForClue, validateGrid } from "@/lib/kakuro/grid";
+import { marksForRun } from "@/lib/kakuro/marks";
 import { encodeGrid } from "@/lib/kakuro/encode";
 import {
   cluesChanged,
@@ -71,6 +72,7 @@ export function Solver({
   const [elapsed, setElapsed] = useState(0);
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [markNotice, setMarkNotice] = useState<string | null>(null);
   const v = useTranslations("validation");
   const [ocrOpen, setOcrOpen] = useState(false);
   const timerRef = useRef<number | null>(null);
@@ -134,6 +136,42 @@ export function Solver({
     if (activeStep?.run) for (const idx of activeStep.run.cells) set.add(idx);
     return [...set];
   }, [selectedRun, activeStep]);
+
+  const runIndex = useMemo(() => runLookup(grid), [grid]);
+  const marks = useMemo(() => {
+    if (!selectedRun || revealed) return undefined;
+    return marksForRun(grid, selectedRun, runIndex, eliminations);
+  }, [grid, selectedRun, runIndex, eliminations, revealed]);
+
+  const markPaletteCell = useMemo(() => {
+    if (!selectedRun || selected == null) return null;
+    const cellMarks = marks?.[selected];
+    if (!cellMarks) return null;
+    return {
+      row: rowOf(grid, selected) + 1,
+      column: colOf(grid, selected) + 1,
+      marks: cellMarks,
+    };
+  }, [grid, marks, selected, selectedRun]);
+
+  const toggleMark = useCallback(
+    (digit: number) => {
+      if (!selectedRun || selected == null) return;
+      const key = runKey(selectedRun);
+      const isStruck = (eliminations[key] ?? []).includes(digit);
+      setEliminations((map) => toggleEliminatedDigit(map, key, digit));
+      if (markPaletteCell) {
+        setMarkNotice(
+          t(isStruck ? "markRestored" : "markRemoved", {
+            digit,
+            row: markPaletteCell.row,
+            column: markPaletteCell.column,
+          }),
+        );
+      }
+    },
+    [selectedRun, selected, eliminations, markPaletteCell, t],
+  );
 
   const invalidCells = useMemo(
     () =>
@@ -343,6 +381,7 @@ export function Solver({
             onSelectClue={handleSelectClue}
             highlight={highlight}
             invalidCells={invalidCells}
+            marks={marks}
             labels={{
               grid: (w, h) => a11y("gridLabel", { width: w, height: h }),
               black: (across, down) =>
@@ -350,9 +389,15 @@ export function Solver({
               whiteEmpty: (row, column) => a11y("cellWhiteEmpty", { row, column }),
               whiteValue: (value, row, column) =>
                 a11y("cellWhiteValue", { value, row, column }),
+              whiteMarks: (digits, row, column) =>
+                a11y("cellWhiteMarks", { digits, row, column }),
             }}
           />
         </Card>
+
+        <p className="sr-only" role="status" aria-live="polite" data-testid="marks-live">
+          {markNotice ?? ""}
+        </p>
 
         {selectedClue && selectedRun && (
           <ClueCombinationPanel
@@ -363,6 +408,8 @@ export function Solver({
               handleSelectClue(selectedClue.cellIndex, direction)
             }
             eliminations={eliminations}
+            markCell={markPaletteCell}
+            onToggleMark={toggleMark}
             onToggleDigit={(digit) =>
               setEliminations((map) =>
                 toggleEliminatedDigit(map, runKey(selectedRun), digit),

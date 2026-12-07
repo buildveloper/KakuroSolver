@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { Cell, Grid } from "@/lib/kakuro/types";
+import type { CellMarks } from "@/lib/kakuro/marks";
 import { cellIndex } from "@/lib/kakuro/grid";
 import { combinationInfo } from "@/lib/kakuro/combinations";
+import { PencilMarks } from "@/components/grid/PencilMarks";
 
 export type Tool = "clue" | "erase" | "digit";
 
@@ -20,11 +22,13 @@ interface KakuroGridProps {
   readOnly?: boolean;
   invalidCells?: number[];
   onFocusRun?: (index: number) => void;
+  marks?: Record<number, CellMarks>;
   labels: {
     grid: (width: number, height: number) => string;
     black: (across: number | null, down: number | null) => string;
     whiteEmpty: (row: number, column: number) => string;
     whiteValue: (value: number, row: number, column: number) => string;
+    whiteMarks: (digits: string, row: number, column: number) => string;
   };
 }
 
@@ -42,6 +46,7 @@ export function KakuroGrid({
   readOnly = false,
   invalidCells = [],
   onFocusRun,
+  marks,
   labels,
 }: KakuroGridProps) {
   const [editing, setEditing] = useState<"across" | "down" | null>(null);
@@ -164,6 +169,7 @@ export function KakuroGrid({
             const isSelected = selected === index;
             const isHighlighted = highlightSet.has(index);
             const isInvalid = invalidSet.has(index);
+            const cellMarks = cell.kind === "white" ? marks?.[index] : undefined;
 
             if (cell.kind === "black") {
               const selectedDirection =
@@ -197,7 +203,9 @@ export function KakuroGrid({
                 aria-label={
                   cell.value != null
                     ? labels.whiteValue(cell.value, row + 1, col + 1)
-                    : labels.whiteEmpty(row + 1, col + 1)
+                    : cellMarks
+                      ? labels.whiteMarks(cellMarks.digits.join(", "), row + 1, col + 1)
+                      : labels.whiteEmpty(row + 1, col + 1)
                 }
                 onClick={() => handleCellClick(index)}
                 className={[
@@ -222,6 +230,8 @@ export function KakuroGrid({
                   >
                     {cell.value}
                   </span>
+                ) : cellMarks ? (
+                  <PencilMarks marks={cellMarks} cellSize={cellSize} />
                 ) : (
                   <span className="text-ink-faint/40 text-xs">·</span>
                 )}
