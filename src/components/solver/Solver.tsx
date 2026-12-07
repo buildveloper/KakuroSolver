@@ -11,11 +11,14 @@ import { setMarkMode, useMarkMode } from "@/lib/kakuro/markMode";
 import { encodeGrid } from "@/lib/kakuro/encode";
 import {
   cluesChanged,
+  commitEliminations,
+  emptyHistory,
   resetAllEliminations,
   resetRunEliminations,
   runKey,
   toggleEliminatedDigit,
-  type EliminationMap,
+  undoEliminations,
+  type EliminationHistory,
 } from "@/lib/kakuro/eliminations";
 import { api } from "../../../convex/_generated/api";
 import { KakuroGrid, useRunCombinationSummary } from "@/components/grid/KakuroGrid";
@@ -64,7 +67,9 @@ export function Solver({
     cellIndex: number;
     direction: RunDirection;
   } | null>(null);
-  const [eliminations, setEliminations] = useState<EliminationMap>({});
+  const [eliminationsHistory, setEliminationsHistory] =
+    useState<EliminationHistory>(emptyHistory);
+  const eliminations = eliminationsHistory.present;
   const [result, setResult] = useState<SolveResult | null>(null);
   const [revealed, setRevealed] = useState<Grid | null>(null);
   const [stepIndex, setStepIndex] = useState(0);
@@ -83,7 +88,7 @@ export function Solver({
     setGrid(initialGrid);
     setSelected(null);
     setSelectedClue(null);
-    setEliminations({});
+    setEliminationsHistory(emptyHistory());
     setResult(null);
     setRevealed(null);
     setStepIndex(0);
@@ -161,7 +166,9 @@ export function Solver({
       if (!selectedRun || selected == null) return;
       const key = runKey(selectedRun);
       const isStruck = (eliminations[key] ?? []).includes(digit);
-      setEliminations((map) => toggleEliminatedDigit(map, key, digit));
+      setEliminationsHistory((history) =>
+        commitEliminations(history, toggleEliminatedDigit(history.present, key, digit)),
+      );
       if (markPaletteCell) {
         setMarkNotice(
           t(isStruck ? "markRestored" : "markRemoved", {
@@ -174,6 +181,30 @@ export function Solver({
     },
     [selectedRun, selected, eliminations, markPaletteCell, t],
   );
+
+  const canUndo = eliminationsHistory.past.length > 0;
+  const handleUndoEliminations = useCallback(() => {
+    setEliminationsHistory(undoEliminations);
+  }, []);
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (!(event.metaKey || event.ctrlKey) || event.shiftKey) return;
+      if (event.key.toLowerCase() !== "z") return;
+      const target = event.target as HTMLElement | null;
+      const typing =
+        target?.tagName === "INPUT" ||
+        target?.tagName === "TEXTAREA" ||
+        target?.isContentEditable === true;
+      // Leave native undo alone while the clue editor (or any field) has focus.
+      if (typing || !canUndo) return;
+      event.preventDefault();
+      setEliminationsHistory(undoEliminations);
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [canUndo]);
 
   const invalidCells = useMemo(
     () =>
@@ -205,7 +236,7 @@ export function Solver({
   const handleGridChange = useCallback(
     (next: Grid) => {
       if (cluesChanged(grid, next)) {
-        setEliminations({});
+        setEliminationsHistory(emptyHistory());
         setSelectedClue(null);
       }
       setGrid(next);
@@ -345,7 +376,7 @@ export function Solver({
       setStepIndex(0);
       setSelected(null);
       setSelectedClue(null);
-      setEliminations({});
+      setEliminationsHistory(emptyHistory());
       setNotice(t("ocrReview"));
     },
     [t],
@@ -414,15 +445,29 @@ export function Solver({
             onToggleMark={toggleMark}
             markMode={markMode}
             onMarkModeChange={setMarkMode}
+            canUndo={canUndo}
+            onUndo={handleUndoEliminations}
             onToggleDigit={(digit) =>
-              setEliminations((map) =>
-                toggleEliminatedDigit(map, runKey(selectedRun), digit),
+              setEliminationsHistory((history) =>
+                commitEliminations(
+                  history,
+                  toggleEliminatedDigit(history.present, runKey(selectedRun), digit),
+                ),
               )
             }
             onResetRun={() =>
-              setEliminations((map) => resetRunEliminations(map, runKey(selectedRun)))
+              setEliminationsHistory((history) =>
+                commitEliminations(
+                  history,
+                  resetRunEliminations(history.present, runKey(selectedRun)),
+                ),
+              )
             }
-            onResetAll={() => setEliminations(resetAllEliminations())}
+            onResetAll={() =>
+              setEliminationsHistory((history) =>
+                commitEliminations(history, resetAllEliminations()),
+              )
+            }
             onClose={() => {
               setSelectedClue(null);
               setSelected(null);

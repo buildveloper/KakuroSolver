@@ -130,6 +130,61 @@ async function runViewport(
       `${label}: grid did not inherit the side-list elimination`,
     );
 
+    const struckCount = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll("[data-struck]")].reduce((total, node) => {
+          const struck = (node.getAttribute("data-struck") ?? "").split(",").filter(Boolean);
+          return total + struck.length;
+        }, 0),
+      );
+    const clickActiveMark = async () => {
+      const button = panel.locator('[data-testid^="mark-cell-"][aria-pressed="false"]').first();
+      assert.ok(await button.count(), `${label}: no removable mark left in the palette`);
+      await button.click();
+      await page.waitForTimeout(100);
+    };
+
+    // Undo button.
+    const beforeUndo = await struckCount();
+    await clickActiveMark();
+    assert.ok((await struckCount()) > beforeUndo, `${label}: removal did not add a struck mark`);
+    const undo = panel.getByTestId("mark-undo");
+    assert.equal(await undo.isDisabled(), false, `${label}: undo stayed disabled`);
+    await undo.click();
+    await page.waitForTimeout(100);
+    assert.equal(await struckCount(), beforeUndo, `${label}: undo button did not revert the removal`);
+
+    // Keyboard undo.
+    await clickActiveMark();
+    assert.ok((await struckCount()) > beforeUndo, `${label}: keyboard removal did not apply`);
+    await page.keyboard.press("ControlOrMeta+z");
+    await page.waitForTimeout(100);
+    assert.equal(await struckCount(), beforeUndo, `${label}: Ctrl/Cmd+Z did not revert the removal`);
+
+    // Reset the selected clue, then undo the reset.
+    await clickActiveMark();
+    await clickActiveMark();
+    assert.ok((await struckCount()) > beforeUndo, `${label}: reset setup did not add marks`);
+    const resetRun = panel.getByRole("button", { name: "Reset this clue" });
+    assert.equal(await resetRun.isDisabled(), false, `${label}: reset stayed disabled`);
+    await resetRun.click();
+    await page.waitForTimeout(100);
+    assert.equal(await struckCount(), 0, `${label}: reset did not clear the run`);
+    await undo.click();
+    await page.waitForTimeout(100);
+    assert.ok((await struckCount()) > 0, `${label}: undo did not restore a reset`);
+
+    // Reset the whole grid, then undo that too.
+    await clickActiveMark();
+    const resetAll = panel.getByRole("button", { name: "Reset all eliminations" });
+    assert.equal(await resetAll.isDisabled(), false, `${label}: reset-all stayed disabled`);
+    await resetAll.click();
+    await page.waitForTimeout(100);
+    assert.equal(await struckCount(), 0, `${label}: reset all did not clear every run`);
+    await undo.click();
+    await page.waitForTimeout(100);
+    assert.ok((await struckCount()) > 0, `${label}: undo did not restore reset-all`);
+
     // The mode choice is remembered for the session, not reset per panel.
     await panel.getByTestId("mark-mode-list").click();
     await page.keyboard.press("Escape");
@@ -147,7 +202,9 @@ async function runViewport(
       () => document.documentElement.scrollWidth > window.innerWidth + 1,
     );
     assert.equal(overflow, false, `${label}: document overflows horizontally`);
-    console.log(`PASS ${label}: marks, palette, one-click toggle, shared state and session mode`);
+    console.log(
+      `PASS ${label}: marks, palette, one-click toggle, shared state, undo, reset and session mode`,
+    );
   } finally {
     await page.close();
   }

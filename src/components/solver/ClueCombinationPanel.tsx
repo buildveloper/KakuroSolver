@@ -30,6 +30,8 @@ export function ClueCombinationPanel({
   onToggleMark,
   markMode,
   onMarkModeChange,
+  canUndo,
+  onUndo,
   onResetRun,
   onResetAll,
   onClose,
@@ -44,6 +46,8 @@ export function ClueCombinationPanel({
   onToggleMark: (digit: number) => void;
   markMode: MarkMode;
   onMarkModeChange: (mode: MarkMode) => void;
+  canUndo: boolean;
+  onUndo: () => void;
   onResetRun: () => void;
   onResetAll: () => void;
   onClose: () => void;
@@ -254,6 +258,15 @@ export function ClueCombinationPanel({
           )}
 
           <div className="mt-4 flex flex-wrap gap-2">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={onUndo}
+              disabled={!canUndo}
+              data-testid="mark-undo"
+            >
+              {solver("undo")}
+            </Button>
             <Button
               variant="secondary"
               size="sm"

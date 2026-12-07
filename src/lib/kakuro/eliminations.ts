@@ -57,6 +57,53 @@ export function resetAllEliminations(): EliminationMap {
   return {};
 }
 
+export interface EliminationHistory {
+  present: EliminationMap;
+  past: EliminationMap[];
+}
+
+/** Enough to undo a full solving session without unbounded memory growth. */
+export const MAX_HISTORY = 50;
+
+export function emptyHistory(): EliminationHistory {
+  return { present: {}, past: [] };
+}
+
+function sameEliminations(a: EliminationMap, b: EliminationMap): boolean {
+  const aKeys = Object.keys(a);
+  const bKeys = Object.keys(b);
+  if (aKeys.length !== bKeys.length) return false;
+  for (const key of aKeys) {
+    const left = a[key];
+    const right = b[key];
+    if (!right || left.length !== right.length) return false;
+    for (let i = 0; i < left.length; i++) {
+      if (left[i] !== right[i]) return false;
+    }
+  }
+  return true;
+}
+
+/** Records the previous state so every change, resets included, can be undone. */
+export function commitEliminations(
+  history: EliminationHistory,
+  next: EliminationMap,
+): EliminationHistory {
+  if (sameEliminations(history.present, next)) return history;
+  return {
+    present: next,
+    past: [...history.past, history.present].slice(-MAX_HISTORY),
+  };
+}
+
+export function undoEliminations(history: EliminationHistory): EliminationHistory {
+  if (history.past.length === 0) return history;
+  return {
+    present: history.past[history.past.length - 1],
+    past: history.past.slice(0, -1),
+  };
+}
+
 export function visibleMasks(
   masks: number[],
   eliminated: number[],
