@@ -1,7 +1,7 @@
 # Backlink targets — review before submission
 
 Date: 2026-12-07  
-Status: **no submissions made.** This file is the review gate you asked for.
+Status: **attempted 2026-12-07; no submissions completed.** See the attempt log below. The list remains the review gate.
 
 Site: **Kakuro Solver**  
 URL: **https://www.kakurosolver.com/**  
@@ -30,13 +30,13 @@ Every row below still needs a live check of the current submission page and its 
 | 1 | https://alternativeto.net/ | Submit-app form | Account; app details, screenshots, description | Free | Likely nofollow | Software alternatives directory; a browser solver fits the “web app” category | needs-me: account |
 | 2 | https://www.saashub.com/ | Submit-software form | Account; product details, pricing, screenshots | Free | Likely nofollow | Software directory; relevant to a free web tool | needs-me: account |
 | 3 | https://www.producthunt.com/ | Launch page | Account; launch assets, maker profile | Free | Likely nofollow | Launch audience for a free tool; one-time launch, not a directory listing | needs-me: account |
-| 4 | https://www.weareteachers.com/best-math-websites/ | Editorial email/contact form | Pitch a genuinely useful classroom resource; no paid placement | Free | Unknown — verify | Education resource roundup; pitch the classroom guide, not a sales page | needs-me: email |
-| 5 | https://mathequalslove.net/ | Contact form/email | Teacher-blog resource suggestion; no spam | Free | Unknown — verify | Math teacher blog with puzzle resources; could mention the free solver as a classroom aid | needs-me: email |
-| 6 | https://www.memory-improvement-tips.com/printable-kakuro.html | Email/contact | Resource-page suggestion; relevant puzzle content | Free | Unknown — verify | Existing printable Kakuro resource page; a free digital solver is complementary | needs-me: email |
-| 7 | https://jumpmath.org/us/teacher-resources/puzzles-and-problems/ | Contact/editorial | Educational resource suggestion | Free | Unknown — verify | Math education resource page; pitch classroom use | needs-me: email |
-| 8 | https://www.commoncoresheets.com/ | Contact | Math worksheet/resource suggestion | Free | Unknown — verify | Free math worksheets; possible resource-page mention | needs-me: email |
-| 9 | https://www.transum.org/ | Contact | Maths resource link suggestion | Free | Unknown — verify | Long-running maths resource site with links/resources | needs-me: email |
-| 10 | https://www.mathsisfun.com/links/ | Contact/link suggestion | Relevant math/puzzle link | Free | Unknown — verify | Math resource links page; high editorial bar | needs-me: email |
+| 4 | https://www.weareteachers.com/best-math-websites/ | Editorial email/contact form | Pitch a genuinely useful classroom resource; no paid placement | Free | Unknown — verify | Education resource roundup; pitch the classroom guide, not a sales page | needs-me: network timeout |
+| 5 | https://mathequalslove.net/ | Contact form/email | Teacher-blog resource suggestion; no spam | Free | Unknown — verify | Math teacher blog with puzzle resources; could mention the free solver as a classroom aid | needs-me: email only |
+| 6 | https://www.memory-improvement-tips.com/printable-kakuro.html | Email/contact | Resource-page suggestion; relevant puzzle content | Free | Unknown — verify | Existing printable Kakuro resource page; a free digital solver is complementary | needs-me: CAPTCHA |
+| 7 | https://jumpmath.org/us/teacher-resources/puzzles-and-problems/ | Contact/editorial | Educational resource suggestion | Free | Unknown — verify | Math education resource page; pitch classroom use | skipped: no general form |
+| 8 | https://www.commoncoresheets.com/ | Contact | Math worksheet/resource suggestion | Free | Unknown — verify | Free math worksheets; possible resource-page mention | needs-me: network timeout |
+| 9 | https://www.transum.org/ | Contact | Maths resource link suggestion | Free | Unknown — verify | Long-running maths resource site with links/resources | needs-me: not attempted |
+| 10 | https://www.mathsisfun.com/links/ | Contact/link suggestion | Relevant math/puzzle link | Free | Unknown — verify | Math resource links page; high editorial bar | needs-me: no submission form |
 
 ## Rejected / skipped
 
@@ -62,9 +62,32 @@ Every row below still needs a live check of the current submission page and its 
 - Log every attempt in `seo/backlink-log.csv` with the date, site, submitted URL, method, status and reason.
 - Do not claim a backlink exists until it is visible on the live page or confirmed in Search Console after 14 days.
 
+## Attempt log — 2026-12-07
+
+No submissions were completed today.
+
+- **Math = Love:** only an email address is exposed (`sarah@mathequalslove.net`); no contact form. Email draft is below.
+- **Memory Improvement Tips:** the contact form was filled, but the page contains a CAPTCHA. Not submitted. Finish manually at https://www.memory-improvement-tips.com/contact-me.html.
+- **We Are Teachers:** connection timed out from this network.
+- **Common Core Sheets:** connection timed out from this network.
+- **JUMP Math:** the contact page routes to sales/support; there is no general resource-submission form.
+- **Maths Is Fun:** the links index has no submission form and the contact page was unreachable.
+- **AlternativeTo, SaaSHub, Product Hunt:** accounts are required; none were created.
+
+### Email draft for Math = Love
+
+To: `sarah@mathequalslove.net`  
+Subject: Free Kakuro solver for your puzzle resources
+
+> Kakuro Solver is a free online tool that solves Kakuro grids and explains each deduction step by step. It includes a complete combination reference for runs of 2–9 cells, unlimited practice puzzles, a daily puzzle, and photo import. No account is needed to solve, and every explanation is included.
+>
+> I found your Kakuro resources page and thought a free digital solver might be a useful complement for readers who want to check a puzzle or learn the logic. No payment or affiliate arrangement is involved. If it fits your resources, I would be grateful for a listing.
+>
+> https://www.kakurosolver.com/
+
 ## Pending verification emails
 
-None yet. No forms or emails have been sent.
+No emails have been sent. The Math = Love draft above is ready to send from your own email account. The Memory Improvement Tips form needs a human to complete its CAPTCHA.
 
 ## Follow-up
 

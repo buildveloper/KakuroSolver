@@ -1,20 +1,20 @@
 date,site,url_submitted,method,status,reason
-2026-12-07,AlternativeTo,https://alternativeto.net/,form,needs-me,Account required; target list waiting for approval
-2026-12-07,SaaSHub,https://www.saashub.com/,form,needs-me,Account required; target list waiting for approval
-2026-12-07,Product Hunt,https://www.producthunt.com/,form,needs-me,Account required; launch rather than directory listing
-2026-12-07,We Are Teachers,https://www.weareteachers.com/best-math-websites/,email,needs-me,Editorial pitch; verify current contact and terms
-2026-12-07,Math = Love,https://mathequalslove.net/,email,needs-me,Teacher-blog resource suggestion; verify contact
-2026-12-07,Memory Improvement Tips,https://www.memory-improvement-tips.com/printable-kakuro.html,email,needs-me,Resource-page suggestion; verify contact
-2026-12-07,JUMP Math,https://jumpmath.org/us/teacher-resources/puzzles-and-problems/,email,needs-me,Educational resource suggestion; verify contact
-2026-12-07,Common Core Sheets,https://www.commoncoresheets.com/,email,needs-me,Resource suggestion; verify contact
-2026-12-07,Transum,https://www.transum.org/,email,needs-me,Resource suggestion; verify contact
-2026-12-07,Maths Is Fun,https://www.mathsisfun.com/links/,email,needs-me,Link suggestion; high editorial bar
-2026-12-07,Kakuro.cc,https://www.kakuro.cc/,none,skipped,Direct competitor
-2026-12-07,KakuroOnline,https://kakuroonline.com/,none,skipped,Direct competitor
-2026-12-07,PuzzleMadness,https://puzzlemadness.co.uk/,none,skipped,Direct competitor
-2026-12-07,PlayKakuro,https://playkakuro.com/,none,skipped,Direct competitor
-2026-12-07,Puzzone,https://puzzone.com/,none,skipped,Direct competitor
-2026-12-07,Free Startup Directories,https://freestartupdirectories.com/,none,skipped,Bulk/paid directory model
-2026-12-07,Submit Your AI,https://submityourai.com/,none,skipped,Irrelevant bulk directory list
-2026-12-07,Reddit r/kakuro,https://www.reddit.com/r/kakuro/,none,skipped,Community self-promotion rules
-2026-12-07,Hacker News Show,https://news.ycombinator.com/show,none,skipped,Community post; not a directory
+2026-12-07,AlternativeTo,none,form,needs-me,Account required; not created
+2026-12-07,SaaSHub,none,form,needs-me,Account required; not created
+2026-12-07,Product Hunt,none,form,needs-me,Account required; not created
+2026-12-07,We Are Teachers,none,email,needs-me,Connection timed out from this network; target https://www.weareteachers.com/best-math-websites/
+2026-12-07,Math = Love,none,email,needs-me,No contact form; only email sarah@mathequalslove.net; target https://mathequalslove.net/
+2026-12-07,Memory Improvement Tips,none,form,needs-me,CAPTCHA on contact form at https://www.memory-improvement-tips.com/contact-me.html; fields filled but not submitted
+2026-12-07,JUMP Math,none,form,skipped,Contact page routes to sales/support; no general resource-submission form
+2026-12-07,Common Core Sheets,none,form,needs-me,Connection timed out from this network
+2026-12-07,Transum,none,email,needs-me,Not attempted; manual outreach needed
+2026-12-07,Maths Is Fun,none,email,needs-me,Links index has no submission form; contact page unreachable
+2026-12-07,Kakuro.cc,none,none,skipped,Direct competitor
+2026-12-07,KakuroOnline,none,none,skipped,Direct competitor
+2026-12-07,PuzzleMadness,none,none,skipped,Direct competitor
+2026-12-07,PlayKakuro,none,none,skipped,Direct competitor
+2026-12-07,Puzzone,none,none,skipped,Direct competitor
+2026-12-07,Free Startup Directories,none,none,skipped,Bulk/paid directory model
+2026-12-07,Submit Your AI,none,none,skipped,Irrelevant bulk directory list
+2026-12-07,Reddit r/kakuro,none,none,skipped,Community self-promotion rules
+2026-12-07,Hacker News Show,none,none,skipped,Community post; not a directory
