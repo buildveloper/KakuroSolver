@@ -77,6 +77,38 @@ describe("hreflang reciprocity", () => {
     expect(articleView).toContain("alternatesFor(path, locale, available)");
   });
 
+  it("keeps the comparison and combination articles on their /learn URL", async () => {
+    // These two articles were rewritten for search. The rule for that work was
+    // explicit: do not move the URL, the canonical or the hreflang set. This
+    // pins all three so a future edit cannot drift them silently.
+    for (const slug of ["kakuro-vs-sudoku", "four-cell-combinations"]) {
+      const path = `/learn/${slug}`;
+      expect(canonicalArticlePath[slug], `${slug} must not be canonicalised away`).toBeUndefined();
+
+      const available = await translatedLocalesFor(slug);
+      expect(available, `${slug} translation set`).toEqual([
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "it",
+        "nl",
+        "ja",
+        "ko",
+        "zh-CN",
+      ]);
+
+      for (const locale of available) {
+        const alternates = alternatesFor(path, locale, available);
+        expect(alternates.canonical, `${slug}/${locale}`).toBe(localizedPath(path, locale));
+        expect(Object.keys(alternates.languages).sort()).toEqual(
+          [...available.map(hreflangOf), "x-default"].sort(),
+        );
+      }
+    }
+  });
+
   it("adds x-default to the sitemap alternates and skips pillar duplicates", () => {
     const sitemap = readFileSync(join(root, "src", "app", "sitemap.ts"), "utf8");
     expect(sitemap).toContain('"x-default": localizedUrl(path, routing.defaultLocale)');

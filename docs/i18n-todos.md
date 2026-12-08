@@ -45,6 +45,44 @@ be preserved exactly.
 `home.solverCapability` was translated by hand into all 23 non-English locales.
 Please review the wording, especially Arabic, Persian, Hindi, Thai and Ukrainian.
 
+## Machine-translated article prose awaiting human review
+
+`kakuro-vs-sudoku` gained a comparison table and a "which should you start with"
+section in every locale that has a translation. The prose is machine
+translation, marked on the record itself:
+
+```ts
+reviewTodo: "Machine-translated 2026-12-08 (comparison table + 'which to start with' section); needs human review."
+```
+
+The literal string `TODO` is banned from article bodies by
+`tests/unit/content.test.ts`, so the marker lives on the translation record
+(`ArticleTranslation.reviewTodo` in `src/lib/articles-i18n.ts`) rather than in
+the prose. These entries need a human pass:
+
+| Locale | File |
+|---|---|
+| es | `content/articles/i18n/es.json` |
+| fr | `content/articles/i18n/fr.json` |
+| de | `content/articles/i18n/de.json` |
+| pt | `content/articles/i18n/pt.json` |
+| it | `content/articles/i18n/it.json` |
+| nl | `content/articles/i18n/nl.json` |
+| ja | `content/articles/i18n/ja.json` |
+| ko | `content/articles/i18n/ko.json` |
+| zh-CN | `content/articles/i18n/zh-CN.json` |
+
+While in `fr` and `it`, note that their FAQ arrays had been shifted by one
+element (a paragraph had been parsed as a question, and a FAQ answer had become
+an internal-link anchor). Both are repaired; keep an eye out for the same
+failure mode if the article pipeline is re-run, because
+`checkStructure()` validates markdown shape per segment but not cross-segment
+alignment.
+
+Japanese term: the corpus used `カクロ` (43), `カクロー` (245) and `カックロ` (5)
+for one puzzle. All are now `カックロ`. If new copy is machine-translated, check
+the spelling in the output.
+
 ## English-only content kept out of non-English pages
 
 These keys exist in every locale for structural parity but are rendered only on the

@@ -15,6 +15,13 @@ export interface ArticleTranslation {
   body: string;
   faq: { question: string; answer: string }[];
   internalLinks: string[];
+  /**
+   * Set while the entry contains machine-translated prose awaiting human
+   * review. The literal string "TODO" is banned from article bodies by the
+   * content test, so provenance is carried here and listed in
+   * docs/i18n-todos.md rather than rendered into the prose.
+   */
+  reviewTodo?: string;
 }
 
 type LocaleFile = Record<string, ArticleTranslation>;

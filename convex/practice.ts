@@ -273,6 +273,9 @@ export const generateBank = internalAction({
           difficulty: level,
           seed,
           attempts: 10,
+          // Same publish gate as the daily puzzle: unique and deduction-only,
+          // or the grid is not served.
+          budgetMs: 20000,
         });
         if (!generated) continue;
 

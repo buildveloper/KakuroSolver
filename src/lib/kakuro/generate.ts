@@ -1,6 +1,6 @@
 import type { Difficulty, Grid, Run } from "./types";
 import { runsOf } from "./grid";
-import { solveGrid } from "./solver";
+import { checkPuzzle } from "./solver";
 import { isValidSum } from "./combinations";
 
 export function hashString(input: string): number {
@@ -194,46 +194,6 @@ function deriveClues(grid: Grid): Grid {
   return puzzle;
 }
 
-function countSolutions(grid: Grid, limit: number, budgetMs: number): number {
-  let found = 0;
-  const deadline = Date.now() + budgetMs;
-
-  const probe = (assigned: Grid | null): boolean => {
-    if (Date.now() > deadline) return false;
-    const base = assigned ?? grid;
-    const result = solveGrid(base, { budgetMs: 300, nodeCap: 4000, explainSteps: false });
-    if (result.status !== "solved" || !result.solution) return true;
-
-    found++;
-    if (found >= limit) return false;
-
-    const firstEmpty = result.solution.cells.findIndex(
-      (c) => c.kind === "white" && (c.value == null || c.value === 0),
-    );
-    void firstEmpty;
-
-    const target = result.solution.cells.findIndex((c) => c.kind === "white");
-    if (target < 0) return true;
-
-    const current = result.solution.cells[target].value;
-    if (current == null) return true;
-
-    const other = (current % 9) + 1;
-    const alt: Grid = {
-      width: result.solution.width,
-      height: result.solution.height,
-      cells: result.solution.cells.map((c, i) => ({
-        ...c,
-        value: i === target ? other : c.kind === "white" ? null : null,
-      })),
-    };
-    return probe(alt);
-  };
-
-  probe(null);
-  return found;
-}
-
 const DIFFICULTY_WEIGHTS: Record<string, number> = {
   "naked-single": 1,
   "hidden-single": 2,
@@ -254,17 +214,19 @@ function difficultyScore(
   return whiteCells > 0 ? score / whiteCells : 0;
 }
 
-function inRange(score: number, guesses: number, difficulty: Difficulty): boolean {
-  switch (difficulty) {
-    case "easy":
-      return score <= 1.2 && guesses === 0;
-    case "medium":
-      return score > 1.2 && score <= 2.2 && guesses === 0;
-    case "hard":
-      return guesses >= 1 && guesses <= 2;
-    case "expert":
-      return guesses >= 3;
-  }
+/**
+ * Score bands for generated puzzles.
+ *
+ * These are technique-depth bands, not guess bands: every published puzzle is
+ * required to be solvable by deduction alone, so a guess count can never
+ * separate one difficulty from another. The cut points were measured with
+ * `scripts/calibrate-difficulty.ts` (see docs/puzzle-uniqueness-audit.md).
+ */
+export function bandOf(score: number): Difficulty {
+  if (score > 3.2) return "expert";
+  if (score > 2.2) return "hard";
+  if (score > 1.2) return "medium";
+  return "easy";
 }
 
 export interface GenerateOptions {
@@ -273,6 +235,30 @@ export interface GenerateOptions {
   difficulty: Difficulty;
   seed: string;
   attempts?: number;
+  /**
+   * Reject puzzles that need a guess. Defaults to true: a published puzzle the
+   * solver has to guess on is the thing this gate exists to prevent.
+   */
+  requireLogicOnly?: boolean;
+  /** Interior black-cell densities to try. Calibration only. */
+  densities?: number[];
+  /**
+   * Wall-clock cap for the whole search.
+   *
+   * Uniqueness is rare in a randomly shaped grid, so a call can otherwise run
+   * for a long time hunting. The cap keeps a cron run bounded and returns null
+   * so the caller can retry later.
+   */
+  budgetMs?: number;
+}
+
+export interface GenerateRejections {
+  /** No solution, or more than one. */
+  notUnique: number;
+  /** Unique, but a deduction-only solve stalled. */
+  needsGuess: number;
+  /** The check could not finish inside its budget. */
+  unverified: number;
 }
 
 export interface GeneratedPuzzle {
@@ -280,17 +266,25 @@ export interface GeneratedPuzzle {
   solution: Grid;
   difficulty: Difficulty;
   score: number;
+  rejected: GenerateRejections;
 }
 
 export function generatePuzzleDetailed(options: GenerateOptions): GeneratedPuzzle | null {
   const { width, height, difficulty, seed } = options;
+  // Uniqueness is rare in a randomly shaped layout (roughly one candidate in
+  // a hundred), so the default budget is generous on purpose. Callers that
+  // cannot wait should pass `budgetMs` and treat null as "retry later".
   const attempts = options.attempts ?? 30;
+  const requireLogicOnly = options.requireLogicOnly ?? true;
   const rng = mulberry32(hashString(seed));
 
-  const densities = [0.12, 0.16, 0.2, 0.24, 0.28, 0.33, 0.38];
+  const densities = options.densities ?? [0.12, 0.16, 0.2, 0.24, 0.28, 0.33, 0.38];
+  const rejected: GenerateRejections = { notUnique: 0, needsGuess: 0, unverified: 0 };
+  const deadline = options.budgetMs ? Date.now() + options.budgetMs : Number.POSITIVE_INFINITY;
   let closest: GeneratedPuzzle | null = null;
 
   for (let attempt = 0; attempt < attempts * densities.length; attempt++) {
+    if (Date.now() > deadline) break;
     const density = densities[attempt % densities.length];
     const layout = buildRandomLayout(width, height, rng, density);
     pruneIsolated(layout);
@@ -311,24 +305,34 @@ export function generatePuzzleDetailed(options: GenerateOptions): GeneratedPuzzl
     const wellFormed = runsOf(puzzle).every((run) => isValidSum(run.cells.length, run.sum));
     if (!wellFormed) continue;
 
-    if (countSolutions(puzzle, 2, 1500) !== 1) continue;
-
-    const solved = solveGrid(puzzle, { budgetMs: 2500, nodeCap: 30000 });
-    if (solved.status !== "solved") continue;
+    const check = checkPuzzle(puzzle, { budgetMs: 4000 });
+    if (!check.complete) {
+      rejected.unverified++;
+      continue;
+    }
+    if (!check.unique) {
+      rejected.notUnique++;
+      continue;
+    }
+    if (requireLogicOnly && !check.logicOnly) {
+      rejected.needsGuess++;
+      continue;
+    }
 
     const whiteCells = puzzle.cells.filter((c) => c.kind === "white").length;
-    const score = difficultyScore(solved.techniqueCounts ?? {}, whiteCells);
-    const guesses = solved.techniqueCounts?.guess ?? 0;
-
+    const score = difficultyScore(check.techniqueCounts, whiteCells);
     const candidate: GeneratedPuzzle = {
       puzzle,
       solution: layout,
-      difficulty: solved.difficulty ?? "medium",
+      difficulty: bandOf(score),
       score,
+      rejected,
     };
 
-    if (inRange(score, guesses, difficulty)) return candidate;
+    if (candidate.difficulty === difficulty) return candidate;
 
+    // Remember the closest score in the requested band so a hard request that
+    // finds only medium grids still returns something valid rather than null.
     if (!closest || Math.abs(score - 1.2) < Math.abs(closest.score - 1.2)) {
       closest = candidate;
     }

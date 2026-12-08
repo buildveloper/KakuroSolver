@@ -210,18 +210,24 @@ describe("validation", () => {
 describe("solver on generated puzzles", () => {
   it("solves a 6x6 puzzle produced by the generator", async () => {
     const { generatePuzzle } = await import("../../src/lib/kakuro/generate");
-    const puzzle = generatePuzzle({
-      width: 6,
-      height: 6,
-      difficulty: "easy",
-      seed: "test-6x6",
-      attempts: 6,
-    });
-    expect(puzzle).not.toBeNull();
+    // The generator now only returns grids that are unique and solve by
+    // deduction alone, so it can legitimately return null when a short budget
+    // runs out. Retry across seeds rather than assuming the first one lands.
+    let puzzle = null;
+    for (let index = 0; index < 6 && !puzzle; index++) {
+      puzzle = generatePuzzle({
+        width: 6,
+        height: 6,
+        difficulty: "easy",
+        seed: `test-6x6-${index}`,
+        attempts: 40,
+      });
+    }
+    expect(puzzle, "generator produced no unique 6x6 in six seeds").not.toBeNull();
     if (!puzzle) return;
 
     const result = solveGrid(puzzle);
     expect(result.status).toBe("solved");
     if (result.solution) expect(isSolvedCorrectly(result.solution)).toBe(true);
-  });
+  }, 60000);
 });

@@ -21,6 +21,7 @@ const targets = [
   { url: "/kakuro-combinations", title: en.seo.combinationsTitle + " | Kakuro Solver", description: en.seo.combinationsDescription, keyword: "Kakuro Combinations" },
   { url: "/learn/two-cell-combinations", title: articleSeo["two-cell-combinations"].titleTag + " | Kakuro Solver", description: articleSeo["two-cell-combinations"].metaDescription, keyword: "Kakuro 2-Cell" },
   { url: "/learn/three-cell-combinations", title: articleSeo["three-cell-combinations"].titleTag + " | Kakuro Solver", description: articleSeo["three-cell-combinations"].metaDescription, keyword: "Kakuro 3-Cell" },
+  { url: "/kakuro-combinations/3", title: en.combinationsPage.lengthTitle.replace("{length}", "3") + " | Kakuro Solver", description: en.combinationsPage.lengthDescription.replace("{length}", "3"), keyword: "Kakuro 3-Cell" },
   { url: "/learn/four-cell-combinations", title: articleSeo["four-cell-combinations"].titleTag + " | Kakuro Solver", description: articleSeo["four-cell-combinations"].metaDescription, keyword: "Kakuro 4-Cell" },
   { url: "/kakuro-combinations/3/8", title: en.combinationsPage.sumTitle.replace("{length}", "3").replace("{sum}", "8") + " | Kakuro Solver", description: "Valid digit sets for a 3-cell Kakuro run totalling 8 (2 total), plus the digits forced and ruled out.", keyword: "Kakuro" },
   { url: "/learn/kakuro-vs-sudoku", title: articleSeo["kakuro-vs-sudoku"].titleTag + " | Kakuro Solver", description: articleSeo["kakuro-vs-sudoku"].metaDescription, keyword: "Kakuro vs Sudoku" },

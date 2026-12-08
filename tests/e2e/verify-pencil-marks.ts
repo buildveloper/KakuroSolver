@@ -3,18 +3,26 @@ import { chromium } from "playwright";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3111";
 const VIEWPORTS = [
-  { name: "mobile", width: 375, height: 667 },
-  { name: "tablet", width: 768, height: 1024 },
-  { name: "desktop", width: 1280, height: 900 },
+  // 320 is the narrowest phone still in use (iPhone SE 1st gen); 62% of the
+  // site's impressions come from phones, so the layout must hold there.
+  { name: "phone-small", width: 320, height: 568, touch: true },
+  { name: "mobile", width: 375, height: 667, touch: true },
+  { name: "phone-large", width: 390, height: 844, touch: true },
+  { name: "tablet", width: 768, height: 1024, touch: true },
+  { name: "desktop", width: 1280, height: 900, touch: false },
 ];
 
 const panelOf = (page: import("playwright").Page) => page.getByTestId("clue-panel");
 
 async function runViewport(
   browser: import("playwright").Browser,
-  viewport: { name: string; width: number; height: number },
+  viewport: { name: string; width: number; height: number; touch: boolean },
 ) {
-  const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+  const page = await browser.newPage({
+    viewport: { width: viewport.width, height: viewport.height },
+    hasTouch: viewport.touch,
+    isMobile: viewport.touch,
+  });
   const label = `${viewport.name} ${viewport.width}x${viewport.height}`;
 
   try {

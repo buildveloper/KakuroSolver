@@ -13,6 +13,7 @@ import type * as adminGate from "../adminGate.js";
 import type * as adminSeed from "../adminSeed.js";
 import type * as ai from "../ai.js";
 import type * as articles from "../articles.js";
+import type * as auditPuzzles from "../auditPuzzles.js";
 import type * as auth from "../auth.js";
 import type * as crons from "../crons.js";
 import type * as daily from "../daily.js";
@@ -36,6 +37,7 @@ declare const fullApi: ApiFromModules<{
   adminSeed: typeof adminSeed;
   ai: typeof ai;
   articles: typeof articles;
+  auditPuzzles: typeof auditPuzzles;
   auth: typeof auth;
   crons: typeof crons;
   daily: typeof daily;

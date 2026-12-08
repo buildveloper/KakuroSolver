@@ -191,6 +191,23 @@
   }
 }
 
+/*
+ * Article tables are three columns of full sentences. At 360px the default
+ * padding pushes the widest cell past its wrapper, so a reader has to scroll
+ * inside the table to finish a line. Tightening the font and padding keeps the
+ * comparison table legible without horizontal scrolling.
+ */
+@media (max-width: 640px) {
+  .prose-content table {
+    font-size: 0.8125rem;
+  }
+
+  .prose-content table th,
+  .prose-content table td {
+    padding: 0.375rem 0.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

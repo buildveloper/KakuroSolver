@@ -65,6 +65,11 @@ export const generateUpcoming = internalAction({
         difficulty: difficultyFor(key),
         seed: `daily-${key}`,
         attempts: 14,
+        // Every published grid must be unique and solvable by deduction alone;
+        // generatePuzzleDetailed enforces that via checkPuzzle. Uniqueness is
+        // rare in a random layout, so the search is wall-clock bounded and a
+        // null result is simply retried on the next run rather than served.
+        budgetMs: 20000,
       });
 
       if (!generated) {

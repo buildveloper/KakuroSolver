@@ -405,16 +405,26 @@ const DIFFICULTY_WEIGHTS: Record<StepKind, number> = {
 export function rateDifficulty(
   counts: Partial<Record<StepKind, number>>,
   whiteCells: number,
+  options: { guessFree?: boolean } = {},
 ): Difficulty {
-  const guesses = counts.guess ?? 0;
-  if (guesses >= 3) return "expert";
-  if (guesses >= 1) return "hard";
-
   let score = 0;
   for (const [kind, count] of Object.entries(counts) as [StepKind, number][]) {
     score += (DIFFICULTY_WEIGHTS[kind] ?? 0) * count;
   }
   const perCell = whiteCells > 0 ? score / whiteCells : 0;
+
+  // Generated puzzles are never allowed to need a guess, so the guess tiers
+  // would cap every one of them at "medium". Their ladder is technique depth.
+  if (options.guessFree) {
+    if (perCell > 3.2) return "expert";
+    if (perCell > 2.2) return "hard";
+    if (perCell >= 1.2) return "medium";
+    return "easy";
+  }
+
+  const guesses = counts.guess ?? 0;
+  if (guesses >= 3) return "expert";
+  if (guesses >= 1) return "hard";
 
   const needsAdvanced =
     (counts["hidden-single"] ?? 0) > 0 ||
@@ -570,6 +580,225 @@ export function solveGrid(grid: Grid, options: SolveOptions = {}): SolveResult {
     difficulty: rateDifficulty(explained.techniqueCounts, whiteCells),
     elapsedMs: now() - started,
     techniqueCounts: explained.techniqueCounts,
+  };
+}
+
+export interface SolutionCount {
+  /** Solutions found, or `limit` when more exist. */
+  count: number;
+  /** False when the search hit its budget before it could finish. */
+  complete: boolean;
+  elapsedMs: number;
+}
+
+/**
+ * Counts solutions, stopping at `limit` (default 2 — enough to tell unique
+ * from ambiguous).
+ *
+ * This is deliberately a separate, plain depth-first search over the run-sum
+ * constraints rather than a reuse of `propagate()` above. The deduction engine
+ * prunes candidates it has not proved unreachable, so using it to decide
+ * "is this the only solution" can report a puzzle as unique when it is not —
+ * verified against an independent brute-force counter on generated grids.
+ * Counting has to be exhaustive or it is worthless, so it uses only the rule
+ * every solver agrees on: distinct digits 1-9 per run, summing to the clue.
+ *
+ * `complete: false` means the node or time budget ran out. That must never be
+ * read as "exactly one solution".
+ */
+export function countSolutions(
+  grid: Grid,
+  options: { limit?: number; budgetMs?: number; nodeCap?: number } = {},
+): SolutionCount {
+  const started = now();
+  const limit = options.limit ?? 2;
+  const budgetMs = options.budgetMs ?? 1500;
+  const nodeCap = options.nodeCap ?? 2_000_000;
+  const deadline = started + budgetMs;
+
+  const runs = runsOf(grid);
+  const runsByCell: number[][] = Array.from({ length: grid.cells.length }, () => []);
+  for (let r = 0; r < runs.length; r++) {
+    for (const index of runs[r].cells) runsByCell[index].push(r);
+  }
+
+  const values = new Int8Array(grid.cells.length);
+  for (let index = 0; index < grid.cells.length; index++) {
+    const cell = grid.cells[index];
+    if (cell.kind === "white") values[index] = cell.value ?? 0;
+  }
+
+  const whites: number[] = [];
+  for (let index = 0; index < grid.cells.length; index++) {
+    if (grid.cells[index].kind === "white" && values[index] === 0) whites.push(index);
+  }
+
+  let found = 0;
+  let nodes = 0;
+  let aborted = false;
+
+  /** Smallest total `k` distinct unused digits can make. */
+  const minFor = (k: number) => (k * (k + 1)) / 2;
+
+  /** Largest total `k` distinct unused digits can make. */
+  const maxFor = (k: number, used: Set<number>) => {
+    let total = 0;
+    let taken = 0;
+    for (let digit = 9; digit >= 1 && taken < k; digit--) {
+      if (used.has(digit)) continue;
+      total += digit;
+      taken++;
+    }
+    return taken === k ? total : -1;
+  };
+
+  /** True when partial assignments still leave every run reachable. */
+  const reachable = (cellIndex: number): boolean => {
+    for (const runIndex of runsByCell[cellIndex]) {
+      const run = runs[runIndex];
+      const used = new Set<number>();
+      let placed = 0;
+      let empty = 0;
+      for (const index of run.cells) {
+        const value = values[index];
+        if (value === 0) {
+          empty++;
+          continue;
+        }
+        if (used.has(value)) return false;
+        used.add(value);
+        placed += value;
+      }
+      if (empty === 0) {
+        if (placed !== run.sum) return false;
+        continue;
+      }
+      if (placed >= run.sum) return false;
+      const low = placed + minFor(empty);
+      const high = placed + maxFor(empty, used);
+      if (high < 0 || run.sum < low || run.sum > high) return false;
+    }
+    return true;
+  };
+
+  const step = (position: number): void => {
+    if (found >= limit || aborted) return;
+    if (++nodes > nodeCap || now() > deadline) {
+      aborted = true;
+      return;
+    }
+    if (position >= whites.length) {
+      found++;
+      return;
+    }
+
+    const index = whites[position];
+    const used = new Set<number>();
+    for (const runIndex of runsByCell[index]) {
+      for (const other of runs[runIndex].cells) {
+        if (other !== index && values[other] !== 0) used.add(values[other]);
+      }
+    }
+
+    for (let digit = 1; digit <= 9; digit++) {
+      if (used.has(digit)) continue;
+      values[index] = digit;
+      if (reachable(index)) step(position + 1);
+      values[index] = 0;
+      if (found >= limit || aborted) return;
+    }
+  };
+
+  step(0);
+
+  return { count: found, complete: !aborted, elapsedMs: now() - started };
+}
+
+export interface LogicOnlyResult {
+  /** Every white cell was placed using deductions alone. */
+  ok: boolean;
+  /** False when the budget ran out before the deductions finished. */
+  complete: boolean;
+  techniqueCounts: Partial<Record<StepKind, number>>;
+  elapsedMs: number;
+}
+
+/**
+ * Solves with deductions only: propagate until the grid is complete or the
+ * deduction set runs out. Reaching the budget is reported as a failure, never
+ * as "needs no logic".
+ */
+export function solveLogicOnly(
+  grid: Grid,
+  options: { budgetMs?: number; nodeCap?: number } = {},
+): LogicOnlyResult {
+  const started = now();
+  const ctx = createContext(
+    grid,
+    true,
+    options.budgetMs ?? 1500,
+    options.nodeCap ?? 50000,
+  );
+
+  const status = propagate(ctx);
+  const complete = !ctx.aborted;
+  const ok = status !== "contradiction" && complete && isComplete(ctx);
+
+  return {
+    ok,
+    complete,
+    techniqueCounts: ctx.techCounts,
+    elapsedMs: now() - started,
+  };
+}
+
+export interface PuzzleCheck {
+  /** Solutions found, capped at `limit`. */
+  solutions: number;
+  /** Exactly one solution, and the search proved it. */
+  unique: boolean;
+  /** Solvable by single-cell and combination deductions alone. */
+  logicOnly: boolean;
+  guesses: number;
+  difficulty?: Difficulty;
+  techniqueCounts: Partial<Record<StepKind, number>>;
+  /** False when either search ran out of budget, so the answers are unknown. */
+  complete: boolean;
+  elapsedMs: number;
+}
+
+/**
+ * The publish gate for every generated or daily puzzle.
+ *
+ * A puzzle may only be served when it has exactly one solution and needs no
+ * guessing. Anything the search could not finish is reported as failed rather
+ * than assumed good.
+ */
+export function checkPuzzle(
+  grid: Grid,
+  options: { budgetMs?: number; limit?: number } = {},
+): PuzzleCheck {
+  const started = now();
+  const budgetMs = options.budgetMs ?? 1500;
+
+  const solutions = countSolutions(grid, { limit: options.limit ?? 2, budgetMs });
+  const logic = solveLogicOnly(grid, { budgetMs });
+
+  const whiteCells = grid.cells.filter((cell) => cell.kind === "white").length;
+  const complete = solutions.complete && logic.complete;
+
+  return {
+    solutions: solutions.count,
+    unique: complete && solutions.count === 1,
+    logicOnly: complete && logic.ok,
+    guesses: logic.techniqueCounts.guess ?? 0,
+    difficulty:
+      logic.ok && !logic.techniqueCounts.guess
+        ? rateDifficulty(logic.techniqueCounts, whiteCells, { guessFree: true })
+        : undefined,
+    techniqueCounts: logic.techniqueCounts,
+    complete,
+    elapsedMs: now() - started,
   };
 }
 
