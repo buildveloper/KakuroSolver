@@ -95,6 +95,14 @@ The [difficulty guide](/learn/kakuro-difficulty-explained) explains how the [fre
 
   "kakuro-vs-sudoku": `Kakuro and Sudoku both use the digits 1 to 9 and both show up on the same puzzle pages, which leads people to assume they are variations on one idea. They are not. The constraints are different in kind, and that difference shapes everything about how they are solved.
 
+| | Kakuro | Sudoku |
+|---|---|---|
+| Grid and clues | Black cells print two totals: the run to the right and the run below | A 9×9 grid with a few cells already filled, and no printed totals |
+| How the numbers work | Every run of digits must add up to its clue | The digits only mark position; any nine distinct symbols would play the same |
+| Repeating digits | No digit repeats inside a single run | No digit repeats in a row, a column or a box |
+| Logic needed | Sum combinations, plus candidate crossing at every cell | Candidate elimination and pattern recognition |
+| Try this first | If arithmetic and immediate footholds sound good | If you would rather spot patterns than add |
+
 Here is the honest comparison: what is actually different, which skills transfer, and how to choose.
 
 ## The constraints are different types
@@ -168,6 +176,16 @@ Bringing full Sudoku candidate notation into Kakuro is the most common cross-ove
 - **Choose Kakuro** if you enjoy arithmetic, want a puzzle that gives immediate footholds, or are practising mental addition.
 - **Choose Sudoku** if you enjoy pattern recognition, prefer pure logic without numbers, or want faster puzzles.
 - **Do both** if you want to exercise different reasoning styles. They interfere less than you would expect.
+
+## Which should you start with?
+
+If you are new to both, start with whichever constraint feels natural. The first two sessions tell you more than any comparison can.
+
+- **Start with Kakuro** if arithmetic is comfortable and you like a puzzle that hands you forced placements immediately. Open the [free Kakuro Solver](/) with a 7×7, or read a total in the [combination tables](/kakuro-combinations) and see whether the reasoning clicks.
+- **Start with Sudoku** if you would rather hunt for patterns than add. Nothing here will be unfamiliar: rows, columns and boxes, no arithmetic.
+- **If you already solve one**, try the other for a week before deciding. The unfamiliar constraint fades faster than people expect.
+
+Whichever you pick, learn the rules first. [Kakuro rules](/learn/kakuro-rules) is short, and the [combination tables](/kakuro-combinations) remove the lookup that slows a first week.
 
 ## What to take away
 

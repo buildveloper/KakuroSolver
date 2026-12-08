@@ -46,9 +46,9 @@ export const articleSeo: Record<string, ArticleSeo> = {
       "Kakuro 3-cell combinations for every total from 6 to 24, with counts, forced digits, and the sums that decide a single cell.",
   },
   "four-cell-combinations": {
-    titleTag: "Kakuro 4-Cell Combinations: Sums 10–30",
+    titleTag: "Kakuro 4-Cell Combinations: Every Sum 10–30",
     metaDescription:
-      "Kakuro 4-cell combinations from 10 to 30, why mid-range totals resist enumeration, and the subtraction check that replaces memorising.",
+      "Kakuro 4-cell combinations for every total 10 to 30: which totals are forced, which resist listing, and the subtraction check that replaces memorising.",
   },
   "five-cell-combinations": {
     titleTag: "Kakuro Five-Cell Combinations and How to Use Them",
@@ -91,9 +91,9 @@ export const articleSeo: Record<string, ArticleSeo> = {
       "Why some Kakuro grids are genuinely hard: low starting information, long runs, mid-range totals, and the technique depth a solve actually needs.",
   },
   "kakuro-vs-sudoku": {
-    titleTag: "Kakuro vs Sudoku: Which Is Harder?",
+    titleTag: "Kakuro vs Sudoku: Which to Start With?",
     metaDescription:
-      "Kakuro vs Sudoku compared: arithmetic versus positional constraints, how difficulty curves differ, and which solving skills actually transfer.",
+      "Kakuro vs Sudoku compared: grid and clues, how the numbers work, repeating digits, the logic each needs, and which one to try first.",
   },
   "kakuro-vs-cross-sums": {
     titleTag: "Kakuro vs Cross Sums: Same Puzzle, Two Names",
