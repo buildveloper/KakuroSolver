@@ -57,12 +57,37 @@ Run against a local production build (`next build` + `next start` on :3111).
 ### Host redirect note
 
 `http://kakurosolver.com/` was reported as **two 308 hops**
-(http apex → https apex → www) in `seo/indexing-report.md`. The rules added to
-`next.config.ts` produce a single **301** when the request reaches the Next
+(http apex → https apex → www) in `seo/indexing-report.md`. The apex rule added
+to `next.config.ts` produces a single **301** when the request reaches the Next
 server, which is what the local run shows. In production the host answers
 first, and its 308 cannot be changed from application code — so the live
 behaviour may still be two hops. **Unverified: not re-measured against
 `kakurosolver.com` from this environment.**
+
+#### A redirect loop was written and then removed
+
+An earlier version of `next.config.ts` also carried a rule matching the
+`www.kakurosolver.com` host, intended to catch `http://www` → `https://www`.
+Measured against a local production build:
+
+```
+https://www.kakurosolver.com/ja   ->  308  Location: https://www.kakurosolver.com/ja
+```
+
+A **redirect loop on the canonical host itself.** Next's redirect host matcher
+ignores the protocol, so the rule also matches an already-correct https request
+and sends it to the same URL. The rule is removed; the http→https upgrade for
+the canonical host is the host's job. Verified after the fix:
+
+| Request | Result |
+|---|---|
+| `https://www.kakurosolver.com/ja` | **200** |
+| `https://www.kakurosolver.com/learn/kakuro-vs-sudoku` | **200** |
+| `http://kakurosolver.com/ja` | **301** → `https://www.kakurosolver.com/ja` |
+| `https://kakurosolver.com/ja` | **301** → `https://www.kakurosolver.com/ja` |
+
+`tests/unit/redirects.test.ts` now asserts the self-redirecting rule is absent,
+because the failure is invisible until a real https request hits it.
 
 ### Search Console figures — carried forward, not re-measured
 

@@ -50,6 +50,16 @@ describe("redirects and canonical host", () => {
     expect(config).toContain("statusCode: 301");
   });
 
+  it("never redirects the canonical www host to itself", () => {
+    // Next's host matcher ignores the protocol, so a rule matching
+    // www.kakurosolver.com also matches a correct https request and redirects
+    // it to itself. Measured: https://www.kakurosolver.com/ja returned 308 with
+    // Location: https://www.kakurosolver.com/ja. The http->https upgrade for
+    // the canonical host has to be the host's job.
+    const config = read("next.config.ts");
+    expect(config).not.toContain('has: [{ type: "host", value: "www.kakurosolver.com" }]');
+  });
+
   it("does not put noindex or redirecting templates in the sitemap", () => {
     const sitemap = read("src", "app", "sitemap.ts");
     for (const path of ["/login", "/signup", "/stats", "/admin", "/puzzle", "/pricing", "/refunds"]) {
