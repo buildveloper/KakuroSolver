@@ -41,6 +41,15 @@ describe("redirects and canonical host", () => {
     }
   });
 
+  it("permanently redirects the bare apex host to https://www", () => {
+    const config = read("next.config.ts");
+    expect(config).toContain('has: [{ type: "host", value: "kakurosolver.com" }]');
+    expect(config).toContain('destination: "https://www.kakurosolver.com/:path*"');
+    // A 308 is permanent too, but the redirect was specified as 301, and
+    // `permanent: true` would silently emit 308.
+    expect(config).toContain("statusCode: 301");
+  });
+
   it("does not put noindex or redirecting templates in the sitemap", () => {
     const sitemap = read("src", "app", "sitemap.ts");
     for (const path of ["/login", "/signup", "/stats", "/admin", "/puzzle", "/pricing", "/refunds"]) {
