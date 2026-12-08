@@ -117,20 +117,108 @@ points can be adjusted from data. **The current cut points come from the
 distribution of accepted puzzles, which is a small sample** — treat them as
 provisional until the script has been run over a larger set.
 
-## 6. Existing puzzles in the database
+## 6. Existing puzzles in the database — measured
 
 `convex/auditPuzzles.ts` reports, per row, the solution count, whether a
 deduction-only solve finishes, and whether the search completed. It is
-**read-only**: nothing is deleted, regenerated or rewritten.
+**read-only**: nothing is deleted, regenerated or rewritten. Run against the
+production deployment on 2026-12-08:
 
 ```
-npx convex run auditPuzzles:run          # dev deployment
-npx convex run --prod auditPuzzles:run   # production
+npx convex run --prod auditPuzzles:run
 ```
 
-**Not yet run against production** — it needs a live Convex deployment. The
-output is a list of failing puzzle ids for approval; no puzzle is removed on the
-strength of it.
+| Table | Checked | Passing | Non-unique | Needs a guess | Unverified |
+|---|---:|---:|---:|---:|---:|
+| `dailyPuzzles` | 37 | **2** | 31 | 0 | 4 |
+| `practicePuzzles` | 20 | **1** | 15 | 0 | 4 |
+| **Total** | **57** | **3** | **46** | **0** | **8** |
+
+**54 of 57 existing puzzles fail the check.** Nothing was deleted.
+
+### The pattern is the diagnosis
+
+Almost every failure reports **exactly 2 solutions**. That is not chance — it is
+the generator.
+
+`generatePuzzleDetailed` never chooses clue totals and then searches for a grid
+that fits them. It builds a random layout, fills it with any valid assignment
+(`fillSolution` only enforces "no repeat in a run" and a loose
+room-to-manoeuvre check), and then **derives the clues from whatever fill it
+happened to produce**. The clues describe one arbitrary solution, and the
+layout's structure usually admits a second. The grid was published without
+anyone asking whether a second filling exists — and the old probe could not
+answer that question (see §2.1).
+
+That is also why the yield is ~1%: uniqueness is being *discovered*, not
+*constructed*.
+
+### Failing rows (for approval)
+
+`dailyPuzzles`, non-unique with a complete search:
+
+```
+2026-11-30 hard    2026-12-01 hard    2026-12-02 expert  2026-12-03 hard
+2026-12-04 medium  2026-12-05 hard    2026-12-06 expert  2026-12-07 hard
+2026-12-09 expert  2026-12-10 hard    2026-12-11 hard    2026-12-12 expert
+2026-12-13 hard    2026-12-16 expert  2026-12-17 hard    2026-12-18 hard
+2026-12-19 hard    2026-12-20 hard    2026-12-22 hard    2026-12-23 expert
+2026-12-24 expert  2026-12-25 hard    2026-12-26 hard    2026-12-27 expert
+2026-12-29 hard    2026-12-30 expert  2026-12-31 hard    2027-01-02 hard
+2027-01-03 expert  2027-01-04 hard    2027-01-05 medium
+```
+
+`dailyPuzzles`, search did not finish in the 3 s budget, so **not proven either
+way**:
+
+```
+2026-12-14 hard  2026-12-15 expert  2026-12-21 expert  2027-01-06 expert
+```
+
+`practicePuzzles`, non-unique with a complete search:
+
+```
+practice-easy-1796445897962-1     practice-easy-1796445898023-2
+practice-medium-1796445898099-0   practice-medium-1796445898291-1
+practice-medium-1796445898896-2   practice-easy-1796446252669-0
+practice-easy-1796446252859-1     practice-easy-1796446252955-2
+practice-medium-1796446253050-0   practice-medium-1796446253929-2
+practice-hard-1796446258933-1     practice-expert-1796498407274-2
+practice-expert-1796509207215-0   practice-expert-1796534407218-2
+practice-expert-1796599207280-1
+```
+
+`practicePuzzles`, budget exhausted, not proven:
+
+```
+practice-hard-1796445899579-0     practice-medium-1796446253230-1
+practice-hard-1796448008005-1     practice-hard-1796448008574-2
+```
+
+Two of the non-unique rows *are* deduction-only
+(`2026-12-04`, `2027-01-05`, `practice-expert-1796509207215-0`); they fail on
+the solution count alone.
+
+### What this means operationally
+
+The gate is correct, but it rejects roughly 99 candidates in 100, so the daily
+cron will often create nothing and the buffer will drain. **That is the most
+important consequence of this change and it needs a decision.**
+
+Options, in order of preference:
+
+1. **Constrain the generator rather than filtering it** — choose clue totals
+   first, solve for a layout, then remove cells one at a time while the
+   solution stays unique. That is the standard construction for this puzzle
+   type, and it turns uniqueness into a property you build in rather than a
+   lottery you win.
+2. **Keep filtering** and raise the attempt and time budgets. The yield stays
+   ~1%, so a daily puzzle costs minutes of CPU and some days produce nothing.
+3. **Publish as-is** and accept ambiguous puzzles. Not recommended: a solver can
+   find a valid answer the site calls wrong.
+
+**Awaiting approval: delete the 54 failing rows?** They are listed above by date
+and seed. None have been removed.
 
 ## 7. Tests
 
