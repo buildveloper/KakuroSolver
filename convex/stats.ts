@@ -2,6 +2,7 @@ import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { ensureAppUser, requireAuthId } from "./users";
+import { matchesSolution } from "../src/lib/kakuro/verify";
 
 const difficulty = v.union(
   v.literal("easy"),
@@ -43,6 +44,12 @@ export const recordSolve = mutation({
     hintsUsed: v.number(),
     aiUsed: v.number(),
     grid: v.string(),
+    /**
+     * The digits the player filled, row-major over white cells. A daily solve is
+     * scored against the stored solution, so taking a time from the board
+     * requires actually submitting the answer.
+     */
+    values: v.optional(v.array(v.number())),
     dateKey: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
@@ -50,6 +57,18 @@ export const recordSolve = mutation({
 
     const authUserId = await requireAuthId(ctx);
     const user = await ensureAppUser(ctx, authUserId);
+
+    let verified = true;
+    if (args.mode === "daily") {
+      if (!args.dateKey) return { recorded: false, reason: "unverified" };
+      const puzzle = await ctx.db
+        .query("dailyPuzzles")
+        .withIndex("by_date", (q) => q.eq("dateKey", args.dateKey!))
+        .unique();
+      if (!puzzle) return { recorded: false, reason: "unverified" };
+      verified = matchesSolution(puzzle.solution, args.values ?? []);
+      if (!verified) return { recorded: false, reason: "mismatch" };
+    }
 
     const now = Date.now();
     const today = dayKey();
@@ -65,7 +84,7 @@ export const recordSolve = mutation({
       steps: args.steps,
       hintsUsed: args.hintsUsed,
       aiUsed: args.aiUsed,
-      verified: true,
+      verified,
       solvedAt: now,
     });
 

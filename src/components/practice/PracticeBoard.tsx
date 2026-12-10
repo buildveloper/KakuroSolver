@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -29,8 +29,18 @@ function ConnectedPractice() {
   const submit = useMutation(api.practice.submitPractice);
 
   const [startedAt, setStartedAt] = useState<number | null>(null);
-  const [outcome, setOutcome] = useState<{ rating: number; delta: number } | null>(null);
+  const [outcome, setOutcome] = useState<{
+    rating: number;
+    previous: number;
+    delta: number;
+  } | null>(null);
   const [busy, setBusy] = useState(false);
+
+  const puzzleKey = next && next.ok ? next.puzzleId : null;
+  useEffect(() => {
+    // The clock for the give-up path; a win takes its time from the solver.
+    setStartedAt(puzzleKey ? Date.now() : null);
+  }, [puzzleKey]);
 
   if (me === undefined || next === undefined) return <Skeleton className="h-72 w-full" />;
 
@@ -76,13 +86,19 @@ function ConnectedPractice() {
   // callbacks below; narrowing on `next` itself does not cross the closure.
   const puzzle = next;
 
-  async function handleSolved(solved: boolean) {
+  async function submitAttempt(gaveUp: boolean, seconds: number, values?: number[]) {
     if (busy) return;
     setBusy(true);
-    const seconds = startedAt ? Math.round((Date.now() - startedAt) / 1000) : 0;
     try {
-      const result = await submit({ puzzleId: puzzle.puzzleId, solved, seconds });
-      if (result.ok) setOutcome({ rating: result.rating, delta: result.delta });
+      const result = await submit({
+        puzzleId: puzzle.puzzleId,
+        seconds,
+        values,
+        gaveUp,
+      });
+      if (result.ok) {
+        setOutcome({ rating: result.rating, previous: result.previous, delta: result.delta });
+      }
     } finally {
       setBusy(false);
     }
@@ -116,16 +132,21 @@ function ConnectedPractice() {
 
       {outcome && (
         <p role="status" className="rounded-control border border-line px-4 py-3 text-sm text-ink-muted">
-          {t("recorded", { delta: outcome.delta, rating: outcome.rating })}
+          {t("recorded", {
+            delta: outcome.delta,
+            rating: outcome.rating,
+            from: outcome.previous,
+            to: outcome.rating,
+          })}
         </p>
       )}
 
       <Solver
         initialGrid={puzzle.grid}
         mode="practice"
-        onSolved={() => {
-          if (startedAt == null) setStartedAt(Date.now());
-          void handleSolved(true);
+        difficulty={puzzle.difficulty}
+        onChecked={(_outcome, seconds, values) => {
+          void submitAttempt(false, seconds, values);
         }}
       />
 
@@ -135,8 +156,8 @@ function ConnectedPractice() {
           variant="ghost"
           disabled={busy}
           onClick={() => {
-            setStartedAt(Date.now());
-            void handleSolved(false);
+            const seconds = startedAt ? Math.round((Date.now() - startedAt) / 1000) : 0;
+            void submitAttempt(true, seconds);
           }}
         >
           {t("gaveUp")}

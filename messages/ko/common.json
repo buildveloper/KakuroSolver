@@ -183,7 +183,18 @@
     "tryAnotherPhoto": "다른 사진 시도",
     "enterManually": "단서 직접 입력",
     "validationTitle": "이 단서들을 확인하세요",
-    "saveLimit": "저장 가능한 퍼즐 한도({limit}개)에 도달했습니다. 하나를 삭제하면 새로 저장할 수 있습니다."
+    "saveLimit": "저장 가능한 퍼즐 한도({limit}개)에 도달했습니다. 하나를 삭제하면 새로 저장할 수 있습니다.",
+    "check": "Check",
+    "editCluesHint": "Click the top-right of a clue cell for Across or the bottom-left for Down, then type the total. Click any cell to make it black.",
+    "checkHint": "Fill every cell, then press Check. Only a complete, correct grid counts — checking early cannot score.",
+    "checkCorrect": "Solved — every cell is filled and every run matches its clue.",
+    "checkIncomplete": "{count} cells are still empty.",
+    "checkWrong": "Not solved yet — check the highlighted cells.",
+    "revealedNotRecorded": "This answer was revealed, so it is not recorded on the leaderboards.",
+    "answerShown": "The full answer is shown.",
+    "replaySteps": "Replay the steps",
+    "replayHint": "Replaying the deduction log — this is a partial view, not the answer.",
+    "backToAnswer": "Back to the answer"
   },
   "combinations": {
     "title": "카쿠로 조합",
@@ -557,7 +568,7 @@
     "level_hard": "어려움",
     "level_expert": "전문가",
     "progress": "{attempted}회 시도 중 {solved}개 성공",
-    "recorded": "기록했습니다. 레이팅 {delta, number, signed} → {rating}.",
+    "recorded": "Recorded. Rating {from} → {to} ({delta, number, signed}).",
     "nextPuzzle": "다음 퍼즐",
     "gaveUp": "이 문제는 못 풀었습니다",
     "ratingNote": "레이팅이 다음 퍼즐을 정합니다. 풀면 오르고, 놓치면 내려갑니다. 레이팅은 기기를 넘어 유지되어야 하므로 계정이 필요합니다.",

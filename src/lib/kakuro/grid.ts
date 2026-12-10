@@ -266,3 +266,26 @@ export function countRuns(grid: Grid, direction: RunDirection): number {
 export function whiteCellCount(grid: Grid): number {
   return grid.cells.filter((c) => c.kind === "white").length;
 }
+
+/**
+ * Runs whose filled digits cannot be right: a duplicate, a wrong sum, or an
+ * empty cell in a completed grid. Used to point at mistakes after Check without
+ * revealing the answer.
+ */
+export function mismatchedRuns(grid: Grid): Run[] {
+  const wrong: Run[] = [];
+  for (const run of runsOf(grid)) {
+    const seen = new Set<number>();
+    let sum = 0;
+    let duplicate = false;
+    for (const idx of run.cells) {
+      const value = grid.cells[idx].value;
+      if (value == null) continue;
+      if (seen.has(value)) duplicate = true;
+      seen.add(value);
+      sum += value;
+    }
+    if (duplicate || sum !== run.sum) wrong.push(run);
+  }
+  return wrong;
+}

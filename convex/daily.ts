@@ -1,6 +1,7 @@
 import { v } from "convex/values";
 import { internalMutation, internalQuery, query } from "./_generated/server";
 import { generatePuzzleDetailed } from "../src/lib/kakuro/generate";
+import { matchesSolution } from "../src/lib/kakuro/verify";
 
 const difficulty = v.union(
   v.literal("easy"),
@@ -142,12 +143,35 @@ export const verifyDailySolution = query({
       .unique();
     if (!puzzle) return { valid: false };
 
-    const expected = puzzle.solution.cells
-      .map((cell) => (cell.kind === "white" ? cell.value ?? 0 : 0))
-      .filter((value, index) => puzzle.grid.cells[index].kind === "white");
+    return { valid: matchesSolution(puzzle.solution, args.values) };
+  },
+});
 
-    if (expected.length !== args.values.length) return { valid: false };
-    return { valid: expected.every((value, index) => value === args.values[index]) };
+/**
+ * Removes one published day so the generator can replace it.
+ *
+ * Used by `pregenerate:repairThin`, and only for a grid that fails the quality
+ * floor — a normal daily is never deleted. Recorded results for that day are
+ * removed too: they were times on a different puzzle, so keeping them would put
+ * incomparable entries on the leaderboard.
+ */
+export const deleteByDate = internalMutation({
+  args: { dateKey: v.string() },
+  handler: async (ctx, args) => {
+    const existing = await ctx.db
+      .query("dailyPuzzles")
+      .withIndex("by_date", (q) => q.eq("dateKey", args.dateKey))
+      .unique();
+    if (!existing) return { deleted: false };
+
+    const results = await ctx.db
+      .query("dailyResults")
+      .withIndex("by_date_time", (q) => q.eq("dateKey", args.dateKey))
+      .collect();
+    for (const result of results) await ctx.db.delete("dailyResults", result._id);
+
+    await ctx.db.delete("dailyPuzzles", existing._id);
+    return { deleted: true, clearedResults: results.length };
   },
 });
 

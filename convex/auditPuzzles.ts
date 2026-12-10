@@ -2,6 +2,7 @@ import { v } from "convex/values";
 import { internalAction, internalQuery } from "./_generated/server";
 import { internal } from "./_generated/api";
 import { checkPuzzle } from "../src/lib/kakuro/solver";
+import { minWhiteCells } from "../src/lib/kakuro/generate";
 import type { Grid } from "../src/lib/kakuro/types";
 
 /**
@@ -60,9 +61,9 @@ export const run = internalAction({
     };
 
     const failures: Failure[] = [];
-    const summary: Record<Table, { checked: number; passing: number; nonUnique: number; needsGuess: number; unverified: number }> = {
-      dailyPuzzles: { checked: 0, passing: 0, nonUnique: 0, needsGuess: 0, unverified: 0 },
-      practicePuzzles: { checked: 0, passing: 0, nonUnique: 0, needsGuess: 0, unverified: 0 },
+    const summary: Record<Table, { checked: number; passing: number; nonUnique: number; needsGuess: number; unverified: number; thin: number }> = {
+      dailyPuzzles: { checked: 0, passing: 0, nonUnique: 0, needsGuess: 0, unverified: 0, thin: 0 },
+      practicePuzzles: { checked: 0, passing: 0, nonUnique: 0, needsGuess: 0, unverified: 0, thin: 0 },
     };
 
     const inspect = (
@@ -83,6 +84,12 @@ export const run = internalAction({
         complete: check.complete,
       });
 
+      const whites = row.grid.cells.filter((cell) => cell.kind === "white").length;
+      if (whites < minWhiteCells(row.grid.width, row.grid.height)) {
+        bucket.thin++;
+        failures.push(failure());
+        return;
+      }
       if (!check.complete) {
         bucket.unverified++;
         failures.push(failure());

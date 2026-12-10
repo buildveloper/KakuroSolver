@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMutation } from "convex/react";
 import { useTranslations } from "next-intl";
-import type { Grid, RunDirection, SolveResult } from "@/lib/kakuro/types";
-import { solveGrid } from "@/lib/kakuro/solver";
-import { colOf, rowOf, runLookup, runsForClue, validateGrid } from "@/lib/kakuro/grid";
+import type { Difficulty, Grid, RunDirection, SolveResult } from "@/lib/kakuro/types";
+import { isSolvedCorrectly, solveGrid } from "@/lib/kakuro/solver";
+import { colOf, mismatchedRuns, rowOf, runLookup, runsForClue, validateGrid } from "@/lib/kakuro/grid";
 import { marksForRun } from "@/lib/kakuro/marks";
 import { setMarkMode, useMarkMode } from "@/lib/kakuro/markMode";
 import { encodeGrid } from "@/lib/kakuro/encode";
+import { whiteValues } from "@/lib/kakuro/verify";
 import {
   cluesChanged,
   commitEliminations,
@@ -21,7 +22,11 @@ import {
   type EliminationHistory,
 } from "@/lib/kakuro/eliminations";
 import { api } from "../../../convex/_generated/api";
-import { KakuroGrid, useRunCombinationSummary } from "@/components/grid/KakuroGrid";
+import {
+  KakuroGrid,
+  useRunCombinationSummary,
+  type GridInteraction,
+} from "@/components/grid/KakuroGrid";
 import { Button } from "@/components/ui/Button";
 import { Card, EmptyState, ErrorState } from "@/components/ui/Card";
 import { StepList } from "@/components/solver/StepList";
@@ -32,15 +37,27 @@ import { StatsBar } from "@/components/solver/StatsBar";
 import { OcrImport } from "@/components/solver/OcrImport";
 import { hasConvex } from "@/components/providers/ConvexClientProvider";
 
+export type CheckOutcome = "correct" | "wrong" | "incomplete";
+
 export interface SolverProps {
   initialGrid: Grid;
   maxSize?: number;
   mode?: "custom" | "daily" | "practice";
   dateKey?: string;
+  difficulty?: Difficulty;
   onSolved?: (result: SolveResult, seconds: number) => void;
+  onChecked?: (outcome: CheckOutcome, seconds: number, values: number[]) => void;
   onSave?: (grid: Grid) => void;
   onShare?: (grid: Grid) => void;
   onUpload?: () => void;
+}
+
+function defaultInteraction(grid: Grid, mode: "custom" | "daily" | "practice"): GridInteraction {
+  if (mode !== "custom") return "play";
+  const hasClue = grid.cells.some(
+    (cell) => cell.kind === "black" && ((cell.across ?? 0) > 0 || (cell.down ?? 0) > 0),
+  );
+  return hasClue ? "play" : "clue-edit";
 }
 
 export function Solver({
@@ -48,7 +65,9 @@ export function Solver({
   maxSize = 21,
   mode = "custom",
   dateKey,
+  difficulty,
   onSolved,
+  onChecked,
   onSave,
   onShare,
   onUpload,
@@ -61,7 +80,15 @@ export function Solver({
   const savePuzzle = useMutation(api.stats.savePuzzle);
   const connected = hasConvex();
 
+  // Daily and practice are check-only: pressing the primary button never
+  // reveals the answer, so a time or a rating can only come from the player's
+  // own digits.
+  const checkOnly = mode === "daily" || mode === "practice";
+
   const [grid, setGrid] = useState<Grid>(initialGrid);
+  const [interaction, setInteraction] = useState<GridInteraction>(() =>
+    defaultInteraction(initialGrid, mode),
+  );
   const [selected, setSelected] = useState<number | null>(null);
   const [selectedClue, setSelectedClue] = useState<{
     cellIndex: number;
@@ -72,6 +99,10 @@ export function Solver({
   const eliminations = eliminationsHistory.present;
   const [result, setResult] = useState<SolveResult | null>(null);
   const [revealed, setRevealed] = useState<Grid | null>(null);
+  const [replaying, setReplaying] = useState(false);
+  const [check, setCheck] = useState<CheckOutcome | null>(null);
+  const [emptyCount, setEmptyCount] = useState(0);
+  const [validationShown, setValidationShown] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -86,14 +117,19 @@ export function Solver({
 
   useEffect(() => {
     setGrid(initialGrid);
+    setInteraction(defaultInteraction(initialGrid, mode));
     setSelected(null);
     setSelectedClue(null);
     setEliminationsHistory(emptyHistory());
     setResult(null);
     setRevealed(null);
+    setReplaying(false);
+    setCheck(null);
+    setEmptyCount(0);
+    setValidationShown(false);
     setStepIndex(0);
     setElapsed(0);
-  }, [initialGrid]);
+  }, [initialGrid, mode]);
 
   useEffect(() => {
     if (!notice) return;
@@ -214,6 +250,16 @@ export function Solver({
     [validation],
   );
 
+  /** Cells in runs that do not add up, used to point at mistakes after Check. */
+  const wrongCells = useMemo(() => {
+    if (check !== "wrong") return [];
+    const set = new Set<number>();
+    for (const run of mismatchedRuns(grid)) {
+      for (const idx of run.cells) set.add(idx);
+    }
+    return [...set];
+  }, [check, grid]);
+
   const handleSelectCell = useCallback(
     (index: number | null) => {
       // Keep the clue panel open while the visitor enters a digit in its run;
@@ -241,9 +287,54 @@ export function Solver({
       }
       setGrid(next);
       setResult(null);
+      setRevealed(null);
+      setReplaying(false);
+      setCheck(null);
+      setValidationShown(false);
       setStepIndex(0);
+
+      // A new or cleared grid is a puzzle being entered, not solved: switch to
+      // clue editing so the first click draws a wall. Typing a digit or moving
+      // a mark must not change the mode.
+      const hadClue = grid.cells.some(
+        (cell) => cell.kind === "black" && ((cell.across ?? 0) > 0 || (cell.down ?? 0) > 0),
+      );
+      const hasClue = next.cells.some(
+        (cell) => cell.kind === "black" && ((cell.across ?? 0) > 0 || (cell.down ?? 0) > 0),
+      );
+      const resized = grid.width !== next.width || grid.height !== next.height;
+      if (mode === "custom" && !hasClue && (hadClue || resized)) {
+        setInteraction("clue-edit");
+      }
     },
-    [grid],
+    [grid, mode],
+  );
+
+  const handleToggleWall = useCallback(
+    (index: number) => {
+      const width = grid.width;
+      const row = Math.floor(index / width);
+      const cells = grid.cells.map((cell, i) => {
+        if (i !== index) return cell;
+        return cell.kind === "white"
+          ? { kind: "black" as const, across: null, down: null, value: null }
+          : { kind: "white" as const, across: null, down: null, value: null };
+      });
+
+      // A wall that appears also ends the run owned by the clue to its left
+      // and the clue above it, so their totals no longer describe anything.
+      if (grid.cells[index].kind === "white") {
+        const left = index - 1;
+        const above = index - width;
+        if (index % width > 0 && cells[left]?.kind === "black") cells[left].across = null;
+        if (row > 0 && cells[above]?.kind === "black") cells[above].down = null;
+      }
+
+      handleGridChange({ ...grid, cells });
+      setSelected(null);
+      setSelectedClue(null);
+    },
+    [grid, handleGridChange],
   );
 
   useEffect(() => {
@@ -261,9 +352,82 @@ export function Solver({
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [selectedClue]);
 
+  const finishTimer = useCallback(() => {
+    const seconds =
+      elapsed > 0
+        ? elapsed
+        : Math.max(1, Math.round((Date.now() - (startedAt ?? Date.now())) / 1000));
+    setStartedAt(null);
+    return seconds;
+  }, [elapsed, startedAt]);
+
+  /**
+   * Check-only mode. Nothing is revealed: the outcome comes from the digits the
+   * player placed, so pressing Check early can never produce a win.
+   */
+  const handleCheck = useCallback(() => {
+    // A confirmed solve is final; checking again would record the same solve
+    // twice.
+    if (check === "correct") return;
+
+    setSelectedClue(null);
+    setSelected(null);
+    setValidationShown(true);
+
+    if (!validation.ok) return;
+
+    const empty = grid.cells.filter((cell) => cell.kind === "white" && cell.value == null).length;
+    setEmptyCount(empty);
+
+    let outcome: CheckOutcome;
+    if (empty > 0) outcome = "incomplete";
+    else outcome = isSolvedCorrectly(grid) ? "correct" : "wrong";
+
+    setCheck(outcome);
+    setResult(null);
+    setRevealed(null);
+
+    if (outcome === "correct") {
+      const seconds = finishTimer();
+      onChecked?.(outcome, seconds, whiteValues(grid));
+
+      // The daily has no reveal path, so a correct Check is the solve. The
+      // server verifies the digits against the stored solution before it counts.
+      if (connected && mode === "daily" && dateKey) {
+        void recordSolve({
+          mode,
+          difficulty: difficulty ?? "medium",
+          width: grid.width,
+          height: grid.height,
+          seconds,
+          steps: 0,
+          hintsUsed: 0,
+          aiUsed: 0,
+          grid: encodeGrid(grid),
+          values: whiteValues(grid),
+          dateKey,
+        }).catch(() => {
+          // Best effort: an offline or signed-out visitor still gets the check.
+        });
+      }
+    }
+  }, [
+    grid,
+    validation,
+    onChecked,
+    finishTimer,
+    connected,
+    mode,
+    dateKey,
+    difficulty,
+    recordSolve,
+    check,
+  ]);
+
   const handleSolve = useCallback(() => {
     setSelectedClue(null);
     setSelected(null);
+    setValidationShown(true);
 
     if (!validation.ok) {
       setResult({
@@ -277,41 +441,73 @@ export function Solver({
       return;
     }
 
+    // A grid the player already completed correctly is a solve; a grid they
+    // asked the solver to fill is a reveal and is never recorded.
+    const solvedByPlayer = isSolvedCorrectly(grid);
+
     setBusy(true);
-    const wallStart = performance.now();
 
     window.setTimeout(() => {
       const solved = solveGrid(grid, { budgetMs: 3000, nodeCap: 40000 });
-      setResult(solved);
-      setStepIndex(0);
       setBusy(false);
 
-      if (solved.status === "solved" && solved.solution) {
-        setRevealed(solved.solution);
-        const seconds = elapsed > 0 ? elapsed : Math.max(1, Math.round((Date.now() - (startedAt ?? Date.now())) / 1000));
-        setStartedAt(null);
-        onSolved?.(solved, seconds);
+      if (solved.status !== "solved" || !solved.solution) {
+        setResult(solved);
+        return;
+      }
 
-        if (connected && mode !== "practice") {
-          void recordSolve({
-            mode,
-            difficulty: solved.difficulty ?? "medium",
-            width: grid.width,
-            height: grid.height,
-            seconds,
-            steps: solved.steps.length,
-            hintsUsed: 0,
-            aiUsed: 0,
-            grid: encodeGrid(grid),
-            dateKey: mode === "daily" ? dateKey : undefined,
-          }).catch(() => {
-            // Recording is best-effort: a signed-out or offline user still gets
-            // the full solve experience.
-          });
-        }
+      // Never call a partial or inconsistent filling "Solved".
+      if (!isSolvedCorrectly(solved.solution)) {
+        setResult({ ...solved, status: "unsolvable", solution: undefined });
+        return;
+      }
+
+      setResult(solved);
+      setRevealed(solved.solution);
+      setReplaying(false);
+      setStepIndex(0);
+
+      if (!solvedByPlayer) {
+        setNotice(t("revealedNotRecorded"));
+        return;
+      }
+
+      const seconds = finishTimer();
+      onSolved?.(solved, seconds);
+
+      if (connected && mode !== "practice") {
+        void recordSolve({
+          mode,
+          difficulty: solved.difficulty ?? difficulty ?? "medium",
+          width: grid.width,
+          height: grid.height,
+          seconds,
+          steps: solved.steps.length,
+          hintsUsed: 0,
+          aiUsed: 0,
+          grid: encodeGrid(grid),
+          values: whiteValues(grid),
+          dateKey: mode === "daily" ? dateKey : undefined,
+        }).catch(() => {
+          // Recording is best-effort: a signed-out or offline user still gets
+          // the full solve experience.
+        });
       }
     }, 0);
-  }, [grid, validation, onSolved, recordSolve, connected, mode, dateKey, elapsed, startedAt]);
+  }, [
+    grid,
+    validation,
+    onSolved,
+    recordSolve,
+    connected,
+    mode,
+    dateKey,
+    difficulty,
+    t,
+    finishTimer,
+  ]);
+
+  const handlePrimary = checkOnly ? handleCheck : handleSolve;
 
   useEffect(() => {
     if (startedAt == null && grid.cells.some((c) => c.kind === "white" && c.value != null)) {
@@ -319,9 +515,13 @@ export function Solver({
     }
   }, [grid, startedAt]);
 
+  /**
+   * The answer is shown whole on Solve. Replaying walks the deduction log, but
+   * that is opt-in: a partial replay must never be mistaken for the solution.
+   */
   const displayGrid = useMemo(() => {
     if (!revealed || !result || result.status !== "solved") return grid;
-    if (visibleSteps.length === 0) return grid;
+    if (!replaying || visibleSteps.length === 0) return revealed;
 
     const applied = new Map<number, number>();
     for (const step of visibleSteps.slice(0, stepIndex + 1)) {
@@ -335,7 +535,7 @@ export function Solver({
         return { ...cell, value: applied.get(i) ?? null };
       }),
     };
-  }, [grid, revealed, result, visibleSteps, stepIndex]);
+  }, [grid, revealed, result, replaying, visibleSteps, stepIndex]);
 
   const handleShare = useCallback(async () => {
     const url = `${window.location.origin}/puzzle/${encodeGrid(grid)}`;
@@ -371,15 +571,19 @@ export function Solver({
   const handleOcrApply = useCallback(
     (next: Grid) => {
       setGrid(next);
+      setInteraction(defaultInteraction(next, mode));
       setResult(null);
       setRevealed(null);
+      setReplaying(false);
+      setCheck(null);
+      setValidationShown(false);
       setStepIndex(0);
       setSelected(null);
       setSelectedClue(null);
       setEliminationsHistory(emptyHistory());
       setNotice(t("ocrReview"));
     },
-    [t],
+    [mode, t],
   );
 
   return (
@@ -395,10 +599,14 @@ export function Solver({
           grid={grid}
           onChange={(next) => {
             setRevealed(null);
+            setReplaying(false);
             handleGridChange(next);
           }}
-          onUpload={() => setOcrOpen(true)}
+          onUpload={checkOnly ? undefined : () => setOcrOpen(true)}
           maxSize={maxSize}
+          showChrome={!checkOnly}
+          interaction={mode === "custom" ? interaction : undefined}
+          onInteractionChange={mode === "custom" ? setInteraction : undefined}
         />
 
         <Card className="min-w-0 p-3 sm:p-4">
@@ -412,8 +620,10 @@ export function Solver({
             onSelect={handleSelectCell}
             selectedClue={selectedClue}
             onSelectClue={handleSelectClue}
+            interaction={mode === "custom" ? interaction : "play"}
+            onToggleWall={mode === "custom" ? handleToggleWall : undefined}
             highlight={highlight}
-            invalidCells={invalidCells}
+            invalidCells={[...(validationShown ? invalidCells : []), ...wrongCells]}
             marks={marks}
             labels={{
               grid: (w, h) => a11y("gridLabel", { width: w, height: h }),
@@ -427,6 +637,10 @@ export function Solver({
             }}
           />
         </Card>
+
+        {mode === "custom" && interaction === "clue-edit" && (
+          <p className="text-sm text-ink-muted">{t("editCluesHint")}</p>
+        )}
 
         <p className="sr-only" role="status" aria-live="polite" data-testid="marks-live">
           {markNotice ?? ""}
@@ -476,8 +690,12 @@ export function Solver({
         )}
 
         <div className="flex flex-wrap items-center gap-2">
-          <Button size="lg" onClick={handleSolve} disabled={busy || grid.cells.every((c) => c.kind === "black")}>
-            {busy ? t("solving") : t("solve")}
+          <Button
+            size="lg"
+            onClick={handlePrimary}
+            disabled={busy || grid.cells.every((c) => c.kind === "black")}
+          >
+            {busy ? t("solving") : checkOnly ? t("check") : t("solve")}
           </Button>
           <Button
             variant="secondary"
@@ -488,6 +706,8 @@ export function Solver({
               });
               setResult(null);
               setRevealed(null);
+              setReplaying(false);
+              setCheck(null);
               setStepIndex(0);
             }}
           >
@@ -512,7 +732,25 @@ export function Solver({
           </p>
         )}
 
-        {!validation.ok && grid.cells.some((c) => c.kind === "white") && (
+        {check === "correct" && (
+          <p role="status" className="text-sm font-medium text-ok">
+            {t("checkCorrect")}
+          </p>
+        )}
+
+        {check === "wrong" && (
+          <p role="status" className="text-sm font-medium text-danger">
+            {t("checkWrong")}
+          </p>
+        )}
+
+        {check === "incomplete" && (
+          <p role="status" className="text-sm text-ink-muted">
+            {t("checkIncomplete", { count: emptyCount })}
+          </p>
+        )}
+
+        {validationShown && !validation.ok && grid.cells.some((c) => c.kind === "white") && (
           <ErrorState
             title={t("invalidClues")}
             description={validationDescription(validation.issues[0], v)}
@@ -534,24 +772,61 @@ export function Solver({
           <CombinationPanel across={runSummary.across} down={runSummary.down} />
         )}
 
-        {result?.status === "solved" && (
+        {result?.status === "solved" && visibleSteps.length > 0 && (
           <Card className="p-4">
+            {replaying ? (
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <p className="text-xs text-ink-muted">{t("replayHint")}</p>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    setPlaying(false);
+                    setReplaying(false);
+                    setStepIndex(0);
+                  }}
+                >
+                  {t("backToAnswer")}
+                </Button>
+              </div>
+            ) : (
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <p className="text-xs text-ink-muted">{t("answerShown")}</p>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    setPlaying(false);
+                    setReplaying(true);
+                    setStepIndex(0);
+                  }}
+                >
+                  {t("replaySteps")}
+                </Button>
+              </div>
+            )}
             <StepList
               steps={visibleSteps}
               current={stepIndex}
               onSelect={(index) => {
                 setPlaying(false);
+                setReplaying(true);
                 setStepIndex(index);
               }}
               onPrev={() => {
                 setPlaying(false);
+                setReplaying(true);
                 setStepIndex((i) => Math.max(0, i - 1));
               }}
               onNext={() => {
                 setPlaying(false);
+                setReplaying(true);
                 setStepIndex((i) => Math.min(visibleSteps.length - 1, i + 1));
               }}
-              onPlay={() => setPlaying((p) => !p)}
+              onPlay={() => {
+                setReplaying(true);
+                setPlaying((p) => !p);
+              }}
               playing={playing}
             />
           </Card>
@@ -565,9 +840,11 @@ export function Solver({
           <ErrorState title={t("timeout")} description={t("timeoutHelp")} />
         )}
 
-        {!result && (
+        {!result && check == null && (
           <Card className="p-4">
-            <p className="text-sm text-ink-muted">{t("instructions")}</p>
+            <p className="text-sm text-ink-muted">
+              {checkOnly ? t("checkHint") : t("instructions")}
+            </p>
           </Card>
         )}
       </div>

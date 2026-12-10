@@ -1,14 +1,13 @@
 "use client";
 
-import { useMemo } from "react";
 import { useQuery } from "convex/react";
 import { useTranslations } from "next-intl";
 import { api } from "../../../convex/_generated/api";
 import { Solver } from "@/components/solver/Solver";
 import { Card, EmptyState, Skeleton } from "@/components/ui/Card";
 import { hasConvex } from "@/components/providers/ConvexClientProvider";
-import { createEmptyGrid, cloneGrid } from "@/lib/kakuro/grid";
-import type { Grid } from "@/lib/kakuro/types";
+import { defaultGrid } from "@/lib/kakuro/defaultGrid";
+import type { Difficulty, Grid } from "@/lib/kakuro/types";
 
 export function DailyPuzzleLoader() {
   const enabled = hasConvex();
@@ -46,7 +45,12 @@ function DailyPuzzleConnected() {
         <Metric label={t("streak")} value="—" />
         <Metric label={t("solvedCount")} value="—" />
       </Card>
-      <Solver initialGrid={grid} mode="daily" dateKey={puzzle.dateKey} />
+      <Solver
+        initialGrid={grid}
+        mode="daily"
+        dateKey={puzzle.dateKey}
+        difficulty={puzzle.difficulty as Difficulty}
+      />
       <DailyLeaderboard dateKey={puzzle.dateKey} />
     </div>
   );
@@ -85,16 +89,12 @@ function DailyLeaderboard({ dateKey }: { dateKey: string }) {
 }
 
 /**
- * Without a Convex deployment there is no shared daily puzzle, so offer a
- * deterministic practice grid rather than an empty page.
+ * Without a Convex deployment there is no shared daily puzzle. Serve the same
+ * verified demo grid the homepage uses, so the page still offers a real puzzle
+ * to check rather than an empty grid with no clues.
  */
 function DailyPuzzleLocal() {
   const t = useTranslations("daily");
-  const grid = useMemo(() => {
-    const today = new Date().toISOString().slice(0, 10);
-    const size = Number(today.slice(-1)) % 3 === 0 ? 9 : 7;
-    return cloneGrid(createEmptyGrid(size, size));
-  }, []);
 
   return (
     <div className="flex flex-col gap-6">
@@ -104,7 +104,7 @@ function DailyPuzzleLocal() {
           everyone.
         </p>
       </Card>
-      <Solver initialGrid={grid} />
+      <Solver initialGrid={defaultGrid} mode="daily" />
     </div>
   );
 }

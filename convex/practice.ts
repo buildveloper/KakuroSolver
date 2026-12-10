@@ -4,6 +4,7 @@ import { internal } from "./_generated/api";
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { requireAuthId } from "./users";
 import { generatePuzzleDetailed } from "../src/lib/kakuro/generate";
+import { matchesSolution } from "../src/lib/kakuro/verify";
 
 /**
  * Unlimited free practice, in the spirit of the site: no daily cap, no plan.
@@ -35,6 +36,22 @@ const BANDS = {
 
 const levelFor = (rating: number) =>
   rating < 1050 ? "easy" : rating < 1350 ? "medium" : rating < 1650 ? "hard" : "expert";
+
+function generatePractice(
+  size: number,
+  level: (typeof DIFFICULTIES)[number],
+  seed: string,
+) {
+  return generatePuzzleDetailed({
+    width: size,
+    height: size,
+    difficulty: level,
+    seed,
+    attempts: 2000,
+    fillBias: "extreme",
+    budgetMs: 20000,
+  });
+}
 
 const gridValidator = v.object({
   width: v.number(),
@@ -102,15 +119,18 @@ export const nextPuzzle = query({
 });
 
 /**
- * Records an attempt and moves the rating. The solution is never sent to the
- * client, so a wrong `solved` claim cannot be verified here — the rating is a
- * practice signal, not a competitive anti-cheat scoreboard.
+ * Records an attempt and moves the rating.
+ *
+ * The only way to claim a win is to send the digits you filled. They are checked
+ * against the stored solution, so pressing a button without solving cannot gain
+ * rating — a `solved` claim that does not match is scored as a loss.
  */
 export const submitPractice = mutation({
   args: {
     puzzleId: v.id("practicePuzzles"),
-    solved: v.boolean(),
     seconds: v.number(),
+    values: v.optional(v.array(v.number())),
+    gaveUp: v.optional(v.boolean()),
   },
   handler: async (ctx, args) => {
     const ownerKey = await requireAuthId(ctx);
@@ -126,6 +146,8 @@ export const submitPractice = mutation({
       .first();
     if (previous) return { ok: false as const, reason: "duplicate" as const };
 
+    const solved = !args.gaveUp && matchesSolution(puzzle.solution, args.values ?? []);
+
     const stats = await ctx.db
       .query("userStats")
       .withIndex("by_owner", (q) => q.eq("ownerKey", ownerKey))
@@ -133,13 +155,13 @@ export const submitPractice = mutation({
 
     const rating = stats?.rating ?? START_RATING;
     const expected = expectedScore(rating, puzzle.rating);
-    const delta = Math.round(K_FACTOR * ((args.solved ? 1 : 0) - expected));
+    const delta = Math.round(K_FACTOR * ((solved ? 1 : 0) - expected));
     const next = Math.max(100, rating + delta);
 
     await ctx.db.insert("practiceAttempts", {
       ownerKey,
       puzzleId: args.puzzleId,
-      solved: args.solved,
+      solved,
       seconds: Math.max(0, Math.round(args.seconds)),
       ratingDelta: delta,
       createdAt: Date.now(),
@@ -151,9 +173,29 @@ export const submitPractice = mutation({
         ratingPeak: Math.max(stats.ratingPeak ?? START_RATING, next),
         ratedCount: (stats.ratedCount ?? 0) + 1,
       });
+    } else {
+      // First rated attempt for this account: without a row the rating would
+      // silently reset to the starting value on the next load.
+      await ctx.db.insert("userStats", {
+        ownerKey,
+        solved: 0,
+        totalSeconds: 0,
+        bestSeconds: 0,
+        streakCurrent: 0,
+        streakBest: 0,
+        easy: 0,
+        medium: 0,
+        hard: 0,
+        expert: 0,
+        hints: 0,
+        aiCalls: 0,
+        rating: next,
+        ratingPeak: Math.max(START_RATING, next),
+        ratedCount: 1,
+      });
     }
 
-    return { ok: true as const, rating: next, delta, level: levelFor(next) };
+    return { ok: true as const, rating: next, previous: rating, delta, level: levelFor(next) };
   },
 });
 
@@ -267,16 +309,13 @@ export const generateBank = internalAction({
 
       for (let index = 0; index < wanted; index++) {
         const seed = `practice-${level}-${Date.now()}-${index}`;
-        const generated = generatePuzzleDetailed({
-          width: band.size,
-          height: band.size,
-          difficulty: level,
-          seed,
-          attempts: 10,
-          // Same publish gate as the daily puzzle: unique and deduction-only,
-          // or the grid is not served.
-          budgetMs: 20000,
-        });
+        // Same publish gate as the daily puzzle: unique and deduction-only,
+        // with the white-cell floor. Larger band sizes often cannot meet the
+        // floor with this generator, so fall back to 7×7 rather than leave the
+        // bank empty.
+        const generated =
+          generatePractice(band.size, level, seed) ??
+          (band.size === 7 ? null : generatePractice(7, level, `${seed}-7`));
         if (!generated) continue;
 
         await ctx.runMutation(internal.practice.insertBankPuzzle, {

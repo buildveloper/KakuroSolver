@@ -1,7 +1,9 @@
 import { v } from "convex/values";
-import { internalAction } from "./_generated/server";
+import { internalAction, internalQuery } from "./_generated/server";
 import { internal } from "./_generated/api";
-import { generatePuzzleDetailed } from "../src/lib/kakuro/generate";
+import { generatePuzzleDetailed, minWhiteCells, MIN_RUNS } from "../src/lib/kakuro/generate";
+import { runsOf } from "../src/lib/kakuro/grid";
+import type { Grid } from "../src/lib/kakuro/types";
 
 const DIFFICULTY_CYCLE = [
   "easy",
@@ -59,18 +61,15 @@ export const generateUpcoming = internalAction({
       }
 
       const size = dimensionsFor(key);
-      const generated = generatePuzzleDetailed({
-        width: size,
-        height: size,
-        difficulty: difficultyFor(key),
-        seed: `daily-${key}`,
-        attempts: 14,
-        // Every published grid must be unique and solvable by deduction alone;
-        // generatePuzzleDetailed enforces that via checkPuzzle. Uniqueness is
-        // rare in a random layout, so the search is wall-clock bounded and a
-        // null result is simply retried on the next run rather than served.
-        budgetMs: 20000,
-      });
+      const difficulty = difficultyFor(key);
+
+      // The scheduled size first, then 7×7. The random-layout generator meets
+      // the white-cell floor at 7×7 and 9×9 but not reliably at 11×11, so the
+      // fallback keeps the daily fresh and playable instead of repeating
+      // yesterday's puzzle. See docs/puzzle-uniqueness-audit.md.
+      const generated =
+        generateDaily(size, key, difficulty, "") ??
+        (size <= 9 ? null : generateDaily(7, key, difficulty, "-7"));
 
       if (!generated) {
         failed.push(key);
@@ -94,5 +93,116 @@ export const generateUpcoming = internalAction({
       dates: created,
       failedDates: failed,
     };
+  },
+});
+
+/**
+ * One generation attempt at a given size.
+ *
+ * The attempt count is only a ceiling; the wall-clock budget is the real limit,
+ * because most random layouts are rejected. Smallest-digit-first filling pushes
+ * clue sums toward their minimum, which is what lets a grid pass the uniqueness
+ * gate with enough white cells to be worth solving.
+ */
+function generateDaily(size: number, key: string, difficulty: ReturnType<typeof difficultyFor>, suffix: string) {
+  return generatePuzzleDetailed({
+    width: size,
+    height: size,
+    difficulty,
+    seed: `daily-${key}${suffix}`,
+    attempts: 20000,
+    fillBias: "extreme",
+    // Every published grid must be unique and solvable by deduction alone;
+    // generatePuzzleDetailed enforces that via checkPuzzle. Uniqueness is rare
+    // in a random layout, so the search is wall-clock bounded and a null result
+    // is retried on the next run rather than served.
+    budgetMs: 20000,
+  });
+}
+
+/**
+ * Replaces published days that a player would call broken.
+ *
+ * A grid is thin when it has fewer white cells or runs than the generator's own
+ * quality floor — today's 7×7 with four playable cells is the case this exists
+ * for. Any day not listed is left untouched.
+ */
+export const findThin = internalQuery({
+  args: { dateKeys: v.array(v.string()) },
+  handler: async (ctx, args): Promise<string[]> => {
+    const thin: string[] = [];
+    for (const dateKey of args.dateKeys) {
+      const puzzle = await ctx.db
+        .query("dailyPuzzles")
+        .withIndex("by_date", (q) => q.eq("dateKey", dateKey))
+        .unique();
+      if (!puzzle) continue;
+
+      const grid = puzzle.grid as Grid;
+      const whites = grid.cells.filter((cell) => cell.kind === "white").length;
+      const floor = minWhiteCells(grid.width, grid.height);
+      if (whites < floor || runsOf(grid).length < MIN_RUNS) thin.push(dateKey);
+    }
+    return thin;
+  },
+});
+
+export const repairThin = internalAction({
+  args: {
+    dateKeys: v.optional(v.array(v.string())),
+    maxRetries: v.optional(v.number()),
+  },
+  handler: async (
+    ctx,
+    args,
+  ): Promise<{
+    checked: number;
+    thin: string[];
+    repaired: string[];
+    failed: string[];
+  }> => {
+    const today = dateKeyFor(new Date());
+    const candidates = args.dateKeys ?? [today];
+    const retries = Math.min(Math.max(args.maxRetries ?? 3, 1), 6);
+
+    const thin = (await ctx.runQuery(internal.pregenerate.findThin, {
+      dateKeys: candidates,
+    })) as string[];
+
+    const repaired: string[] = [];
+    const failed: string[] = [];
+
+    for (const key of thin) {
+      const size = dimensionsFor(key);
+      const difficulty = difficultyFor(key);
+      let replaced = false;
+
+      for (let attempt = 0; attempt < retries && !replaced; attempt++) {
+        const generated =
+          generateDaily(size, key, difficulty, `-repair-${attempt}`) ??
+          (size <= 9
+            ? null
+            : generateDaily(7, key, difficulty, `-repair-7-${attempt}`));
+        if (!generated) continue;
+
+        // Generate before deleting: a failed repair must leave the old row in
+        // place rather than emptying the day.
+        const removed = await ctx.runMutation(internal.daily.deleteByDate, { dateKey: key });
+        if (!removed.deleted) break;
+
+        const inserted = await ctx.runMutation(internal.daily.insertPuzzle, {
+          dateKey: key,
+          grid: generated.puzzle,
+          solution: generated.solution,
+          difficulty: generated.difficulty,
+        });
+        replaced = inserted.inserted;
+      }
+
+      if (replaced) repaired.push(key);
+      else failed.push(key);
+    }
+
+    return { checked: candidates.length, thin, repaired, failed };
   },
 });

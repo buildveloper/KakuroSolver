@@ -183,7 +183,18 @@
     "tryAnotherPhoto": "Essayer une autre photo",
     "enterManually": "Saisir les indices manuellement",
     "validationTitle": "Vérifiez ces indices",
-    "saveLimit": "Vous avez atteint la limite de puzzles enregistrés ({limit}). Supprimez-en un pour en enregistrer un autre."
+    "saveLimit": "Vous avez atteint la limite de puzzles enregistrés ({limit}). Supprimez-en un pour en enregistrer un autre.",
+    "check": "Check",
+    "editCluesHint": "Click the top-right of a clue cell for Across or the bottom-left for Down, then type the total. Click any cell to make it black.",
+    "checkHint": "Fill every cell, then press Check. Only a complete, correct grid counts — checking early cannot score.",
+    "checkCorrect": "Solved — every cell is filled and every run matches its clue.",
+    "checkIncomplete": "{count} cells are still empty.",
+    "checkWrong": "Not solved yet — check the highlighted cells.",
+    "revealedNotRecorded": "This answer was revealed, so it is not recorded on the leaderboards.",
+    "answerShown": "The full answer is shown.",
+    "replaySteps": "Replay the steps",
+    "replayHint": "Replaying the deduction log — this is a partial view, not the answer.",
+    "backToAnswer": "Back to the answer"
   },
   "combinations": {
     "title": "Combinaisons de Kakuro",
@@ -557,7 +568,7 @@
     "level_hard": "Difficile",
     "level_expert": "Expert",
     "progress": "{solved} résolus sur {attempted} tentatives",
-    "recorded": "Enregistré. Note {delta, number, signed} → {rating}.",
+    "recorded": "Recorded. Rating {from} → {to} ({delta, number, signed}).",
     "nextPuzzle": "Puzzle suivant",
     "gaveUp": "Je n'ai pas pu terminer celui-ci",
     "ratingNote": "Votre note détermine le puzzle suivant. Résolvez-le et elle monte ; ratez-le et elle descend. Les notes nécessitent un compte pour vous suivre d'un appareil à l'autre.",

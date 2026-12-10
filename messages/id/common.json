@@ -183,7 +183,18 @@
     "tryAnotherPhoto": "Coba foto lain",
     "enterManually": "Masukkan petunjuk secara manual",
     "validationTitle": "Periksa petunjuk ini",
-    "saveLimit": "Anda telah mencapai batas teka-teki tersimpan ({limit}). Hapus satu untuk menyimpan yang baru."
+    "saveLimit": "Anda telah mencapai batas teka-teki tersimpan ({limit}). Hapus satu untuk menyimpan yang baru.",
+    "check": "Check",
+    "editCluesHint": "Click the top-right of a clue cell for Across or the bottom-left for Down, then type the total. Click any cell to make it black.",
+    "checkHint": "Fill every cell, then press Check. Only a complete, correct grid counts — checking early cannot score.",
+    "checkCorrect": "Solved — every cell is filled and every run matches its clue.",
+    "checkIncomplete": "{count} cells are still empty.",
+    "checkWrong": "Not solved yet — check the highlighted cells.",
+    "revealedNotRecorded": "This answer was revealed, so it is not recorded on the leaderboards.",
+    "answerShown": "The full answer is shown.",
+    "replaySteps": "Replay the steps",
+    "replayHint": "Replaying the deduction log — this is a partial view, not the answer.",
+    "backToAnswer": "Back to the answer"
   },
   "combinations": {
     "title": "Kombinasi Kakuro",
@@ -557,7 +568,7 @@
     "level_hard": "Sulit",
     "level_expert": "Ahli",
     "progress": "{solved} selesai dari {attempted} percobaan",
-    "recorded": "Terekam. Rating {delta, number, signed} → {rating}.",
+    "recorded": "Recorded. Rating {from} → {to} ({delta, number, signed}).",
     "nextPuzzle": "Teka-teki berikutnya",
     "gaveUp": "Saya tidak bisa menyelesaikan ini",
     "ratingNote": "Rating Anda menentukan teka-teki berikutnya. Selesaikan dan rating naik; gagal dan rating turun. Rating memerlukan akun agar tetap sama di semua perangkat.",

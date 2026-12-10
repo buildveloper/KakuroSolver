@@ -32,6 +32,12 @@ function shuffle<T>(items: T[], rng: () => number): T[] {
   return out;
 }
 
+// Smallest digit first. Filling this way pushes every run toward its minimum
+// sum, and minimum sums admit only one digit combination (e.g. a 4-cell run
+// totalling 10 can only be {1,2,3,4}). That is what lets the derived clue set
+// pin a board with a realistic number of white cells.
+const MIN_FIRST_DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
 function buildRandomLayout(width: number, height: number, rng: () => number, density: number): Grid {
   const cells = [];
   for (let r = 0; r < height; r++) {
@@ -84,6 +90,28 @@ function runsValid(grid: Grid): boolean {
 }
 
 /**
+ * Smallest playable grid.
+ *
+ * The random-layout generator can only reach a board this full when the runs
+ * are short enough for the clue sums to constrain the fill. 7×7 supports the
+ * 30% target; larger boards cannot reach it in a bounded search, so they get a
+ * documented minimum that still rejects the degenerate grids Adam hit. The
+ * construct-by-removal rewrite in docs/puzzle-uniqueness-audit.md is the real
+ * fix for the larger sizes.
+ */
+export function minWhiteCells(width: number, height: number): number {
+  const area = width * height;
+  if (area <= 81) return Math.max(8, Math.floor(area * 0.3));
+  // 11×11 and up cannot reach 30% within a bounded search on this generator.
+  // Keep a floor that still rejects the degenerate grids Adam hit; the
+  // construct-by-removal rewrite is the real fix for the larger sizes.
+  return Math.max(12, Math.floor(area * 0.15));
+}
+
+/** Fewest independent runs a solvable layout needs. */
+export const MIN_RUNS = 4;
+
+/**
  * A single-cell run is legal but degenerate: the clue states the digit, so it
  * gives away a free cell. Real puzzles avoid them. Turning such a cell black
  * merges its neighbours' runs, so repeat until the grid is clean or stable.
@@ -110,7 +138,7 @@ function removeSingleCellRuns(grid: Grid): boolean {
   return runsOf(grid).every((run) => run.cells.length >= 2);
 }
 
-function fillSolution(grid: Grid, rng: () => number): boolean {
+function fillSolution(grid: Grid, rng: () => number, bias: "extreme" | "shuffled"): boolean {
   const runs = runsOf(grid);
   const runsByCell: Run[][] = Array.from({ length: grid.cells.length }, () => []);
   for (const run of runs) for (const idx of run.cells) runsByCell[idx].push(run);
@@ -120,6 +148,14 @@ function fillSolution(grid: Grid, rng: () => number): boolean {
     if (grid.cells[i].kind === "white") whites.push(i);
     else grid.cells[i].value = null;
   }
+  // Row-major order keeps the ascending scan from re-exploring the same
+  // permutations; a shuffled cell order made the extreme fill blow up on 9×9.
+  const order = whites;
+
+  let nodes = 0;
+  // A single fill must not be allowed to consume the whole generation budget.
+  const nodeCap = bias === "extreme" ? 25_000 : 200_000;
+  const fillDeadline = Date.now() + 2000;
 
   function blockedDigits(index: number): Set<number> {
     const used = new Set<number>();
@@ -134,11 +170,19 @@ function fillSolution(grid: Grid, rng: () => number): boolean {
   }
 
   function step(pos: number): boolean {
-    if (pos >= whites.length) return true;
-    const index = whites[pos];
+    if (pos >= order.length) return true;
+    if (++nodes > nodeCap) return false;
+    if ((nodes & 1023) === 0 && Date.now() > fillDeadline) return false;
+    const index = order[pos];
     const used = blockedDigits(index);
-    const options = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9], rng).filter((d) => !used.has(d));
-    for (const digit of options) {
+    // "extreme" fills from the bottom of the digit range first, pushing clue
+    // sums toward their minimum; "shuffled" leaves them average.
+    const digits =
+      bias === "extreme"
+        ? MIN_FIRST_DIGITS
+        : shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9], rng);
+    for (const digit of digits) {
+      if (used.has(digit)) continue;
       if (leavesRoom(index, digit)) {
         grid.cells[index].value = digit;
         if (step(pos + 1)) return true;
@@ -243,6 +287,17 @@ export interface GenerateOptions {
   /** Interior black-cell densities to try. Calibration only. */
   densities?: number[];
   /**
+   * Minimum white cells for an accepted puzzle. Defaults to the size-based
+   * floor; calibration can lower it to measure what the fill can reach.
+   */
+  minWhites?: number;
+  /**
+   * Digit ordering used to fill the solution. "extreme" produces clue sums at
+   * the ends of each run's range, which are far more constraining and are what
+   * lets a generated puzzle be unique with a realistic number of white cells.
+   */
+  fillBias?: "extreme" | "shuffled";
+  /**
    * Wall-clock cap for the whole search.
    *
    * Uniqueness is rare in a randomly shaped grid, so a call can otherwise run
@@ -259,6 +314,8 @@ export interface GenerateRejections {
   needsGuess: number;
   /** The check could not finish inside its budget. */
   unverified: number;
+  /** Too few white cells or runs to be worth serving. */
+  thin: number;
 }
 
 export interface GeneratedPuzzle {
@@ -276,11 +333,21 @@ export function generatePuzzleDetailed(options: GenerateOptions): GeneratedPuzzl
   // cannot wait should pass `budgetMs` and treat null as "retry later".
   const attempts = options.attempts ?? 30;
   const requireLogicOnly = options.requireLogicOnly ?? true;
+  // The extreme fill is a 7×7/9×9 heuristic: on larger boards a single fill can
+  // run for far too long, so those keep the original shuffled search.
+  const fillBias =
+    options.fillBias === "extreme" && width <= 9 && height <= 9 ? "extreme" : "shuffled";
   const rng = mulberry32(hashString(seed));
 
   const densities = options.densities ?? [0.12, 0.16, 0.2, 0.24, 0.28, 0.33, 0.38];
-  const rejected: GenerateRejections = { notUnique: 0, needsGuess: 0, unverified: 0 };
+  const rejected: GenerateRejections = {
+    notUnique: 0,
+    needsGuess: 0,
+    unverified: 0,
+    thin: 0,
+  };
   const deadline = options.budgetMs ? Date.now() + options.budgetMs : Number.POSITIVE_INFINITY;
+  const floor = options.minWhites ?? minWhiteCells(width, height);
   let closest: GeneratedPuzzle | null = null;
 
   for (let attempt = 0; attempt < attempts * densities.length; attempt++) {
@@ -289,21 +356,40 @@ export function generatePuzzleDetailed(options: GenerateOptions): GeneratedPuzzl
     const layout = buildRandomLayout(width, height, rng, density);
     pruneIsolated(layout);
 
+    // Cheap early reject; the same floor is applied again to the finished grid,
+    // because pruning below can blacken most of a small layout.
     const whites = layout.cells.filter((c) => c.kind === "white").length;
-    if (whites < width * height * 0.30) continue;
+    if (whites < floor) {
+      rejected.thin++;
+      continue;
+    }
     if (!removeSingleCellRuns(layout)) continue;
     if (!runsValid(layout)) continue;
 
     // Pruning can hollow a small grid out entirely; nothing to solve.
     const surviving = runsOf(layout);
-    if (surviving.length === 0) continue;
-    if (surviving.length < 4) continue;
+    if (surviving.length < MIN_RUNS) {
+      rejected.thin++;
+      continue;
+    }
 
-    if (!fillSolution(layout, rng)) continue;
+    if (!fillSolution(layout, rng, fillBias)) continue;
 
     const puzzle = deriveClues(layout);
     const wellFormed = runsOf(puzzle).every((run) => isValidSum(run.cells.length, run.sum));
     if (!wellFormed) continue;
+
+    // The gate that was missing: measure what a player actually gets after the
+    // layout has been pruned, not what the density suggested beforehand.
+    const whiteCells = puzzle.cells.filter((c) => c.kind === "white").length;
+    if (whiteCells < floor) {
+      rejected.thin++;
+      continue;
+    }
+    if (runsOf(puzzle).length < MIN_RUNS) {
+      rejected.thin++;
+      continue;
+    }
 
     const check = checkPuzzle(puzzle, { budgetMs: 4000 });
     if (!check.complete) {
@@ -319,7 +405,6 @@ export function generatePuzzleDetailed(options: GenerateOptions): GeneratedPuzzl
       continue;
     }
 
-    const whiteCells = puzzle.cells.filter((c) => c.kind === "white").length;
     const score = difficultyScore(check.techniqueCounts, whiteCells);
     const candidate: GeneratedPuzzle = {
       puzzle,

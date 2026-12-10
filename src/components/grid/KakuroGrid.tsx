@@ -8,7 +8,7 @@ import { cellIndex } from "@/lib/kakuro/grid";
 import { combinationInfo } from "@/lib/kakuro/combinations";
 import { PencilMarks } from "@/components/grid/PencilMarks";
 
-export type Tool = "clue" | "erase" | "digit";
+export type GridInteraction = "play" | "clue-edit";
 
 interface KakuroGridProps {
   grid: Grid;
@@ -17,6 +17,13 @@ interface KakuroGridProps {
   onSelect: (index: number | null) => void;
   selectedClue?: { cellIndex: number; direction: "across" | "down" } | null;
   onSelectClue?: (cellIndex: number, direction: "across" | "down") => void;
+  /**
+   * "play" selects a clue and opens its combination panel; "clue-edit" opens
+   * the total box for the half that was clicked and lets a click on a cell
+   * draw or erase a wall.
+   */
+  interaction?: GridInteraction;
+  onToggleWall?: (index: number) => void;
   highlight?: number[];
   activeDigit?: number | null;
   readOnly?: boolean;
@@ -41,6 +48,8 @@ export function KakuroGrid({
   onSelect,
   selectedClue = null,
   onSelectClue,
+  interaction = "play",
+  onToggleWall,
   highlight = [],
   activeDigit = null,
   readOnly = false,
@@ -49,7 +58,10 @@ export function KakuroGrid({
   marks,
   labels,
 }: KakuroGridProps) {
-  const [editing, setEditing] = useState<"across" | "down" | null>(null);
+  const [editing, setEditing] = useState<{
+    index: number;
+    field: "across" | "down";
+  } | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const g = useTranslations("grid");
 
@@ -121,18 +133,42 @@ export function KakuroGrid({
     setEditing(null);
 
     if (cell.kind === "black") {
+      // In clue-edit mode a blank black cell is a wall to erase. Cells that
+      // already hold totals are kept, so a stray click cannot destroy clues.
+      const empty = cell.across == null && cell.down == null;
+      const row = Math.floor(index / grid.width);
+      const col = index % grid.width;
+      const border =
+        row === 0 || col === 0 || row === grid.height - 1 || col === grid.width - 1;
+      if (interaction === "clue-edit" && onToggleWall && empty && !border) {
+        onToggleWall(index);
+        return;
+      }
+
       const direction =
         cell.across != null && cell.across > 0
           ? "across"
           : cell.down != null && cell.down > 0
             ? "down"
             : null;
-      if (direction && onSelectClue) {
+      if (direction && onSelectClue && interaction === "play") {
         onSelectClue(index, direction);
         return;
       }
-      onSelect(null);
+      onSelect(index);
       return;
+    }
+
+    if (interaction === "clue-edit" && onToggleWall) {
+      const row = Math.floor(index / grid.width);
+      const col = index % grid.width;
+      const border =
+        row === 0 || col === 0 || row === grid.height - 1 || col === grid.width - 1;
+      if (!border) {
+        setEditing(null);
+        onToggleWall(index);
+        return;
+      }
     }
 
     onSelect(index);
@@ -141,8 +177,11 @@ export function KakuroGrid({
 
   function handleClueEdit(index: number, field: "across" | "down") {
     if (readOnly) return;
-    onSelect(index);
-    setEditing(field);
+    setEditing({ index, field });
+  }
+
+  function closeEditor() {
+    setEditing(null);
   }
 
   const cellSize = step;
@@ -181,12 +220,16 @@ export function KakuroGrid({
                   size={cellSize}
                   selected={isSelected}
                   invalid={isInvalid}
-                  editing={isSelected ? editing : null}
+                  editing={
+                    editing?.index === index ? editing.field : null
+                  }
                   selectedDirection={selectedDirection}
+                  interaction={interaction}
                   onSelectDirection={(field) => onSelectClue?.(index, field)}
                   onEdit={(field) => handleClueEdit(index, field)}
                   onEnter={handleCellClick.bind(null, index)}
                   onChange={(patch) => setCell(index, patch)}
+                  onClose={closeEditor}
                   label={labels.black(cell.across ?? null, cell.down ?? null)}
                   acrossLabel={g("acrossClue")}
                   downLabel={g("downClue")}
@@ -266,10 +309,12 @@ function BlackCell({
   invalid,
   editing,
   selectedDirection,
+  interaction,
   onSelectDirection,
   onEdit,
   onEnter,
   onChange,
+  onClose,
   label,
   acrossLabel,
   downLabel,
@@ -280,10 +325,12 @@ function BlackCell({
   invalid: boolean;
   editing: "across" | "down" | null;
   selectedDirection: "across" | "down" | null;
+  interaction: GridInteraction;
   onSelectDirection: (field: "across" | "down") => void;
   onEdit: (field: "across" | "down") => void;
   onEnter: () => void;
   onChange: (patch: Partial<Cell>) => void;
+  onClose: () => void;
   label: string;
   acrossLabel: string;
   downLabel: string;
@@ -310,8 +357,11 @@ function BlackCell({
           aria-pressed={selectedDirection === "across"}
           onClick={(e) => {
             e.stopPropagation();
-            if (selectedDirection === "across") onEdit("across");
-            else onSelectDirection("across");
+            if (interaction === "clue-edit" || selectedDirection === "across") {
+              onEdit("across");
+              return;
+            }
+            onSelectDirection("across");
           }}
           className={[
             "flex flex-1 items-start justify-end rounded-[2px] pe-[2px] text-[10px] leading-none",
@@ -329,8 +379,11 @@ function BlackCell({
           aria-pressed={selectedDirection === "down"}
           onClick={(e) => {
             e.stopPropagation();
-            if (selectedDirection === "down") onEdit("down");
-            else onSelectDirection("down");
+            if (interaction === "clue-edit" || selectedDirection === "down") {
+              onEdit("down");
+              return;
+            }
+            onSelectDirection("down");
           }}
           className={[
             "flex flex-1 items-end justify-start rounded-[2px] ps-[2px] text-[10px] leading-none",
@@ -350,8 +403,9 @@ function BlackCell({
           initial={editing === "across" ? cell.across ?? null : cell.down ?? null}
           onCommit={(value) => {
             onChange(editing === "across" ? { across: value } : { down: value });
+            onClose();
           }}
-          onCancel={() => onChange({})}
+          onClose={onClose}
         />
       )}
     </div>
@@ -362,15 +416,16 @@ function ClueEditor({
   field,
   initial,
   onCommit,
-  onCancel,
+  onClose,
 }: {
   field: "across" | "down";
   initial: number | null;
   onCommit: (value: number | null) => void;
-  onCancel: () => void;
+  onClose: () => void;
 }) {
   const [value, setValue] = useState(initial != null ? String(initial) : "");
   const ref = useRef<HTMLInputElement>(null);
+  const done = useRef(false);
   const g = useTranslations("grid");
 
   useEffect(() => {
@@ -378,14 +433,24 @@ function ClueEditor({
     ref.current?.select();
   }, []);
 
+  function close() {
+    if (done.current) return;
+    done.current = true;
+    onClose();
+  }
+
   function commit() {
-    if (value.trim() === "") {
+    if (done.current) return;
+    done.current = true;
+
+    const trimmed = value.trim();
+    if (trimmed === "") {
       onCommit(null);
       return;
     }
-    const parsed = Number(value);
-    if (!Number.isInteger(parsed) || parsed < 3 || parsed > 45) {
-      onCancel();
+    const parsed = Number(trimmed);
+    if (!Number.isInteger(parsed) || parsed < 1 || parsed > 45) {
+      onCommit(null);
       return;
     }
     onCommit(parsed);
@@ -400,8 +465,14 @@ function ClueEditor({
       onChange={(e) => setValue(e.target.value.replace(/[^0-9]/g, "").slice(0, 2))}
       onBlur={commit}
       onKeyDown={(e) => {
-        if (e.key === "Enter") commit();
-        if (e.key === "Escape") onCancel();
+        if (e.key === "Enter") {
+          commit();
+          return;
+        }
+        if (e.key === "Escape") {
+          done.current = true;
+          onClose();
+        }
         e.stopPropagation();
       }}
       aria-label={field === "across" ? g("acrossTotal") : g("downTotal")}

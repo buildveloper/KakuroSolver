@@ -205,7 +205,51 @@ The gate is correct, but it rejects roughly 99 candidates in 100, so the daily
 cron will often create nothing and the buffer will drain. **That is the most
 important consequence of this change and it needs a decision.**
 
-Options, in order of preference:
+## 6a. Quality floor and the extreme-sum fill (2026-12-09)
+
+A 7×7 daily was published with four white cells and solved in seconds. The cause
+was ordering: the old `whites < area * 0.30` check ran **before**
+`removeSingleCellRuns` and `pruneIsolated`, which can blacken most of a small
+layout afterwards. There was no check on the finished grid.
+
+Every generated puzzle now passes `minWhiteCells(width, height)` **after**
+pruning and again on the finished clue grid:
+
+| Board | Floor |
+|---|---:|
+| 7×7 | 14 (30% of the board) |
+| 9×9 | 24 (30%) |
+| 11×11 | 18 (15%, not reachable with this generator) |
+| 13×13 | 25 (15%, not reachable with this generator) |
+
+Two fill changes were needed for the floor to be reachable:
+
+- **Extreme sums.** `fillSolution` used a random digit order, which produces
+  average clue sums; those admit many digit combinations and almost never yield
+  a unique puzzle with a realistic number of white cells. Trying digits
+  smallest-first (`fillBias: "extreme"`) drives each run toward its minimum sum,
+  whose digit set is forced or nearly forced. This is what makes a 7×7/9×9
+  puzzle with 15–26 white cells unique within the cron budget.
+- **Cell order stays row-major.** A shuffled cell order caused the ascending
+  search to blow up on 9×9. The extreme bias is limited to boards ≤ 9×9; larger
+  boards keep the original shuffled fill.
+
+The daily and practice generators now try the scheduled size, then fall back to
+7×7. An 11×11 scheduled day therefore still gets a fresh, floor-compliant daily
+instead of repeating yesterday's puzzle or serving a thin one. This is a
+stopgap, not a fix: **the construct-by-removal generator (option 1 below) is
+still the correct long-term solution for larger boards.**
+
+To replace a day that is already published thin:
+
+```
+npx convex run --prod pregenerate:repairThin '{"dateKeys":["2026-12-08"]}'
+```
+
+`repairThin` is read-only until it finds a replacement: it generates first, then
+deletes and re-inserts, so a failed repair leaves the old row intact.
+
+## 6b. Options, in order of preference
 
 1. **Constrain the generator rather than filtering it** — choose clue totals
    first, solve for a layout, then remove cells one at a time while the
