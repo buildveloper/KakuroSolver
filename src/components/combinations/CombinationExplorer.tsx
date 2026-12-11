@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   combinationsForLength,
@@ -12,18 +12,45 @@ import {
   digitsInNoCombination,
 } from "@/lib/kakuro/combinations";
 import { Card } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
+import { SupportCard } from "@/components/support/SupportCard";
+import { SupportInline } from "@/components/support/SupportInline";
+import { useSupport } from "@/components/support/SupportProvider";
 
 const LENGTHS = [2, 3, 4, 5, 6, 7, 8, 9];
 
 export function CombinationExplorer() {
   const t = useTranslations("combinations");
+  const solver = useTranslations("solver");
+  const { requestSupport } = useSupport();
   const [length, setLength] = useState(3);
   const [sum, setSum] = useState<number | null>(7);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setCopied(false);
+  }, [length]);
 
   const rows = useMemo(() => combinationsForLength(length), [length]);
   const info = sum != null ? combinationInfo(length, sum) : undefined;
   const every = info ? digitsInEveryCombination(length, sum!) : [];
   const never = info ? digitsInNoCombination(length, sum!) : [];
+
+  async function handleCopy() {
+    const text = rows
+      .map(
+        (row) =>
+          `${row.sum}: ${row.masks.map((mask) => maskToDigits(mask).join(" ")).join(" | ")}`,
+      )
+      .join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      requestSupport();
+    } catch {
+      setCopied(false);
+    }
+  }
 
   function changeLength(next: number) {
     setLength(next);
@@ -170,7 +197,18 @@ export function CombinationExplorer() {
             </tbody>
           </table>
         </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <Button variant="secondary" size="sm" onClick={handleCopy}>
+            {copied ? solver("copied") : solver("copySolution")}
+          </Button>
+          <p className="sr-only" role="status" aria-live="polite">
+            {copied ? solver("copied") : ""}
+          </p>
+        </div>
+        <div className="h-10 sm:h-6">{copied && <SupportInline />}</div>
       </div>
+
+      <SupportCard />
     </div>
   );
 }

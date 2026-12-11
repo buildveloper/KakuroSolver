@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Läheiset summat",
     "allSums": "Kaikki summat {length} ruudulle"
+  },
+  "support": {
+    "region": "Tue työkalua",
+    "inline": "Ilmainen ja yhden henkilön tekemä. Jos siitä oli apua, voit <link>tukea sitä</link>.",
+    "cardTitle": "Kakuro Solver on ilmainen ja yhden henkilön tekemä.",
+    "cardBody": "Jos se säästi aikaasi, voit tukea lisää työkaluja.",
+    "cardShort": "Ilmainen, yhden henkilön tekemä.",
+    "cta": "Tue",
+    "notNow": "Ei nyt",
+    "dismiss": "Sulje tukiviesti",
+    "footer": "Tue tätä työkalua"
   }
 }

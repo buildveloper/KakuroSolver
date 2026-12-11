@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "المجاميع القريبة",
     "allSums": "كل المجاميع لـ {length} خانات"
+  },
+  "support": {
+    "region": "ادعم الأداة",
+    "inline": "مجاني وصنعه شخص واحد. إذا ساعدك، يمكنك <link>دعمه</link>.",
+    "cardTitle": "Kakuro Solver مجاني وصنعه شخص واحد.",
+    "cardBody": "إذا وفّر عليك وقتًا، يمكنك دعم المزيد من الأدوات.",
+    "cardShort": "مجاني، من شخص واحد.",
+    "cta": "ادعم",
+    "notNow": "ليس الآن",
+    "dismiss": "إغلاق رسالة الدعم",
+    "footer": "ادعم هذه الأداة"
   }
 }

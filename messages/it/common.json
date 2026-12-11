@@ -348,8 +348,8 @@
     "techniquesDescription": "Impara l'intera scala delle tecniche Kakuro con esempi svolti, nell'ordine in cui applicarle.",
     "dailyTitle": "Puzzle Kakuro del giorno",
     "dailyDescription": "Un nuovo puzzle Kakuro ogni giorno con classifica condivisa e monitoraggio della serie.",
-    "howToTitle": "Come risolvere il Kakuro — dal principiante alla sicurezza",
-    "howToDescription": "Una guida pratica e passo passo al Kakuro: regole, combinazioni e tecniche per sbloccare le griglie più difficili.",
+    "howToTitle": "Come risolvere il Kakuro — guida pratica",
+    "howToDescription": "Come risolvere il Kakuro passo passo: le due regole, come le combinazioni decidono le celle e l'ordine delle tecniche che apre le griglie più difficili.",
     "practiceTitle": "Allenamento Kakuro gratuito e illimitato, senza limite giornaliero",
     "practiceDescription": "Risolvi puzzle Kakuro gratuiti e illimitati con un punteggio. Nessun paywall, nessun limite giornaliero, nessun abbonamento.",
     "toolsTitle": "Strumenti Kakuro gratuiti: risolutore, allenamento, combinazioni",
@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Somme vicine",
     "allSums": "Tutte le somme per {length} celle"
+  },
+  "support": {
+    "region": "Sostieni lo strumento",
+    "inline": "È gratuito e fatto da una sola persona. Se ti è stato utile, puoi <link>sostenerlo</link>.",
+    "cardTitle": "Kakuro Solver è gratuito e fatto da una sola persona.",
+    "cardBody": "Se ti ha fatto risparmiare tempo, puoi sostenere altri strumenti.",
+    "cardShort": "Gratuito e fatto da una persona.",
+    "cta": "Sostieni",
+    "notNow": "Non ora",
+    "dismiss": "Chiudi il messaggio di sostegno",
+    "footer": "Sostieni questo strumento"
   }
 }

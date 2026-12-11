@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Nearby totals",
     "allSums": "All totals for {length} cells"
+  },
+  "support": {
+    "region": "Support the tool",
+    "inline": "Free and built by one person. If it helped, you can <link>support it</link>.",
+    "cardTitle": "Kakuro Solver is free and made by one person.",
+    "cardBody": "If it saved you time, you can support more tools.",
+    "cardShort": "Free and made by one person.",
+    "cta": "Support",
+    "notNow": "Not now",
+    "dismiss": "Dismiss support message",
+    "footer": "Support this tool"
   }
 }

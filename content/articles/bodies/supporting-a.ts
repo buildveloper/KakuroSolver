@@ -96,7 +96,7 @@ If you are stuck on a larger grid, check whether you have actually scanned for t
 
 Two-cell runs are the cheapest deductions in Kakuro. Four totals are forced, four more have only two possibilities, and the rest give you strong exclusions. Learn the eight useful entries and the rest of the table follows from the symmetry.
 
-When you want to check a total while solving, the [combination helper](/kakuro-combinations) shows every pair for any sum instantly, and the [free Kakuro Solver](/kakuro-combinations) will show you exactly where each forced pair fits in a real grid.`,
+When you want to check a total while solving, the [combination helper](/kakuro-combinations) shows every pair for any sum instantly, and the [free Kakuro Solver](/) will show you exactly where each forced pair fits in a real grid.`,
 
   "three-cell-combinations": `Three-cell runs are the workhorse of Kakuro. They are long enough to have interesting totals and short enough that the combination list never explodes. If you are building combination recall, this is the table to learn second.
 
@@ -178,7 +178,7 @@ If you spend your practice time on one table beyond the two-cell basics, make it
 
 Three-cell runs give you two forced totals (6 and 24), two near-forced totals (7 and 23), and a universal digit or strong exclusion on almost everything else. Learn those four totals by heart and get into the habit of asking which digits are universal or impossible.
 
-You can check any total instantly with the [combination helper](/kakuro-combinations), and the [free Kakuro Solver](/kakuro-combinations) labels each step with the combination logic that forced it — which is the fastest way to see these tables working on a real grid.`,
+You can check any total instantly with the [combination helper](/kakuro-combinations), and the [free Kakuro Solver](/) labels each step with the combination logic that forced it — which is the fastest way to see these tables working on a real grid.`,
 
   "four-cell-combinations": `Four-cell runs are where memorising combinations stops paying off and reading exclusions starts doing the work. The counts get high enough that most totals have several possibilities, but the digit ranges are still tight enough to be genuinely useful at a crossing.
 
@@ -266,7 +266,7 @@ That makes the four-cell table less about recall and more about answering one qu
 
 Four-cell runs have four forced totals (10, 11, 29, 30) and a lot of mid-range totals that are better handled by subtraction than memorisation. Learn the four forced entries, then rely on the remainder check for everything else.
 
-The [combination helper](/kakuro-combinations) shows all twelve combinations for a mid-range total in one click when you need to see them, and the [free Kakuro Solver](/kakuro-combinations) will demonstrate the subtraction technique on any grid you enter.`,
+The [combination helper](/kakuro-combinations) shows all twelve combinations for a mid-range total in one click when you need to see them, and the [free Kakuro Solver](/) will demonstrate the subtraction technique on any grid you enter.`,
 
   "five-cell-combinations": `Five-cell runs look intimidating and are usually easier to work with than they appear. The trick is to stop thinking about combinations and start thinking about what the remaining cells must add up to.
 
@@ -342,7 +342,7 @@ If a puzzle stalls with nothing but long runs remaining, that is a signal the gr
 
 Five-cell runs have two forced totals (15 and 35), two near-forced (16 and 34), and a long middle range that resists enumeration. Use subtraction, check remainders against the min/max range, and treat the run as an exclusion source rather than a placement source.
 
-When you want to see the full combination list for a specific total, the [combination helper](/kakuro-combinations) will show it, and the [free Kakuro Solver](/kakuro-combinations) applies the subtraction technique automatically — you can enter a grid and watch it work.`,
+When you want to see the full combination list for a specific total, the [combination helper](/kakuro-combinations) will show it, and the [free Kakuro Solver](/) applies the subtraction technique automatically — you can enter a grid and watch it work.`,
 
   "unique-sums-in-kakuro": `A unique sum is a clue total with exactly one valid digit set. They are the most valuable objects in Kakuro, because one printed number gives you complete information about an entire run.
 
@@ -432,7 +432,7 @@ That is why every solving guide, including the [full technique ladder](/kakuro-t
 
 There are 39 unique sums, but you only need to memorise eight near-extremes — the sixteen absolute extremes you can derive on the spot. Learn the complement symmetry to halve the workload, and remember that two-combination totals are nearly as useful.
 
-The [combination helper](/kakuro-combinations) flags every unique total for any run length, and the [free Kakuro Solver](/kakuro-combinations) tags each step so you can see exactly where a unique sum was exploited in a real solve.`,
+The [combination helper](/kakuro-combinations) flags every unique total for any run length, and the [free Kakuro Solver](/) tags each step so you can see exactly where a unique sum was exploited in a real solve.`,
 
   "kakuro-hidden-single": `A hidden single is a digit that fits only one cell in its run, even though that cell has several candidates. It is the technique that most often breaks a mid-solve stall, and it is the one beginners skip most often.
 
@@ -505,7 +505,7 @@ Staring harder at a cell will never reveal a hidden single. If a cell has three 
 
 Hidden singles are the technique that keeps a medium puzzle moving when naked singles run out. Find them by scanning nearly-complete runs rather than individual cells, and use the reverse check — a required digit with no home means an error — as a validation tool.
 
-The [technique ladder](/kakuro-techniques) shows where hidden singles sit in the full order of operations, and the [free Kakuro Solver](/kakuro-combinations) labels every step by technique, so you can compare your own scan against a worked solve. The [combination helper](/kakuro-combinations) is useful here too, since knowing a run's full digit set is what makes the scan possible.`,
+The [technique ladder](/kakuro-techniques) shows where hidden singles sit in the full order of operations, and the [free Kakuro Solver](/) labels every step by technique, so you can compare your own scan against a worked solve. The [combination helper](/kakuro-combinations) is useful here too, since knowing a run's full digit set is what makes the scan possible.`,
 
   "kakuro-naked-single": `The naked single is the simplest placement technique in Kakuro and, on easy grids, the only one you need for most of the solve. It is also the technique that teaches you how crossing runs interact.
 
@@ -572,7 +572,7 @@ On an easy grid, do not bother writing candidates at all. Scan for cells where o
 
 Naked singles are crossings where only one digit survives both constraints. They usually appear as a consequence of a nearby placement, they cluster near the grid edge and next to your last move, and they are the backbone of easy-grid solving.
 
-The [free Kakuro Solver](/kakuro-combinations) shows every naked single as an explicitly labelled step, and the [combination helper](/kakuro-combinations) tells you which digits a run can contain — the two pieces of information you need to spot one yourself.`,
+The [free Kakuro Solver](/) shows every naked single as an explicitly labelled step, and the [combination helper](/kakuro-combinations) tells you which digits a run can contain — the two pieces of information you need to spot one yourself.`,
 
   "unique-combination-technique": `When a run's total admits exactly one digit set, every cell in that run is constrained at once. This is the most efficient deduction in Kakuro, and chaining them is the core skill of easy-to-medium solving.
 
@@ -645,7 +645,7 @@ A unique combination converts one printed clue into a complete digit set for the
 
 Learn the eight near-extreme unique totals, derive the sixteen absolute extremes, and never confuse a two-combination total with a unique one.
 
-The [free Kakuro Solver](/kakuro-combinations) labels each unique-combination deduction as it happens, and the [combination helper](/kakuro-combinations) shows you exactly which totals are unique for any run length.`,
+The [free Kakuro Solver](/) labels each unique-combination deduction as it happens, and the [combination helper](/kakuro-combinations) shows you exactly which totals are unique for any run length.`,
 
   "kakuro-intersection-technique": `Every white cell sits at the crossing of two runs. Intersecting their candidate sets is the single most productive operation in Kakuro, and it is what separates comfortable solvers from struggling ones.
 
@@ -722,7 +722,7 @@ Once that framing clicks, the technique ladder stops feeling arbitrary — every
 
 Intersection is the highest-yield technique in Kakuro. Compute candidate sets from both runs, intersect them, and prioritise crossings where at least one run is short or near-extreme.
 
-The [techniques guide](/kakuro-techniques) shows where intersection sits in the full ladder, the [combination helper](/kakuro-combinations) gives you the candidate sets for any run instantly, and the [free Kakuro Solver](/kakuro-combinations) will show you intersections being applied step by step on your own grid.`,
+The [techniques guide](/kakuro-techniques) shows where intersection sits in the full ladder, the [combination helper](/kakuro-combinations) gives you the candidate sets for any run instantly, and the [free Kakuro Solver](/) will show you intersections being applied step by step on your own grid.`,
 
   "kakuro-contradiction-chains": `Every Kakuro is solvable by pure deduction, but not always with techniques you can hold in your head at once. A contradiction chain is the principled fallback: assume a candidate, propagate, and eliminate it if it breaks the rules.
 
@@ -801,5 +801,5 @@ A contradiction chain is disciplined trial, not guessing: assume, propagate, eli
 
 Prefer two-candidate cells, record every assumption, and only start a chain after a complete sweep for the cheaper techniques.
 
-The [techniques guide](/kakuro-techniques) shows exactly where chains sit in the ladder, and the [free Kakuro Solver](/kakuro-combinations) labels any step that required a branch — so you can see how rarely a well-formed puzzle actually needs one. The [combination helper](/kakuro-combinations) helps you characterise the runs a branch will touch before you commit to it.`,
+The [techniques guide](/kakuro-techniques) shows exactly where chains sit in the ladder, and the [free Kakuro Solver](/) labels any step that required a branch — so you can see how rarely a well-formed puzzle actually needs one. The [combination helper](/kakuro-combinations) helps you characterise the runs a branch will touch before you commit to it.`,
 };

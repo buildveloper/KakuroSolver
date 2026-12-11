@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "مجموع‌های نزدیک",
     "allSums": "همهٔ مجموع‌ها برای {length} خانه"
+  },
+  "support": {
+    "region": "حمایت از ابزار",
+    "inline": "رایگان و ساختهٔ یک نفر. اگر کمک کرد، می‌توانید <link>حمایتش کنید</link>.",
+    "cardTitle": "Kakuro Solver رایگان است و یک نفر آن را ساخته است.",
+    "cardBody": "اگر در وقت شما صرفه‌جویی کرد، می‌توانید از ابزارهای بیشتری حمایت کنید.",
+    "cardShort": "رایگان، ساختهٔ یک نفر.",
+    "cta": "حمایت",
+    "notNow": "الان نه",
+    "dismiss": "بستن پیام حمایت",
+    "footer": "از این ابزار حمایت کنید"
   }
 }

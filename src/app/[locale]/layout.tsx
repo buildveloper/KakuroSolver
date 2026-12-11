@@ -12,6 +12,8 @@ import { AdSenseScript } from "@/components/monetization/AdSenseScript";
 import { ConsentBanner } from "@/components/monetization/ConsentBanner";
 import { ConvexClientProvider } from "@/components/providers/ConvexClientProvider";
 import { PageViewTracker } from "@/components/analytics/PageViewTracker";
+import { SupportProvider } from "@/components/support/SupportProvider";
+import { SupportSideTab } from "@/components/support/SupportSideTab";
 import { siteUrl, absoluteUrl, alternatesFor } from "@/lib/seo";
 import "../globals.css";
 
@@ -121,16 +123,19 @@ export default async function LocaleLayout({
         </a>
         <NextIntlClientProvider>
           <ConvexClientProvider>
-            <JsonLd data={[websiteSchema, organizationSchema]} />
-            <PageViewTracker locale={locale} />
-            <AdSenseScript />
-            <LocaleHint currentLocale={locale} />
-            <SiteHeader locale={locale} />
-            <main id="main" className="min-h-[60vh] pb-12">
-              {children}
-            </main>
-            <SiteFooter locale={locale} />
-            <ConsentBanner />
+            <SupportProvider locale={locale}>
+              <JsonLd data={[websiteSchema, organizationSchema]} />
+              <PageViewTracker locale={locale} />
+              <AdSenseScript />
+              <LocaleHint currentLocale={locale} />
+              <SiteHeader locale={locale} />
+              <main id="main" className="min-h-[60vh] pb-12">
+                {children}
+              </main>
+              <SiteFooter locale={locale} />
+              <SupportSideTab />
+              <ConsentBanner />
+            </SupportProvider>
           </ConvexClientProvider>
         </NextIntlClientProvider>
       </body>

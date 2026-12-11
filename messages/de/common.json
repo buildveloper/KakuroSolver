@@ -348,8 +348,8 @@
     "techniquesDescription": "Lerne die vollständige Kakuro-Technikleiter mit durchgerechneten Beispielen, in der Reihenfolge, in der du sie anwenden solltest.",
     "dailyTitle": "Tägliches Kakuro-Rätsel",
     "dailyDescription": "Jeden Tag ein neues Kakuro-Rätsel mit gemeinsamer Bestenliste und Serienverfolgung.",
-    "howToTitle": "Kakuro lösen — vom Anfänger zum sicheren Löser",
-    "howToDescription": "Ein praktischer Kakuro-Leitfaden Schritt für Schritt: Regeln, Kombinationen und die Techniken, die schwierigere Raster knacken.",
+    "howToTitle": "Kakuro lösen — vom Anfänger zum Könner",
+    "howToDescription": "Kakuro lösen, Schritt für Schritt: die zwei Regeln, wie Kombinationen Zellen bestimmen und die Technikreihenfolge, die schwierigere Gitter öffnet.",
     "practiceTitle": "Kostenlos und unbegrenzt Kakuro üben – kein Tageslimit",
     "practiceDescription": "Löse unbegrenzt kostenlose Kakuro-Rätsel mit Wertung. Keine Bezahlschranke, kein Tageslimit, kein Abo.",
     "toolsTitle": "Kostenlose Kakuro-Werkzeuge – Löser, Übung, Kombinationen",
@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Benachbarte Summen",
     "allSums": "Alle Summen für {length} Zellen"
+  },
+  "support": {
+    "region": "Das Tool unterstützen",
+    "inline": "Kostenlos und von einer Person gebaut. Wenn es geholfen hat, kannst du es <link>unterstützen</link>.",
+    "cardTitle": "Kakuro Solver ist kostenlos und von einer Person gemacht.",
+    "cardBody": "Wenn es dir Zeit gespart hat, kannst du weitere Tools unterstützen.",
+    "cardShort": "Kostenlos und von einer Person.",
+    "cta": "Unterstützen",
+    "notNow": "Nicht jetzt",
+    "dismiss": "Unterstützungshinweis schließen",
+    "footer": "Dieses Tool unterstützen"
   }
 }

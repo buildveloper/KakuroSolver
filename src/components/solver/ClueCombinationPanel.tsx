@@ -14,6 +14,8 @@ import {
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { MarkPalette, type MarkCell } from "@/components/solver/MarkPalette";
+import { SupportInline } from "@/components/support/SupportInline";
+import { useSupport } from "@/components/support/SupportProvider";
 import type { MarkMode } from "@/lib/kakuro/markMode";
 
 const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -55,10 +57,13 @@ export function ClueCombinationPanel({
   const solver = useTranslations("solver");
   const combinations = useTranslations("combinations");
   const common = useTranslations("common");
+  const { requestSupport } = useSupport();
   const [showAll, setShowAll] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     setShowAll(false);
+    setCopied(false);
   }, [runKey(run)]);
 
   const runMasks = useMemo(
@@ -81,6 +86,17 @@ export function ClueCombinationPanel({
   const announcement = `${directionLabel} ${run.sum} · ${solver("combinationsCount", {
     count: filtered.length,
   })}`;
+
+  async function handleCopy() {
+    const text = shown.map((mask) => maskToDigits(mask).join(" ")).join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      requestSupport();
+    } catch {
+      setCopied(false);
+    }
+  }
 
   return (
     <Card className="min-w-0 p-4">
@@ -258,6 +274,9 @@ export function ClueCombinationPanel({
           )}
 
           <div className="mt-4 flex flex-wrap gap-2">
+            <Button variant="secondary" size="sm" onClick={handleCopy}>
+              {copied ? solver("copied") : solver("copySolution")}
+            </Button>
             <Button
               variant="secondary"
               size="sm"
@@ -284,6 +303,10 @@ export function ClueCombinationPanel({
               {solver("resetAllEliminations")}
             </Button>
           </div>
+          <p className="sr-only" role="status" aria-live="polite">
+            {copied ? solver("copied") : ""}
+          </p>
+          <div className="h-10 sm:h-6">{copied && <SupportInline />}</div>
         </>
       )}
       </div>

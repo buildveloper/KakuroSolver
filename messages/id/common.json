@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Jumlah terdekat",
     "allSums": "Semua jumlah untuk {length} sel"
+  },
+  "support": {
+    "region": "Dukung alat ini",
+    "inline": "Gratis dan dibuat oleh satu orang. Jika membantu, Anda bisa <link>mendukungnya</link>.",
+    "cardTitle": "Kakuro Solver gratis dan dibuat oleh satu orang.",
+    "cardBody": "Jika menghemat waktu, Anda bisa mendukung lebih banyak alat.",
+    "cardShort": "Gratis, dibuat satu orang.",
+    "cta": "Dukung",
+    "notNow": "Nanti saja",
+    "dismiss": "Tutup pesan dukungan",
+    "footer": "Dukung alat ini"
   }
 }

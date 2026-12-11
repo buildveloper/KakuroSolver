@@ -35,6 +35,9 @@ import { ClueCombinationPanel } from "@/components/solver/ClueCombinationPanel";
 import { SolverToolbar } from "@/components/solver/SolverToolbar";
 import { StatsBar } from "@/components/solver/StatsBar";
 import { OcrImport } from "@/components/solver/OcrImport";
+import { SupportCard } from "@/components/support/SupportCard";
+import { SupportInline } from "@/components/support/SupportInline";
+import { useSupport } from "@/components/support/SupportProvider";
 import { hasConvex } from "@/components/providers/ConvexClientProvider";
 
 export type CheckOutcome = "correct" | "wrong" | "incomplete";
@@ -75,6 +78,7 @@ export function Solver({
   const t = useTranslations("solver");
   const a11y = useTranslations("a11y");
   const common = useTranslations("common");
+  const { requestSupport } = useSupport();
 
   const recordSolve = useMutation(api.stats.recordSolve);
   const savePuzzle = useMutation(api.stats.savePuzzle);
@@ -389,6 +393,7 @@ export function Solver({
 
     if (outcome === "correct") {
       const seconds = finishTimer();
+      requestSupport();
       onChecked?.(outcome, seconds, whiteValues(grid));
 
       // The daily has no reveal path, so a correct Check is the solve. The
@@ -422,6 +427,7 @@ export function Solver({
     difficulty,
     recordSolve,
     check,
+    requestSupport,
   ]);
 
   const handleSolve = useCallback(() => {
@@ -466,6 +472,7 @@ export function Solver({
       setRevealed(solved.solution);
       setReplaying(false);
       setStepIndex(0);
+      requestSupport();
 
       if (!solvedByPlayer) {
         setNotice(t("revealedNotRecorded"));
@@ -505,6 +512,7 @@ export function Solver({
     difficulty,
     t,
     finishTimer,
+    requestSupport,
   ]);
 
   const handlePrimary = checkOnly ? handleCheck : handleSolve;
@@ -750,6 +758,8 @@ export function Solver({
           </p>
         )}
 
+        <div className="h-10 sm:h-6">{check != null && <SupportInline />}</div>
+
         {validationShown && !validation.ok && grid.cells.some((c) => c.kind === "white") && (
           <ErrorState
             title={t("invalidClues")}
@@ -839,6 +849,14 @@ export function Solver({
         {result?.status === "timeout" && (
           <ErrorState title={t("timeout")} description={t("timeoutHelp")} />
         )}
+
+        {result?.status === "solved" && (
+          <div className="h-10 sm:h-6">
+            <SupportInline />
+          </div>
+        )}
+
+        <SupportCard />
 
         {!result && check == null && (
           <Card className="p-4">

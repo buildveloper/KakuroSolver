@@ -128,9 +128,9 @@ export const articles: ArticleMeta[] = [
   {
     slug: "kakuro-rules",
     cluster: "fundamentals",
-    title: "Kakuro Rules and Terminology, Explained Plainly",
+    title: "What Is Kakuro? Rules and Terminology, Explained Plainly",
     description:
-      "The complete rule set: clue cells, runs, the no-repeat rule, valid totals, and the standard vocabulary used in every Kakuro guide.",
+      "A plain definition, the four rules, the terminology every guide uses, and the solving strategies that follow from them.",
     minutes: 9,
     primaryKeyword: "kakuro rules",
     secondary: ["kakuro terminology", "kakuro basics", "what is kakuro"],
@@ -404,9 +404,9 @@ export const articles: ArticleMeta[] = [
     slug: "kakuro-vs-sudoku",
     cluster: "comparisons",
     pillarSlug: "how-to-solve-kakuro",
-    title: "Kakuro vs Sudoku: What Actually Differs",
+    title: "Kakuro vs Sudoku: What Differs",
     description:
-      "Both use digits 1 to 9 in a grid, but the constraints are different in kind. A comparison of difficulty curves, technique transfer, and which suits which kind of solver.",
+      "Both use digits 1 to 9 in a grid, but the constraints are different in kind. A comparison of which is harder, which skills transfer, and which to try first.",
     minutes: 8,
     primaryKeyword: "kakuro vs sudoku",
     secondary: ["difference between kakuro and sudoku", "kakuro or sudoku"],
@@ -414,7 +414,7 @@ export const articles: ArticleMeta[] = [
       {
         question: "Is Kakuro harder than Sudoku?",
         answer:
-          "They are difficult in different ways. Sudoku relies on positional patterns; Kakuro relies on arithmetic combinations. Most solvers find Kakuro arithmetic easier at first and pattern logic easier later.",
+          "It depends on the person and the grid. Kakuro is harder if mental arithmetic under pressure is difficult; Sudoku is harder if you dislike pattern scanning. Size matters too, so neither puzzle is universally harder.",
       },
       {
         question: "Do Sudoku skills transfer to Kakuro?",

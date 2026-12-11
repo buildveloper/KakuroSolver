@@ -348,8 +348,8 @@
     "techniquesDescription": "Leer de volledige Kakuro-techniekladder met uitgewerkte voorbeelden, in de volgorde waarin je ze moet toepassen.",
     "dailyTitle": "Dagelijkse Kakuro-puzzel",
     "dailyDescription": "Elke dag een nieuwe Kakuro-puzzel met een gedeelde ranglijst en het bijhouden van reeksen dagen.",
-    "howToTitle": "Kakuro oplossen — van beginner tot gevorderd",
-    "howToDescription": "Een praktische, stapsgewijze Kakuro-gids: regels, combinaties en de technieken die moeilijkere roosters openen.",
+    "howToTitle": "Hoe Kakuro oplossen — praktische gids",
+    "howToDescription": "Hoe Kakuro oplossen, stap voor stap: de twee regels, hoe combinaties cellen bepalen en de techniekvolgorde die moeilijkere roosters opent.",
     "practiceTitle": "Gratis onbeperkt Kakuro oefenen — geen daglimiet",
     "practiceDescription": "Los onbeperkt gratis Kakuro-puzzels op met een rating. Geen betaalmuur, geen daglimiet, geen abonnement.",
     "toolsTitle": "Gratis Kakuro-hulpmiddelen — oplosser, oefenen, combinaties",
@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Nabije sommen",
     "allSums": "Alle sommen voor {length} cellen"
+  },
+  "support": {
+    "region": "Steun de tool",
+    "inline": "Gratis en door één persoon gemaakt. Als het heeft geholpen, kun je het <link>steunen</link>.",
+    "cardTitle": "Kakuro Solver is gratis en door één persoon gemaakt.",
+    "cardBody": "Als het je tijd heeft bespaard, kun je meer tools steunen.",
+    "cardShort": "Gratis en door één persoon.",
+    "cta": "Steunen",
+    "notNow": "Niet nu",
+    "dismiss": "Steunbericht sluiten",
+    "footer": "Steun deze tool"
   }
 }

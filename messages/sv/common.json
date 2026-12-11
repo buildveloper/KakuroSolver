@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Närliggande summor",
     "allSums": "Alla summor för {length} rutor"
+  },
+  "support": {
+    "region": "Stöd verktyget",
+    "inline": "Gratis och byggt av en person. Om det hjälpte kan du <link>stödja det</link>.",
+    "cardTitle": "Kakuro Solver är gratis och gjord av en person.",
+    "cardBody": "Om den sparade tid kan du stödja fler verktyg.",
+    "cardShort": "Gratis och byggd av en person.",
+    "cta": "Stöd",
+    "notNow": "Inte nu",
+    "dismiss": "Stäng supportmeddelandet",
+    "footer": "Stöd det här verktyget"
   }
 }

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArticleView } from "@/components/content/ArticleView";
 import { getLocalizedArticle } from "@/lib/articles-i18n";
-import { alternatesFor } from "@/lib/seo";
+import { pillarAlternates } from "@/lib/pillar-seo";
 import type { Locale } from "@/i18n/routing";
 
 const SLUG = "how-to-solve-kakuro";
@@ -18,12 +18,14 @@ export async function generateMetadata({
   if (!article) return {};
 
   const seo = await getTranslations({ locale, namespace: "seo" });
+  const { alternates, translated } = await pillarAlternates(SLUG, locale);
 
   return {
     title: seo("howToTitle"),
     description: seo("howToDescription"),
     keywords: [article.primaryKeyword, ...article.secondary],
-    alternates: alternatesFor(`/${SLUG}`, locale),
+    alternates,
+    ...(translated ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       type: "article",
       title: seo("howToTitle"),

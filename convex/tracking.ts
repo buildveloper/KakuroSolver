@@ -70,6 +70,46 @@ export const pageView = mutation({
 });
 
 /**
+ * Records a click on the voluntary support link. One event kind only: this is
+ * not a general-purpose tracker, and it stores no identifier beyond the page
+ * the visitor was already on.
+ */
+export const supportClick = mutation({
+  args: {
+    placement: v.union(
+      v.literal("inline"),
+      v.literal("card"),
+      v.literal("footer"),
+      v.literal("tab"),
+    ),
+    locale: v.optional(v.string()),
+    path: v.optional(v.string()),
+  },
+  handler: async (ctx, args) => {
+    const now = Date.now();
+
+    const recent = await ctx.db
+      .query("usageEvents")
+      .withIndex("by_kind", (q) =>
+        q.eq("kind", "support_click").gt("createdAt", now - VIEW_FLOOD_WINDOW_MS),
+      )
+      .take(VIEW_FLOOD_MAX_PER_MINUTE + 1);
+    if (recent.length > VIEW_FLOOD_MAX_PER_MINUTE) return { ok: false as const };
+
+    const path = args.path ? cleanPath(args.path) : null;
+
+    await ctx.db.insert("usageEvents", {
+      kind: "support_click",
+      path: path ?? undefined,
+      locale: args.locale?.trim().slice(0, MAX_LOCALE) || undefined,
+      createdAt: now,
+    });
+
+    return { ok: true as const };
+  },
+});
+
+/**
  * Email capture. Idempotent on the address so a visitor who submits twice is
  * one lead, not two, and a buyer sees real people rather than form submissions.
  */

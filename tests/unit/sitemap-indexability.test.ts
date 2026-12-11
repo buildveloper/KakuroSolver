@@ -30,6 +30,16 @@ describe("sitemap indexability", () => {
     const staticLoop = /for \(const entry of STATIC_PATHS\)[\s\S]*?\n  \}/.exec(sitemap);
     expect(staticLoop?.[0]).toContain("routing.locales");
   });
+
+  it("limits top-level pillar URLs to locales with a real translation", () => {
+    const sitemap = read("src", "app", "sitemap.ts");
+    const script = read("scripts", "indexnow.mjs");
+
+    expect(sitemap).toContain("if (PILLAR_SLUGS[entry.path]) continue;");
+    expect(sitemap).toMatch(/const available = await translatedLocalesFor\(slug\)/);
+    expect(script).toContain("PILLAR_SLUGS");
+    expect(script).toContain('for (const locale of ["en", ...(translated[slug] ?? [])])');
+  });
 });
 
 describe("hreflang", () => {

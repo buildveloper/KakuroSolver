@@ -348,8 +348,8 @@
     "techniquesDescription": "通过示例学习完整的数和技巧阶梯，并了解应采用的顺序。",
     "dailyTitle": "每日数和谜题",
     "dailyDescription": "每天一道新数和谜题，共享排行榜并跟踪连续天数。",
-    "howToTitle": "如何解数和 — 从入门到自信",
-    "howToDescription": "实用的分步数和指南：规则、组合以及攻克更高难度网格的技巧。",
+    "howToTitle": "Kakuro 怎么解 — 从入门到熟练",
+    "howToDescription": "一步步学习 Kakuro 怎么解：两条规则，组合如何决定格子，以及打开更难网格的技巧顺序。",
     "practiceTitle": "免费无限 Kakuro 练习 — 无每日上限",
     "practiceDescription": "免费无限解答带评级的 Kakuro 谜题。没有付费墙，没有每日上限，没有订阅。",
     "toolsTitle": "免费 Kakuro 工具 — 求解器、练习、组合",
@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "相邻总和",
     "allSums": "{length} 格的全部总和"
+  },
+  "support": {
+    "region": "支持这个工具",
+    "inline": "免费，由一个人制作。如果它帮到了你，可以<link>支持它</link>。",
+    "cardTitle": "Kakuro Solver 免费，由一个人制作。",
+    "cardBody": "如果它为你节省了时间，可以支持更多工具。",
+    "cardShort": "免费，一个人制作。",
+    "cta": "支持",
+    "notNow": "暂不",
+    "dismiss": "关闭支持提示",
+    "footer": "支持这个工具"
   }
 }

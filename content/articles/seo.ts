@@ -26,9 +26,9 @@ export const articleSeo: Record<string, ArticleSeo> = {
       "Kakuro techniques in the order you should apply them, from unique combinations and hidden singles to intersection logic and contradiction chains.",
   },
   "kakuro-rules": {
-    titleTag: "Kakuro Rules Explained: Clues, Runs and No-Repeat",
+    titleTag: "What Is Kakuro? The Rules Explained",
     metaDescription:
-      "Kakuro rules explained plainly for new solvers: how clue cells work, what counts as a run, why digits never repeat, and the valid totals per length.",
+      "What is Kakuro? A plain definition, the four rules, the terminology every guide uses, and the solving strategies that follow from them.",
   },
   "choosing-kakuro-puzzles": {
     titleTag: "Best Kakuro Books: How to Choose by Difficulty",
@@ -91,9 +91,9 @@ export const articleSeo: Record<string, ArticleSeo> = {
       "Why some Kakuro grids are genuinely hard: low starting information, long runs, mid-range totals, and the technique depth a solve actually needs.",
   },
   "kakuro-vs-sudoku": {
-    titleTag: "Kakuro vs Sudoku: Which to Start With?",
+    titleTag: "Kakuro vs Sudoku: Is Kakuro Harder?",
     metaDescription:
-      "Kakuro vs Sudoku compared: grid and clues, how the numbers work, repeating digits, the logic each needs, and which one to try first.",
+      "Kakuro vs Sudoku compared: is Kakuro harder? It depends on the person, the puzzle size, the arithmetic and the pattern logic. See the differences.",
   },
   "kakuro-vs-cross-sums": {
     titleTag: "Kakuro vs Cross Sums: Same Puzzle, Two Names",
@@ -167,7 +167,7 @@ export const articleLinks: Record<string, { anchor: string; href: string }[]> = 
   "how-to-solve-kakuro": [
     { anchor: "Kakuro combination chart", href: "/kakuro-combinations" },
     { anchor: "the full technique ladder", href: "/kakuro-techniques" },
-    { anchor: "Kakuro rules for beginners", href: "/kakuro-rules" },
+    { anchor: "Kakuro rules for beginners", href: "/learn/kakuro-rules" },
     { anchor: "free Kakuro solver", href: "/" },
   ],
   "kakuro-combinations": [
@@ -238,12 +238,12 @@ export const articleLinks: Record<string, { anchor: string; href: string }[]> = 
     { anchor: "solving large grids", href: "/learn/large-kakuro-grids" },
   ],
   "kakuro-vs-sudoku": [
-    { anchor: "Kakuro rules", href: "/kakuro-rules" },
+    { anchor: "Kakuro rules", href: "/learn/kakuro-rules" },
     { anchor: "how to solve Kakuro", href: "/how-to-solve-kakuro" },
     { anchor: "Kakuro vs cross sums", href: "/learn/kakuro-vs-cross-sums" },
   ],
   "kakuro-vs-cross-sums": [
-    { anchor: "Kakuro rules", href: "/kakuro-rules" },
+    { anchor: "Kakuro rules", href: "/learn/kakuro-rules" },
     { anchor: "the history of Kakuro", href: "/learn/history-of-kakuro" },
     { anchor: "Kakuro vs Sudoku", href: "/learn/kakuro-vs-sudoku" },
   ],
@@ -259,7 +259,7 @@ export const articleLinks: Record<string, { anchor: string; href: string }[]> = 
   ],
   "kakuro-beginner-mistakes": [
     { anchor: "how to solve Kakuro", href: "/how-to-solve-kakuro" },
-    { anchor: "Kakuro rules", href: "/kakuro-rules" },
+    { anchor: "Kakuro rules", href: "/learn/kakuro-rules" },
     { anchor: "the technique ladder", href: "/kakuro-techniques" },
   ],
   "kakuro-practice-guide": [
@@ -280,11 +280,11 @@ export const articleLinks: Record<string, { anchor: string; href: string }[]> = 
   "kakuro-in-the-classroom": [
     { anchor: "Kakuro for kids", href: "/learn/kakuro-for-kids" },
     { anchor: "printable Kakuro puzzles", href: "/learn/printable-kakuro-puzzles" },
-    { anchor: "Kakuro rules", href: "/kakuro-rules" },
+    { anchor: "Kakuro rules", href: "/learn/kakuro-rules" },
   ],
   "history-of-kakuro": [
     { anchor: "Kakuro vs cross sums", href: "/learn/kakuro-vs-cross-sums" },
-    { anchor: "Kakuro rules", href: "/kakuro-rules" },
+    { anchor: "Kakuro rules", href: "/learn/kakuro-rules" },
     { anchor: "how to solve Kakuro", href: "/how-to-solve-kakuro" },
   ],
   "choosing-kakuro-puzzles": [

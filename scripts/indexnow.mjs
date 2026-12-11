@@ -83,6 +83,14 @@ function loadSiteConfig() {
     "kakuro-techniques",
   ]);
 
+  // Top-level pillar URLs are submitted only for locales with real translated
+  // prose; the others serve the English body with noindex.
+  const PILLAR_SLUGS = {
+    "/kakuro-combinations": "kakuro-combinations",
+    "/how-to-solve-kakuro": "how-to-solve-kakuro",
+    "/kakuro-techniques": "kakuro-techniques",
+  };
+
   const locales = readLocales();
   const slugs = readArticleSlugs();
   const translated = readTranslatedLocales();
@@ -94,7 +102,13 @@ function loadSiteConfig() {
     const urls = [];
     for (const path of STATIC_PATHS) {
       if (EXCLUDED.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))) continue;
+      if (PILLAR_SLUGS[path]) continue;
       for (const locale of locales) urls.push(localized(path, locale));
+    }
+    for (const [path, slug] of Object.entries(PILLAR_SLUGS)) {
+      for (const locale of ["en", ...(translated[slug] ?? [])]) {
+        urls.push(localized(path, locale));
+      }
     }
     for (const slug of slugs) {
       if (CANONICAL_ARTICLE_SLUGS.has(slug)) continue;

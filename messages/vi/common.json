@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Tổng lân cận",
     "allSums": "Mọi tổng cho {length} ô"
+  },
+  "support": {
+    "region": "Ủng hộ công cụ",
+    "inline": "Miễn phí và do một người làm. Nếu hữu ích, bạn có thể <link>ủng hộ nó</link>.",
+    "cardTitle": "Kakuro Solver miễn phí và do một người làm.",
+    "cardBody": "Nếu nó giúp bạn tiết kiệm thời gian, bạn có thể ủng hộ thêm công cụ.",
+    "cardShort": "Miễn phí, một người làm.",
+    "cta": "Ủng hộ",
+    "notNow": "Để sau",
+    "dismiss": "Đóng thông báo ủng hộ",
+    "footer": "Ủng hộ công cụ này"
   }
 }

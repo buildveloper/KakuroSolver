@@ -348,8 +348,8 @@
     "techniquesDescription": "Aprenda as técnicas de Kakuro na ordem certa: combinações únicas, singelos escondidos, interseções e cadeias de contradição, com exemplos.",
     "dailyTitle": "Puzzle diário de Kakuro",
     "dailyDescription": "Um novo puzzle de Kakuro todos os dias, com ranking compartilhado e acompanhamento de ofensiva.",
-    "howToTitle": "Como resolver Kakuro — do iniciante ao confiante",
-    "howToDescription": "Um guia prático de Kakuro, passo a passo: regras, combinações e as técnicas que desbloqueiam grades mais difíceis.",
+    "howToTitle": "Como resolver Kakuro — guia prático",
+    "howToDescription": "Como resolver Kakuro passo a passo: as duas regras, como as combinações decidem as células e a ordem das técnicas que abre grelhas mais difíceis.",
     "practiceTitle": "Treino de Kakuro grátis e ilimitado, sem limite diário",
     "practiceDescription": "Resolva quebra-cabeças de Kakuro grátis e ilimitados com pontuação. Sem paywall, sem limite diário, sem assinatura.",
     "toolsTitle": "Ferramentas de Kakuro grátis: solucionador, treino, combinações",
@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Somas próximas",
     "allSums": "Todas as somas para {length} células"
+  },
+  "support": {
+    "region": "Apoiar a ferramenta",
+    "inline": "É gratuito e feito por uma só pessoa. Se ajudou, pode <link>apoiá-lo</link>.",
+    "cardTitle": "O Kakuro Solver é gratuito e feito por uma só pessoa.",
+    "cardBody": "Se poupou tempo, pode apoiar mais ferramentas.",
+    "cardShort": "Gratuito e feito por uma pessoa.",
+    "cta": "Apoiar",
+    "notNow": "Agora não",
+    "dismiss": "Fechar a mensagem de apoio",
+    "footer": "Apoiar esta ferramenta"
   }
 }

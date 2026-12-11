@@ -85,16 +85,19 @@ export async function ArticleView({
         }
       : null;
 
-  // How-to style schema only where the article genuinely teaches a procedure.
+  // How-to style schema only where the article genuinely teaches a procedure
+  // and the body contains numbered steps to describe.
+  const howToSteps = extractSteps(article.body);
   const howToSchema =
-    article.cluster === "fundamentals" || article.cluster === "techniques"
+    (article.cluster === "fundamentals" || article.cluster === "techniques") &&
+    howToSteps.length > 0
       ? {
           "@context": "https://schema.org",
           "@type": "HowTo",
           name: article.title,
           description: article.metaDescription,
           totalTime: `PT${article.minutes}M`,
-          step: extractSteps(article.body).map((text, index) => ({
+          step: howToSteps.map((text, index) => ({
             "@type": "HowToStep",
             position: index + 1,
             text,

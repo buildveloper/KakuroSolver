@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "निकटवर्ती योग",
     "allSums": "{length} खानों के सभी योग"
+  },
+  "support": {
+    "region": "टूल का समर्थन करें",
+    "inline": "मुफ़्त और एक व्यक्ति द्वारा बनाया गया। अगर इससे मदद मिली, आप इसे <link>समर्थन दे सकते हैं</link>।",
+    "cardTitle": "Kakuro Solver मुफ़्त है और एक व्यक्ति ने बनाया है।",
+    "cardBody": "अगर इससे आपका समय बचा, आप और टूल्स का समर्थन कर सकते हैं।",
+    "cardShort": "मुफ़्त, एक व्यक्ति द्वारा।",
+    "cta": "समर्थन",
+    "notNow": "अभी नहीं",
+    "dismiss": "समर्थन संदेश बंद करें",
+    "footer": "इस टूल का समर्थन करें"
   }
 }

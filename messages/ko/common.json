@@ -348,8 +348,8 @@
     "techniquesDescription": "적용해야 하는 순서대로 예제와 함께 전체 카쿠로 기법 단계를 배우세요.",
     "dailyTitle": "오늘의 카쿠로 퍼즐",
     "dailyDescription": "매일 새로운 카쿠로 퍼즐과 공유 순위표, 연속 기록 추적을 제공합니다.",
-    "howToTitle": "카쿠로 푸는 방법 — 초보자부터 자신감 있게",
-    "howToDescription": "규칙, 조합, 더 어려운 그리드를 푸는 기법을 담은 실용적인 단계별 카쿠로 가이드입니다.",
+    "howToTitle": "카쿠로 푸는 법 — 초보자에서 중급으로",
+    "howToDescription": "카쿠로 푸는 법을 단계별로: 두 가지 규칙, 조합이 칸을 결정하는 방식, 더 어려운 격자를 여는 기법 순서.",
     "practiceTitle": "무료 무제한 카쿠로 연습 — 일일 한도 없음",
     "practiceDescription": "레이팅과 함께 카쿠로 퍼즐을 무료로 무제한 풀 수 있습니다. 유료 장벽 없음, 일일 한도 없음, 구독 없음.",
     "toolsTitle": "무료 카쿠로 도구 — 풀이기, 연습, 조합",
@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "가까운 합계",
     "allSums": "{length}칸의 모든 합계"
+  },
+  "support": {
+    "region": "도구 후원",
+    "inline": "무료이며 한 사람이 만들었습니다. 도움이 되었다면 <link>후원할 수 있습니다</link>.",
+    "cardTitle": "Kakuro Solver는 무료이며 한 사람이 만듭니다.",
+    "cardBody": "시간을 아꼈다면 더 많은 도구를 후원할 수 있습니다.",
+    "cardShort": "무료, 한 사람이 제작.",
+    "cta": "후원",
+    "notNow": "나중에",
+    "dismiss": "후원 메시지 닫기",
+    "footer": "이 도구 후원"
   }
 }

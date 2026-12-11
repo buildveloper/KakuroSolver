@@ -91,17 +91,19 @@ Difficulty comes from low starting information, long runs, mid-range totals and 
 
 When you meet a genuinely hard grid, work breadth-first, leave stalled regions, and validate relentlessly.
 
-The [difficulty guide](/learn/kakuro-difficulty-explained) explains how the [free Kakuro Solver](/kakuro-combinations) rates grids by technique depth rather than size, and you can test any hard grid you like by entering it into the solver and reading the step log. The [combination helper](/kakuro-combinations) is the fastest way to characterise the long runs that make a hard puzzle hard.`,
+The [difficulty guide](/learn/kakuro-difficulty-explained) explains how the [free Kakuro Solver](/) rates grids by technique depth rather than size, and you can test any hard grid you like by entering it into the solver and reading the step log. The [combination helper](/kakuro-combinations) is the fastest way to characterise the long runs that make a hard puzzle hard.`,
 
-  "kakuro-vs-sudoku": `Kakuro and Sudoku both use the digits 1 to 9 and both show up on the same puzzle pages, which leads people to assume they are variations on one idea. They are not. The constraints are different in kind, and that difference shapes everything about how they are solved.
+  "kakuro-vs-sudoku": `**Short answer: it depends.** Kakuro is harder if mental arithmetic is hard; Sudoku is harder if you dislike pattern scanning. A small Kakuro gives forced runs immediately; a large Sudoku can stall. Neither is universally harder. Try a small grid in the [free Kakuro Solver](/) with the [combination tables](/kakuro-combinations) open.
+
+Kakuro and Sudoku both use the digits 1 to 9 and both show up on the same puzzle pages, which leads people to assume they are variations on one idea. They are not. The constraints are different in kind, and that difference shapes everything about how they are solved.
 
 | | Kakuro | Sudoku |
 |---|---|---|
 | Grid and clues | Black cells print two totals: the run to the right and the run below | A 9×9 grid with a few cells already filled, and no printed totals |
 | How the numbers work | Every run of digits must add up to its clue | The digits only mark position; any nine distinct symbols would play the same |
 | Repeating digits | No digit repeats inside a single run | No digit repeats in a row, a column or a box |
-| Logic needed | Sum combinations, plus candidate crossing at every cell | Candidate elimination and pattern recognition |
-| Try this first | If arithmetic and immediate footholds sound good | If you would rather spot patterns than add |
+| Skills needed | Sum combinations, plus candidate crossing at every cell | Candidate elimination and pattern recognition |
+| Which to try first | If arithmetic and immediate footholds sound good | If you would rather spot patterns than add |
 
 Here is the honest comparison: what is actually different, which skills transfer, and how to choose.
 
@@ -150,18 +152,13 @@ If you are fluent in Sudoku and new to Kakuro, do not try to reuse your scan ord
 
 ## Which is harder?
 
-Neither, in general. But the difficulty is distributed differently:
-
-- Kakuro is more approachable for people confident with mental arithmetic, and harder for people who find addition under time pressure stressful.
-- Sudoku is more approachable for pattern-spotters, and harder for people who dislike scanning for shapes.
-
-There is also a guessing question. Both puzzle types are designed to be solvable without guessing, but Kakuro lets you disprove candidates concretely by summing, which some solvers find more satisfying than Sudoku's pattern eliminations.
+It depends on the person and grid. A small Kakuro with forced totals is easier than expert Sudoku; a large Kakuro with long mid-range runs can be harder than either. Arithmetic comfort favours Kakuro, pattern comfort favours Sudoku. Both avoid guessing; Kakuro lets you disprove a candidate by summing.
 
 ## Time characteristics
 
-A 9×9 Sudoku typically takes five to twenty minutes depending on difficulty. A 9×9 Kakuro takes ten to forty, because the arithmetic reasoning per cell is heavier and the candidate sets are larger.
+A 9×9 Sudoku typically takes five to twenty minutes; a 9×9 Kakuro ten to forty, because the arithmetic reasoning per cell is heavier.
 
-Per cell, Kakuro is slower. Per unit of insight, many solvers find it higher.
+Per cell, Kakuro is slower; per unit of insight, many solvers find it higher.
 
 ## Notation differences that matter
 
@@ -191,7 +188,7 @@ Whichever you pick, learn the rules first. [Kakuro rules](/learn/kakuro-rules) i
 
 Kakuro and Sudoku look alike and reason nothing alike. Sudoku is positional, Kakuro is arithmetic. Candidate-elimination discipline transfers; pattern techniques do not.
 
-If you are crossing over from Sudoku, the fastest way to retrain your scanning is to solve a few grids with the [free Kakuro Solver](/kakuro-combinations) and read the step log — it will show you the run-first thinking that Sudoku never asks for. The [combination helper](/kakuro-combinations) gives you the arithmetic vocabulary Sudoku solvers are missing.`,
+If you are crossing over from Sudoku, the fastest way to retrain your scanning is to solve a few grids with the [free Kakuro Solver](/) and read the step log — it will show you the run-first thinking that Sudoku never asks for. The [combination helper](/kakuro-combinations) gives you the arithmetic vocabulary Sudoku solvers are missing.`,
 
   "kakuro-vs-cross-sums": `If you have solved a "cross sums" puzzle and a Kakuro puzzle, you may have noticed they are the same thing. They are. This page covers the names, the history, and whether any rule differences actually exist.
 
@@ -266,7 +263,7 @@ The vocabulary in these guides follows the Kakuro convention because that is wha
 
 Kakuro and cross sums are the same puzzle with different names. The rules, the combination tables and every technique are identical. Only the naming and some cosmetic clue-cell rendering differ.
 
-If you want to see the equivalence directly, enter a cross-sum puzzle from an old book into the [free Kakuro Solver](/kakuro-combinations) — it will handle it exactly as it handles any Kakuro grid, because there is no difference to handle. The [combination helper](/kakuro-combinations) works on those puzzles too, since the arithmetic does not care what the book calls itself.`,
+If you want to see the equivalence directly, enter a cross-sum puzzle from an old book into the [free Kakuro Solver](/) — it will handle it exactly as it handles any Kakuro grid, because there is no difference to handle. The [combination helper](/kakuro-combinations) works on those puzzles too, since the arithmetic does not care what the book calls itself.`,
 
   "large-kakuro-grids": `A 15×15 Kakuro is not fifteen times harder than a 5×5. It is harder in one specific, manageable way: bookkeeping. Once you accept that, large grids become a discipline problem rather than a deduction problem.
 
@@ -361,7 +358,7 @@ Keep forced placements and tested assumptions visually distinct. On a large grid
 
 Large grids are a bookkeeping challenge. Sweep globally, work dense clusters to exhaustion, move rather than grind, and validate at every region boundary. Use notation selectively but consistently.
 
-You can test the workflow on any size up to 21×21 with the [free Kakuro Solver](/kakuro-combinations), which validates your clues before searching, and the [combination helper](/kakuro-combinations) lets you check a long run's possibilities without doing the arithmetic yourself.`,
+You can test the workflow on any size up to 21×21 with the [free Kakuro Solver](/), which validates your clues before searching, and the [combination helper](/kakuro-combinations) lets you check a long run's possibilities without doing the arithmetic yourself.`,
 
   "kakuro-speed-tips": `Most solvers who get faster at Kakuro do not learn new techniques. They change how they scan. These are the habits that separate a four-minute solve from a twelve-minute one on the same puzzle.
 
@@ -454,7 +451,7 @@ Speed comes from slowing down at the start. The thirty-second unique sweep feels
 
 Speed is a scanning discipline, not a technique stack. Sweep for unique combinations before anything else, scan runs rather than cells, intersect shortest crossings first, and stop grinding stalled regions.
 
-The [techniques guide](/kakuro-techniques) is the reference for what to scan for, and the [free Kakuro Solver](/kakuro-combinations) will show you the exact order a machine applies those techniques in. The [combination helper](/kakuro-combinations) removes the arithmetic delay from your scanning entirely.`,
+The [techniques guide](/kakuro-techniques) is the reference for what to scan for, and the [free Kakuro Solver](/) will show you the exact order a machine applies those techniques in. The [combination helper](/kakuro-combinations) removes the arithmetic delay from your scanning entirely.`,
 
   "kakuro-beginner-mistakes": `Nearly every failed Kakuro solve comes from a small set of habits. None of them are about intelligence or technique knowledge. All of them are fixable in a single session.
 
@@ -546,7 +543,7 @@ The eight beginner mistakes are: forgetting the no-repeat rule, reading clues ba
 
 Each has a one-line fix, and together they account for the overwhelming majority of lost solves.
 
-The [how-to-solve guide](/how-to-solve-kakuro) sets out the process that avoids all of them, and the [free Kakuro Solver](/kakuro-combinations) enforces the validation habit automatically — it will tell you which run is wrong rather than letting you discover it twenty minutes later. The [combination helper](/kakuro-combinations) removes the guesswork from the check itself.`,
+The [how-to-solve guide](/how-to-solve-kakuro) sets out the process that avoids all of them, and the [free Kakuro Solver](/) enforces the validation habit automatically — it will tell you which run is wrong rather than letting you discover it twenty minutes later. The [combination helper](/kakuro-combinations) removes the guesswork from the check itself.`,
 
   "kakuro-practice-guide": `Twenty minutes a day is enough to move from hesitant beginner to confident solver in about a month. The structure matters more than the total time.
 
@@ -659,7 +656,7 @@ Rotation beats grinding the same difficulty, because each mode exercises a diffe
 
 Daily short sessions beat weekly long ones. Start without timing, add hidden singles in week two, build intersection intuition in week three, and test endurance in week four. Review the step where you got stuck, not the answer.
 
-The [free Kakuro Solver](/kakuro-combinations) is built for exactly this kind of review — every step is labelled with its technique, so the answer to "what should I have seen?" is always available. The [combination helper](/kakuro-combinations) covers the recall side, which is what the first two weeks are really training.`,
+The [free Kakuro Solver](/) is built for exactly this kind of review — every step is labelled with its technique, so the answer to "what should I have seen?" is always available. The [combination helper](/kakuro-combinations) covers the recall side, which is what the first two weeks are really training.`,
 
   "printable-kakuro-puzzles": `A Kakuro grid that prints badly is a grid you will abandon. The difference between a good print and a bad one is almost entirely cell size and margin space, and both are controllable.
 
@@ -756,7 +753,7 @@ That arithmetic is worth doing before you print twenty pages.
 
 Cell size drives usability: 22–26 mm for adults, and never below 18 mm if you want clean pencil work. Anything above 11×11 needs landscape or larger paper. Check contrast and readability on one test page before committing to a set.
 
-The [combination helper](/kakuro-combinations) is worth keeping open in a browser while you solve on paper — it answers "what can this run contain?" faster than any printed table. And the [free Kakuro Solver](/kakuro-combinations) lets you check a printed puzzle for transcription errors before you start.`,
+The [combination helper](/kakuro-combinations) is worth keeping open in a browser while you solve on paper — it answers "what can this run contain?" faster than any printed table. And the [free Kakuro Solver](/) lets you check a printed puzzle for transcription errors before you start.`,
 
   "kakuro-for-kids": `Kakuro is genuinely good for children — it builds arithmetic fluency and careful reasoning at the same time — but only if the grid size and digit range match their level. A standard 9×9 will defeat most eight-year-olds, and that is a design problem, not a child problem.
 
@@ -837,7 +834,7 @@ The effect is specifically on number bonds — automatic recall of pairs summing
 
 Start at eight or nine with a 4×4 grid using digits 1 to 5. Introduce one run at a time, make the no-repeat rule explicit, and resist solving stuck cells for them. Restrict the digit range before increasing grid size.
 
-The [classroom guide](/learn/kakuro-in-the-classroom) covers group use and the [printable guide](/learn/printable-kakuro-puzzles) covers sizing. When a child is ready to move past small grids, the [free Kakuro Solver](/kakuro-combinations) is a good place to try a 7×7 together, since it explains each step as it goes.`,
+The [classroom guide](/learn/kakuro-in-the-classroom) covers group use and the [printable guide](/learn/printable-kakuro-puzzles) covers sizing. When a child is ready to move past small grids, the [free Kakuro Solver](/) is a good place to try a 7×7 together, since it explains each step as it goes.`,
 
   "kakuro-in-the-classroom": `Kakuro fits a specific niche in maths teaching: it makes arithmetic practice feel like a puzzle rather than an exercise. This guide covers formats that work in a real classroom and the differentiation that actually matters.
 
@@ -942,9 +939,11 @@ The sweet spot is roughly ages 9 to 13, where addition is fluent but algebraic r
 
 Kakuro works best as a recurrent ten-minute element — a starter, a rotation activity, an error hunt — rather than as the main content of a lesson. Restrict the digit range before increasing grid size, and assess the reasoning rather than the answer.
 
-The [kids guide](/learn/kakuro-for-kids) covers age-appropriate introduction and the [printable guide](/learn/printable-kakuro-puzzles) covers sizing for group printing. If you want a grid for a demo, the [free Kakuro Solver](/kakuro-combinations) will generate the step-by-step reasoning you can show to a class, and the [combination helper](/kakuro-combinations) makes the arithmetic visible.`,
+The [kids guide](/learn/kakuro-for-kids) covers age-appropriate introduction and the [printable guide](/learn/printable-kakuro-puzzles) covers sizing for group printing. If you want a grid for a demo, the [free Kakuro Solver](/) will generate the step-by-step reasoning you can show to a class, and the [combination helper](/kakuro-combinations) makes the arithmetic visible.`,
 
-  "history-of-kakuro": `Kakuro is a mid-twentieth-century puzzle that became internationally famous under a twenty-first-century Japanese name. The timeline is short, and the interesting part is why the renaming mattered so much.
+  "history-of-kakuro": `**Kakuro is a grid puzzle: white cells hold digits 1–9, each horizontal or vertical run must add to its printed clue, and no digit repeats within a run.** The puzzle is American in origin and became globally known under its Japanese name. The [rules page](/learn/kakuro-rules) states the rules in full.
+
+Kakuro is a mid-twentieth-century puzzle that became internationally famous under a twenty-first-century Japanese name. The timeline is short, and the interesting part is why the renaming mattered so much.
 
 ## The origins: cross sums
 
@@ -1010,7 +1009,7 @@ Two things worth taking from it.
 
 Cross-sum puzzles emerged in American puzzle publications in the mid-twentieth century and were renamed and popularised internationally as Kakuro decades later. The rules never changed; the name did, and the name is what made it global.
 
-The [rules page](/kakuro-rules) covers the rule set in full, and the [cross sums comparison](/learn/kakuro-vs-cross-sums) covers the naming question in more detail. If you want the solving side rather than the history, the [free Kakuro Solver](/kakuro-combinations) will show you the reasoning the puzzle has always rewarded.`,
+The [rules page](/learn/kakuro-rules) covers the rule set in full, and the [cross sums comparison](/learn/kakuro-vs-cross-sums) covers the naming question in more detail. If you want the solving side rather than the history, the [free Kakuro Solver](/) will show you the reasoning the puzzle has always rewarded.`,
 
   "best-kakuro-apps": `A native app and a web solver solve the same puzzle, but they are good at different things. The right choice depends on whether you want to play or to learn.
 
@@ -1293,7 +1292,7 @@ A "hard" 9×9 from one publisher may be easier than a "medium" 9×9 from another
 
 Difficulty comes from technique depth, starting information, run length distribution and combination rarity — not from size. Publishers disagree because they measure different things. Trust a technique-based rating over a size-based one.
 
-The [hardest puzzles guide](/learn/hardest-kakuro-puzzles) covers what makes a grid genuinely difficult, and the [techniques guide](/kakuro-techniques) explains the techniques that map to each tier. The [free Kakuro Solver](/kakuro-combinations) rates by technique depth, so you can check whether a grid is really as hard as its label claims.`,
+The [hardest puzzles guide](/learn/hardest-kakuro-puzzles) covers what makes a grid genuinely difficult, and the [techniques guide](/kakuro-techniques) explains the techniques that map to each tier. The [free Kakuro Solver](/) rates by technique depth, so you can check whether a grid is really as hard as its label claims.`,
 
   "kakuro-solver-guide": `This is a short tour of every control on the solver page, in the order you will use them. It should take about two minutes to read and then you can get on with the puzzle.
 

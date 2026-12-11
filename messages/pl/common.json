@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Sąsiednie sumy",
     "allSums": "Wszystkie sumy dla {length} kratek"
+  },
+  "support": {
+    "region": "Wesprzyj narzędzie",
+    "inline": "Bezpłatne i zrobione przez jedną osobę. Jeśli pomogło, możesz je <link>wesprzeć</link>.",
+    "cardTitle": "Kakuro Solver jest bezpłatny i zrobiony przez jedną osobę.",
+    "cardBody": "Jeśli zaoszczędził ci czas, możesz wesprzeć kolejne narzędzia.",
+    "cardShort": "Bezpłatne, jedna osoba.",
+    "cta": "Wesprzyj",
+    "notNow": "Nie teraz",
+    "dismiss": "Zamknij komunikat o wsparciu",
+    "footer": "Wesprzyj to narzędzie"
   }
 }

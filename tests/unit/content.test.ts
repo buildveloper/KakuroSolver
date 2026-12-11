@@ -97,7 +97,6 @@ describe("article standards", () => {
       "/kakuro-combinations",
       "/kakuro-techniques",
       "/how-to-solve-kakuro",
-      "/kakuro-rules",
       "/daily-kakuro",
       "/practice",
       "/tools",

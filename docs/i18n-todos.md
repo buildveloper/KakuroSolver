@@ -111,3 +111,29 @@ DEEPSEEK_API_KEY=... npm run i18n:build
 ```
 
 The cache will only re-translate keys whose English text changed.
+
+## 2026-12-10 question-content translations — TODO
+
+These entries were updated by hand in all nine full locales (`es fr de pt it nl
+ja ko zh-CN`) and need a native-language review. The `reviewTodo` field on each
+record carries the same note:
+
+- `how-to-solve-kakuro`: five-step answer and verified 2×2 example.
+- `kakuro-rules`: "what is Kakuro" definition and new title.
+- `history-of-kakuro`: definition lead-in and rules link (`zh-CN` has no history
+  article, so nothing was added there).
+- `kakuro-vs-sudoku`: direct "is Kakuro harder" answer moved to the top, table
+  labels, FAQ answer and internal-link fixes.
+
+The Japanese history page had `スudoku` in its meta description and body; both
+were corrected to `数独`. Check other language files for the same mixed-script
+typo if the article pipeline is re-run.
+
+## Support feature strings — TODO
+
+`messages/<locale>/common.json` now has a `support` namespace in all 24 locales:
+`region`, `inline`, `cardTitle`, `cardBody`, `cardShort`, `cta`, `notNow`,
+`dismiss`, `footer`. The non-English values were written manually and have not
+been reviewed by native speakers. The `inline` value must keep the
+`<link>…</link>` rich-text tag. Review before treating the support prompt as
+fully localised.

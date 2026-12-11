@@ -1,4 +1,6 @@
-export const kakuroRules = `Kakuro is a grid puzzle with a rule set small enough to state in four lines and rich enough to support puzzles of genuine difficulty. This page states the rules precisely, then defines the vocabulary every other guide assumes.
+export const kakuroRules = `**Kakuro is a grid puzzle: every run of white cells must add up to its printed clue, and no digit may repeat within a run.** Fill white cells with 1–9; black cells hold the totals.
+
+Kakuro has a rule set small enough to state in four lines and rich enough to support genuine difficulty. This page states the rules precisely, then defines the vocabulary every other guide assumes.
 
 ## The four rules
 

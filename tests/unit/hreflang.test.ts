@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { locales } from "@/i18n/routing";
 import { alternatesFor, canonicalArticlePath, hreflangOf, localizedPath } from "@/lib/seo";
 import { translatedLocalesFor } from "@/lib/articles-i18n";
+import { pillarAlternates } from "@/lib/pillar-seo";
 
 const STATIC_PATHS = [
   "/",
@@ -106,6 +107,24 @@ describe("hreflang reciprocity", () => {
           [...available.map(hreflangOf), "x-default"].sort(),
         );
       }
+    }
+  });
+
+  it("narrows top-level pillar alternates to translated locales", async () => {
+    for (const slug of ["kakuro-combinations", "how-to-solve-kakuro", "kakuro-techniques"]) {
+      const { available, translated, alternates } = await pillarAlternates(slug, "en");
+      expect(translated, `${slug} English`).toBe(true);
+      expect(alternates.canonical).toBe(`/${slug}`);
+      expect(Object.keys(alternates.languages).sort()).toEqual(
+        [...available.map(hreflangOf), "x-default"].sort(),
+      );
+
+      const untranslated = locales.find((locale) => !available.includes(locale));
+      expect(untranslated, `${slug} should have an untranslated locale`).toBeTruthy();
+      const other = await pillarAlternates(slug, untranslated!);
+      expect(other.translated, `${slug}/${untranslated}`).toBe(false);
+      expect(other.alternates.canonical).toBe(localizedPath(`/${slug}`, untranslated!));
+      expect(other.alternates.languages[hreflangOf(untranslated!)]).toBeUndefined();
     }
   });
 

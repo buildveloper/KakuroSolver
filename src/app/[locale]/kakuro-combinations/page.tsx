@@ -6,7 +6,8 @@ import { CombinationExplorer } from "@/components/combinations/CombinationExplor
 import { JsonLd } from "@/components/content/JsonLd";
 import { Link } from "@/i18n/navigation";
 import { getLocalizedArticle } from "@/lib/articles-i18n";
-import { alternatesFor, siteUrl } from "@/lib/seo";
+import { pillarAlternates } from "@/lib/pillar-seo";
+import { siteUrl } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
 const SLUG = "kakuro-combinations";
@@ -21,13 +22,14 @@ export async function generateMetadata({
   if (!article) return {};
 
   const seo = await getTranslations({ locale, namespace: "seo" });
-  const t = await getTranslations({ locale, namespace: "articles" });
+  const { alternates, translated } = await pillarAlternates(SLUG, locale);
 
   return {
     title: seo("combinationsTitle"),
     description: seo("combinationsDescription"),
     keywords: [article.primaryKeyword, ...article.secondary],
-    alternates: alternatesFor(`/${SLUG}`, locale),
+    alternates,
+    ...(translated ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       type: "article",
       title: seo("combinationsTitle"),

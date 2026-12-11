@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Nærliggende summer",
     "allSums": "Alle summer for {length} felter"
+  },
+  "support": {
+    "region": "Støt værktøjet",
+    "inline": "Gratis og lavet af én person. Hvis det hjalp, kan du <link>støtte det</link>.",
+    "cardTitle": "Kakuro Solver er gratis og lavet af én person.",
+    "cardBody": "Hvis det sparede dig tid, kan du støtte flere værktøjer.",
+    "cardShort": "Gratis og lavet af én person.",
+    "cta": "Støt",
+    "notNow": "Ikke nu",
+    "dismiss": "Luk støttebeskeden",
+    "footer": "Støt dette værktøj"
   }
 }

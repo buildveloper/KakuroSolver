@@ -28,6 +28,18 @@ const STATIC_PATHS = [
  */
 const COMBINATION_LENGTHS = [2, 3, 4, 5, 6, 7, 8, 9];
 
+/**
+ * These three pillar articles render at a top-level URL and canonicalise there.
+ * Only locales with real translated prose may be listed: every other locale
+ * serves the English body with `noindex`, so advertising it in the sitemap
+ * invites a crawl of a URL that refuses indexing.
+ */
+const PILLAR_SLUGS: Record<string, string> = {
+  "/kakuro-combinations": "kakuro-combinations",
+  "/how-to-solve-kakuro": "how-to-solve-kakuro",
+  "/kakuro-techniques": "kakuro-techniques",
+};
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
   const entries: MetadataRoute.Sitemap = [];
@@ -47,6 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   for (const entry of STATIC_PATHS) {
+    if (PILLAR_SLUGS[entry.path]) continue;
     for (const locale of routing.locales) {
       entries.push({
         url: localizedUrl(entry.path, locale),
@@ -54,6 +67,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: entry.changeFrequency,
         priority: entry.priority,
         alternates: alternatesFor(entry.path),
+      });
+    }
+  }
+
+  for (const entry of STATIC_PATHS) {
+    const slug = PILLAR_SLUGS[entry.path];
+    if (!slug) continue;
+
+    const available = await translatedLocalesFor(slug);
+    for (const locale of available) {
+      entries.push({
+        url: localizedUrl(entry.path, locale),
+        lastModified: new Date(),
+        changeFrequency: entry.changeFrequency,
+        priority: entry.priority,
+        alternates: alternatesFor(entry.path, available),
       });
     }
   }

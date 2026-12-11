@@ -348,8 +348,8 @@
     "techniquesDescription": "適用すべき順番で、豊富な例を使ってカックロのテクニックを段階的に学べます。",
     "dailyTitle": "毎日のカックロパズル",
     "dailyDescription": "毎日新しいカックロパズル。共通ランキングと連続記録の追跡付き。",
-    "howToTitle": "カックロの解き方 — 初心者から自信がつくまで",
-    "howToDescription": "ルール、組み合わせ、難しいグリッドを解くテクニックを扱う、実践的なステップごとのカックロガイド。",
+    "howToTitle": "カックロの解き方 — 初心者から中級へ",
+    "howToDescription": "カックロの解き方をステップごとに：2つのルール、組み合わせがマスを決める仕組み、難しい盤面を開くテクニックの順序。",
     "practiceTitle": "無料で無制限のカックロ練習 — 1日の上限なし",
     "practiceDescription": "レーティング付きのカックロ問題を無料で無制限に解けます。ペイウォールなし、1日の上限なし、サブスクリプションなし。",
     "toolsTitle": "無料のカックロツール — ソルバー・練習・組み合わせ",
@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "近い合計",
     "allSums": "{length} マスのすべての合計"
+  },
+  "support": {
+    "region": "ツールを支援",
+    "inline": "無料で、ひとりで作っています。役に立ったら<link>支援できます</link>。",
+    "cardTitle": "Kakuro Solver は無料で、ひとりで作っています。",
+    "cardBody": "時間の節約になったら、他のツールも支援できます。",
+    "cardShort": "無料・ひとりで制作。",
+    "cta": "支援する",
+    "notNow": "今はしない",
+    "dismiss": "支援メッセージを閉じる",
+    "footer": "このツールを支援"
   }
 }

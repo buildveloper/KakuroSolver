@@ -619,5 +619,16 @@
     "exampleExcluded": "The remaining digits {digits} cannot appear in this run.",
     "nearby": "Yakın toplamlar",
     "allSums": "{length} hücre için tüm toplamlar"
+  },
+  "support": {
+    "region": "Aracı destekle",
+    "inline": "Ücretsiz ve tek bir kişi tarafından yapıldı. Yardımcı olduysa <link>destekleyebilirsin</link>.",
+    "cardTitle": "Kakuro Solver ücretsizdir ve tek bir kişi tarafından yapılır.",
+    "cardBody": "Zaman kazandırdıysa daha fazla aracı destekleyebilirsin.",
+    "cardShort": "Ücretsiz, tek kişi yapımı.",
+    "cta": "Destekle",
+    "notNow": "Şimdi değil",
+    "dismiss": "Destek mesajını kapat",
+    "footer": "Bu aracı destekle"
   }
 }

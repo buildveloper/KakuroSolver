@@ -1,5 +1,13 @@
 export const howToSolveKakuro = `Kakuro looks like a crossword that swallowed an arithmetic workbook. It is neither. Once you understand two constraints — every run adds to its printed clue, and no digit repeats inside a run — the puzzle becomes a sequence of small, reliable deductions. This guide walks the whole path: notation, first moves, the technique ladder, and how to recover when you get stuck.
 
+## How to solve Kakuro in five steps
+
+1. **Read every printed clue as a total.** Each clue belongs to one run, not to a single cell.
+2. **Turn each clue into its possible digit sets.** Use the [combination tables](/kakuro-combinations) until the common totals become familiar.
+3. **Place forced digits first.** Minimum, maximum and near-extreme totals usually leave one set only.
+4. **Intersect across and down at each crossing.** A cell must satisfy both of its runs at once.
+5. **Check every run before trusting the grid.** Sums must match and no digit may repeat.
+
 ## What a Kakuro grid actually contains
 
 A Kakuro grid has three kinds of information:
@@ -64,17 +72,20 @@ Take a cell and intersect the digit set of its across run with the digit set of 
 
 When nothing else applies, pick the most constrained cell, assume a digit, and propagate. If the assumption breaks a rule, eliminate that digit. This is deduction, not guessing, provided you record the branch so you can undo it cleanly. Our [techniques guide](/kakuro-techniques) covers the disciplined version.
 
-## A worked first grid
+## A verified 2×2 worked example
 
-Consider a 5×5 grid with a single three-cell across run totalling 7, crossed in the middle by a two-cell down run totalling 3.
+A complete 2×2 white block with across clues 3 and 7, and down clues 4 and 6, has exactly one filling. The top row is 1 and 2; the bottom row is 3 and 4.
 
-The across run must be 1, 2 and 4. The down run must be 1 and 2. The shared middle cell belongs to both, so its digit must be in {1,2,4} and in {1,2} — leaving 1 or 2.
+| Across clue | Left cell | Right cell |
+|---|---|---|
+| 3 | 1 | 2 |
+| 7 | 3 | 4 |
 
-Now look at the across run's ends. If the middle cell is 2, the remaining digits 1 and 4 fill the ends. If the middle cell is 1, the ends take 2 and 4. Both are possible, so the middle is not yet forced. But you have eliminated 4 from the middle cell and 3 from both runs — information you did not have a minute ago.
+Top across 3 must be {1,2}. Left down 4 must be {1,3}, so the top-left cell can only be 1. The rest follows: top-right 2, bottom-left 3, bottom-right 4.
 
-Add one more clue — suppose the left end cell also belongs to a down run totalling 4 with one other cell. That run needs digits from {1,3}, so the left cell is 1 or 3. Intersect with {1,2,4}: the left cell must be 1. The across run now resolves to 1, 2, 4 with the middle forced to 2 by the two-cell 3. The whole puzzle collapses in three deductions.
+Row two sums to 7, column two sums to 6, and no run repeats a digit. An exhaustive count finds exactly one solution, so the example is a genuine deduction rather than a guess.
 
-That is the shape of every Kakuro solve: a small local deduction creates the next one.
+Try the same layout in the [free Kakuro Solver](/) and read the step log. The same three checks apply to every grid: sums match, no repeats, every cell filled.
 
 ## When you get stuck
 

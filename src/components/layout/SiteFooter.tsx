@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { FeedbackDialog } from "@/components/feedback/FeedbackDialog";
 import { LeadForm } from "@/components/leads/LeadForm";
+import { SupportLink } from "@/components/support/SupportLink";
 
 const COLUMNS = [
   {
@@ -31,6 +32,7 @@ export function SiteFooter({ locale }: { locale: string }) {
   const nav = useTranslations("nav");
   const site = useTranslations("site");
   const monetization = useTranslations("monetization");
+  const support = useTranslations("support");
   const year = new Date().getFullYear();
 
   return (
@@ -76,6 +78,14 @@ export function SiteFooter({ locale }: { locale: string }) {
                 <Link href="/sponsor" className="text-sm text-ink-muted hover:text-ink">
                   {t("sponsor")}
                 </Link>
+              </li>
+              <li>
+                <SupportLink
+                  placement="footer"
+                  className="text-sm text-ink-muted transition-colors hover:text-ink"
+                >
+                  {support("footer")}
+                </SupportLink>
               </li>
               <li>
                 <Link href="/privacy" className="text-sm text-ink-muted hover:text-ink">
