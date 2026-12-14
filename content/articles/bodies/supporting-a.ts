@@ -189,18 +189,18 @@ Here is the full range from 10 to 30, plus a practical way to work with totals y
 | Total | Count | Total | Count |
 |-------|-------|-------|-------|
 | 10 | 1 | 20 | 12 |
-| 11 | 1 | 21 | 12 |
-| 12 | 2 | 22 | 10 |
-| 13 | 3 | 23 | 8 |
-| 14 | 4 | 24 | 6 |
-| 15 | 6 | 25 | 4 |
-| 16 | 7 | 26 | 4 |
+| 11 | 1 | 21 | 11 |
+| 12 | 2 | 22 | 11 |
+| 13 | 3 | 23 | 9 |
+| 14 | 5 | 24 | 8 |
+| 15 | 6 | 25 | 6 |
+| 16 | 8 | 26 | 5 |
 | 17 | 9 | 27 | 3 |
-| 18 | 10 | 28 | 2 |
+| 18 | 11 | 28 | 2 |
 | 19 | 11 | 29 | 1 |
 |  |  | 30 | 1 |
 
-The peak sits at 21 and 22 with twelve combinations each. The extremes have one each. Everything else falls in between.
+The peak sits at 20 with twelve combinations; 18 to 22 all have eleven or twelve. The extremes have one each. Everything else falls in between.
 
 ## The four totals worth knowing
 
@@ -277,20 +277,20 @@ Here is the full range, why the counts behave the way they do, and the one techn
 | Total | Count | Total | Count |
 |-------|-------|-------|-------|
 | 15 | 1 | 25 | 12 |
-| 16 | 1 | 26 | 13 |
-| 17 | 2 | 27 | 12 |
-| 18 | 3 | 28 | 10 |
+| 16 | 1 | 26 | 11 |
+| 17 | 2 | 27 | 11 |
+| 18 | 3 | 28 | 9 |
 | 19 | 5 | 29 | 8 |
-| 20 | 7 | 30 | 6 |
-| 21 | 9 | 31 | 4 |
-| 22 | 10 | 32 | 3 |
+| 20 | 6 | 30 | 6 |
+| 21 | 8 | 31 | 5 |
+| 22 | 9 | 32 | 3 |
 | 23 | 11 | 33 | 2 |
-| 24 | 12 | 34 | 1 |
+| 24 | 11 | 34 | 1 |
 |  |  | 35 | 1 |
 
 ## Why long runs are more constrained than they look
 
-At five cells there are only 21 possible totals, and the count climbs to a peak of thirteen at 26 before falling away again. Compare that to two cells, where there are fifteen totals — and remember that a five-cell run touches five different perpendicular runs at crossings.
+At five cells there are only 21 possible totals, and the count climbs to a peak of twelve at 25 before falling away again. Compare that to two cells, where there are fifteen totals — and remember that a five-cell run touches five different perpendicular runs at crossings.
 
 That is the key insight. A long run gives you less information per cell, but it *interacts* with more of the grid. Even a weak exclusion at five different crossings compounds into progress.
 

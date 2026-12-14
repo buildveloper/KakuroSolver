@@ -16,7 +16,7 @@
   --color-raised: #ffffff;
   --color-ink: #1b1a17;
   --color-ink-muted: #5a554c;
-  --color-ink-faint: #857f73;
+  --color-ink-faint: #736d61;
   --color-line: #d8d1c3;
   --color-line-strong: #b9b0a0;
   --color-accent: #a8462a;
@@ -231,5 +231,72 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Print just the cheat sheet. The table is generated from the same data as the
+ * on-screen sheet, so a printed copy cannot drift from the page. Visibility
+ * (rather than display) keeps the surrounding layout intact while hiding it.
+ */
+@media print {
+  @page {
+    margin: 12mm;
+    size: A4 portrait;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #print-cheat-sheet,
+  #print-cheat-sheet * {
+    visibility: visible;
+  }
+
+  #print-cheat-sheet {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    color: #000;
+  }
+
+  #print-cheat-sheet h2 {
+    font-size: 16pt;
+    margin-block: 0 4pt;
+    color: #000;
+  }
+
+  #print-cheat-sheet p {
+    margin-block: 0 8pt;
+    color: #000;
+  }
+
+  #print-cheat-sheet table {
+    width: 100%;
+    min-width: 0;
+    font-size: 9pt;
+    border-collapse: collapse;
+  }
+
+  #print-cheat-sheet th,
+  #print-cheat-sheet td {
+    border: 1px solid #888;
+    padding: 2pt 3pt;
+    color: #000;
+  }
+
+  #print-cheat-sheet tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

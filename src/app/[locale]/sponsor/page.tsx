@@ -11,7 +11,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "sponsor" });
   return {
-    title: t("title"),
+    title: { absolute: t("title") },
     description: t("subtitle"),
     alternates: alternatesFor("/sponsor", locale),
     openGraph: {

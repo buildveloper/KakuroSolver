@@ -23,10 +23,11 @@ const targets = [
   { url: "/learn/three-cell-combinations", title: articleSeo["three-cell-combinations"].titleTag + " | Kakuro Solver", description: articleSeo["three-cell-combinations"].metaDescription, keyword: "Kakuro 3-Cell" },
   { url: "/kakuro-combinations/3", title: en.combinationsPage.lengthTitle.replace("{length}", "3") + " | Kakuro Solver", description: en.combinationsPage.lengthDescription.replace("{length}", "3"), keyword: "Kakuro 3-Cell" },
   { url: "/learn/four-cell-combinations", title: articleSeo["four-cell-combinations"].titleTag + " | Kakuro Solver", description: articleSeo["four-cell-combinations"].metaDescription, keyword: "Kakuro 4-Cell" },
+  { url: "/learn/five-cell-combinations", title: articleSeo["five-cell-combinations"].titleTag + " | Kakuro Solver", description: articleSeo["five-cell-combinations"].metaDescription, keyword: "Kakuro 5-Cell" },
   { url: "/kakuro-combinations/3/8", title: en.combinationsPage.sumTitle.replace("{length}", "3").replace("{sum}", "8") + " | Kakuro Solver", description: "Valid digit sets for a 3-cell Kakuro run totalling 8 (2 total), plus the digits forced and ruled out.", keyword: "Kakuro" },
   { url: "/learn/kakuro-vs-sudoku", title: articleSeo["kakuro-vs-sudoku"].titleTag + " | Kakuro Solver", description: articleSeo["kakuro-vs-sudoku"].metaDescription, keyword: "Kakuro vs Sudoku" },
   { url: "/learn/kakuro-beginner-mistakes", title: articleSeo["kakuro-beginner-mistakes"].titleTag + " | Kakuro Solver", description: articleSeo["kakuro-beginner-mistakes"].metaDescription, keyword: "Kakuro Beginner" },
-  { url: "/ja", title: ja.seo.solverTitle, description: ja.seo.solverDescription, keyword: "カックロソルバー" },
+  { url: "/ja", title: ja.seo.solverTitle, description: ja.seo.solverDescription, keyword: "かるくそるばー" },
   { url: "/pt/kakuro-techniques", title: pt.seo.techniquesTitle + " | Kakuro Solver", description: pt.seo.techniquesDescription, keyword: "Técnicas de Kakuro" },
   { url: "/nl", title: nl.seo.solverTitle, description: nl.seo.solverDescription, keyword: "Kakuro-oplosser" },
 ];

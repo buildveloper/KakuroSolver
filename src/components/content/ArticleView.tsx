@@ -6,7 +6,13 @@ import { Markdown } from "@/components/content/Markdown";
 import { JsonLd } from "@/components/content/JsonLd";
 import { ArticleFooter } from "@/components/content/ArticleFooter";
 import { AdSlot } from "@/components/monetization/AdSlot";
+import { CombinationCheatSheet } from "@/components/combinations/CombinationCheatSheet";
 import { absoluteUrl, siteUrl, alternatesFor, canonicalArticlePath } from "@/lib/seo";
+
+const CHEAT_SHEET_LENGTHS: Record<string, number> = {
+  "four-cell-combinations": 4,
+  "five-cell-combinations": 5,
+};
 
 export async function articleMetadata(slug: string, locale: string) {
   const article = await getLocalizedArticle(slug, locale);
@@ -170,6 +176,10 @@ export async function ArticleView({
         </header>
 
         <Markdown content={article.body} tipLabel={t("tip")} mistakeLabel={t("mistake")} />
+
+        {CHEAT_SHEET_LENGTHS[slug] ? (
+          <CombinationCheatSheet length={CHEAT_SHEET_LENGTHS[slug]} locale={locale} />
+        ) : null}
 
         <AdSlot slot="article-mid" className="mt-10" />
 

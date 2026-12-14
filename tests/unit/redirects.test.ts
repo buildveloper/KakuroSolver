@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const root = process.cwd();
@@ -58,6 +58,33 @@ describe("redirects and canonical host", () => {
     // the canonical host has to be the host's job.
     const config = read("next.config.ts");
     expect(config).not.toContain('has: [{ type: "host", value: "www.kakurosolver.com" }]');
+  });
+
+  it("never links to a legacy, /en or non-www URL", () => {
+    const offenders: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir)) {
+        const path = join(dir, entry);
+        if (statSync(path).isDirectory()) {
+          walk(path);
+          continue;
+        }
+        if (!/\.(ts|tsx|md|mdx|json)$/.test(entry)) continue;
+        const text = readFileSync(path, "utf8");
+        if (/https?:\/\/kakurosolver\.com/.test(text)) {
+          offenders.push(`${path}: non-www host`);
+        }
+        if (/]\(\/(en|pricing|refunds)(\/|\))/.test(text)) {
+          offenders.push(`${path}: redirecting markdown link`);
+        }
+        if (/href=["']\/(en|pricing|refunds)(\/|["'])/.test(text)) {
+          offenders.push(`${path}: redirecting href`);
+        }
+      }
+    };
+    walk(join(root, "src"));
+    walk(join(root, "content"));
+    expect(offenders).toEqual([]);
   });
 
   it("does not put noindex or redirecting templates in the sitemap", () => {

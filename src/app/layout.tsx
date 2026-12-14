@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 /**
@@ -7,9 +8,7 @@ import "./globals.css";
  * because `robots.ts` and `sitemap.ts` sit outside the locale segment.
  */
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.kakurosolver.com",
-  ),
+  metadataBase: new URL(siteUrl()),
   title: {
     default: "Kakuro Solver — solve any grid with step-by-step explanations",
     template: "%s | Kakuro Solver",

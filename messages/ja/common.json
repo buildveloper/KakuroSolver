@@ -34,7 +34,7 @@
     "localeHintDismiss": "英語のままにする"
   },
   "home": {
-    "h1": "解き方を示すカックロソルバー",
+    "h1": "かるくそるばー（カックロソルバー）— 解き方を表示",
     "sub": "グリッドを入力するか写真をアップロードするだけ。どの端末でも数秒で、解答とそのすべての論理ステップが手に入ります。",
     "solverCapability": "解答と、使用したすべての手順を表示します。",
     "primaryCta": "ソルバーを開く",
@@ -340,8 +340,8 @@
     "combinationsItemDescription": "{length} マスの列で有効なすべての数字の組み合わせ。"
   },
   "seo": {
-    "solverTitle": "カックロソルバー｜無料・手順まで全部見える",
-    "solverDescription": "無料のカックロソルバー。数字を入れるか写真を撮るだけで解答が出て、使った手順を1つずつ確認できます。組み合わせ表つき。",
+    "solverTitle": "かるくそるばー｜無料カックロソルバー・手順表示",
+    "solverDescription": "かるくそるばー（カックロソルバー）は無料。数字を入れるか写真を撮るだけで、解答と使った手順を1つずつ確認できます。組み合わせ表つき。",
     "combinationsTitle": "カックロの組み合わせ表 — 2～9マスの合計",
     "combinationsDescription": "2～9マスの列で有効なカックロの数字の組み合わせをすべて掲載。件数、除外される数字、唯一の合計の判定付き。",
     "techniquesTitle": "カックロのテクニック — ネイキッドシングルから矛盾の連鎖まで",
@@ -600,8 +600,12 @@
     "colEvery": "必ず含む",
     "colNever": "使われない",
     "always": "必ず {digits}",
-    "lengthTitle": "{length} マスのカックロ組み合わせ",
-    "lengthDescription": "カックロで {length} マスの列に入りうるすべての数字の組み合わせを、ヒントの合計・組み合わせ数・必ず入る数字とともに示します。",
+    "cheatSheetHeading": "カックロ {length}マス早見表",
+    "cheatSheetNote": "ソルバーと同じ計算で作った、すべての有効な数字の組み合わせです。印刷するかCSVで保存できます。",
+    "printCheatSheet": "早見表を印刷",
+    "downloadCsv": "CSVをダウンロード",
+    "lengthTitle": "Kakuro {length}マス組み合わせ：印刷できる早見表",
+    "lengthDescription": "Kakuro {length}マスの全合計と数字の組み合わせを、印刷できる早見表とCSVで一覧。ソルバーへのリンク付き。",
     "sumTitle": "合計 {sum} の {length} マスのカックロ組み合わせ",
     "sumDescription": "{length} マスで合計 {sum} の列には、カックロで有効な数字の組み合わせが {count} 通りあります。各組み合わせと除外される数字を見てください。",
     "setsHeading": "数字の組み合わせ",

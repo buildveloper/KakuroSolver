@@ -18,6 +18,12 @@
     "i18n:article-status": "node --experimental-strip-types scripts/i18n/article-status.ts",
     "indexnow": "node scripts/indexnow.mjs",
     "seo:postdeploy": "node scripts/seo/postdeploy.mjs",
+    "seo:hosts": "node scripts/seo/audit-hosts.mjs",
+    "seo:audit": "node scripts/seo/audit-site.mjs",
+    "seo:coverage": "node scripts/seo/audit-coverage.mjs",
+    "seo:snippets": "node scripts/seo/audit-snippets.mjs",
+    "seo:inp": "node --experimental-strip-types tests/e2e/measure-inp.ts",
+    "seo:combinations": "node --experimental-strip-types tests/e2e/verify-combinations.ts",
     "convex:dev": "convex dev",
     "convex:deploy": "convex deploy",
     "seed:articles": "node --experimental-strip-types scripts/seed-articles.ts"

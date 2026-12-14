@@ -15,6 +15,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "contact" });
   return {
     title: t("title"),
+    description: "Questions, corrections and advertising enquiries for kakurosolver.com.",
     alternates: alternatesFor("/contact", locale),
   };
 }

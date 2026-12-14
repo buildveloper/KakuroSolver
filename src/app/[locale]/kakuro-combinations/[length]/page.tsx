@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/content/JsonLd";
 import { AdSlot } from "@/components/monetization/AdSlot";
+import { CombinationCheatSheet } from "@/components/combinations/CombinationCheatSheet";
 import { combinationsForLength, digitsInEveryCombination, maskToDigits } from "@/lib/kakuro/combinations";
 import { alternatesFor, absoluteUrl, siteUrl } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
@@ -149,6 +150,8 @@ export default async function CombinationsByLength({
             </tbody>
           </table>
         </div>
+
+        <CombinationCheatSheet length={length} locale={locale} />
 
         <nav className="mt-10 flex flex-wrap gap-2" aria-label={t("otherLengths")}>
           {[2, 3, 4, 5, 6, 7, 8, 9].map((option) => (

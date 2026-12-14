@@ -31,7 +31,7 @@ export const articleSeo: Record<string, ArticleSeo> = {
       "What is Kakuro? A plain definition, the four rules, the terminology every guide uses, and the solving strategies that follow from them.",
   },
   "choosing-kakuro-puzzles": {
-    titleTag: "Best Kakuro Books: How to Choose by Difficulty",
+    titleTag: "Best Kakuro Books: Choose by Difficulty",
     metaDescription:
       "How to choose the best Kakuro book for your level: difficulty progression, full-grid solutions, cell size, page margins, and print versus digital.",
   },
@@ -46,37 +46,37 @@ export const articleSeo: Record<string, ArticleSeo> = {
       "Kakuro 3-cell combinations for every total from 6 to 24, with counts, forced digits, and the sums that decide a single cell.",
   },
   "four-cell-combinations": {
-    titleTag: "Kakuro 4-Cell Combinations: Every Sum 10–30",
+    titleTag: "Kakuro 4-Cell Combinations: Cheat Sheet",
     metaDescription:
-      "Kakuro 4-cell combinations for every total 10 to 30: which totals are forced, which resist listing, and the subtraction check that replaces memorising.",
+      "All 4-cell Kakuro totals with counts, a printable cheat sheet and CSV download, plus the solver to see the subtraction check on a real grid.",
   },
   "five-cell-combinations": {
-    titleTag: "Kakuro Five-Cell Combinations and How to Use Them",
+    titleTag: "Kakuro 5-Cell Combinations: Cheat Sheet",
     metaDescription:
-      "Kakuro five-cell combinations explained: why subtraction beats enumeration, how to test a single digit, and where long runs genuinely pay off.",
+      "Every 5-cell Kakuro total with counts, a printable cheat sheet and CSV download, plus the solver to test the subtraction technique.",
   },
   "unique-sums-in-kakuro": {
-    titleTag: "Unique Sums in Kakuro: Totals That Force Digits",
+    titleTag: "Unique Kakuro Sums That Force Digits",
     metaDescription:
       "Unique sums in Kakuro: which totals have exactly one combination, how to derive the extremes, and the complement trick that halves the memorising.",
   },
   "kakuro-hidden-single": {
-    titleTag: "Hidden Single in Kakuro: How to Spot One Fast",
+    titleTag: "Hidden Single in Kakuro: Spot It Fast",
     metaDescription:
       "The hidden single in Kakuro: what it is, how it differs from a naked single, and a fast run-based scan that breaks mid-solve stalls reliably.",
   },
   "kakuro-naked-single": {
-    titleTag: "Kakuro Naked Single: The First Technique to Learn",
+    titleTag: "Kakuro Naked Single: First Technique",
     metaDescription:
       "Kakuro naked singles explained with a worked crossing, where they cluster on the grid, and the two-second check that prevents bad placements.",
   },
   "unique-combination-technique": {
-    titleTag: "Kakuro Unique Combination: Totals That Force a Run",
+    titleTag: "Kakuro Unique Combinations That Force Runs",
     metaDescription:
       "The unique combination technique in Kakuro: why a single clue constrains a whole run, how to chain deductions, and the mistake that breaks grids.",
   },
   "kakuro-intersection-technique": {
-    titleTag: "Kakuro Intersection Logic: Crossing Candidates",
+    titleTag: "Kakuro Intersection Logic: Cross Candidates",
     metaDescription:
       "Kakuro intersection logic: intersect across and down candidate sets at a crossing, prioritise short runs, and eliminate several digits at once.",
   },
@@ -86,7 +86,7 @@ export const articleSeo: Record<string, ArticleSeo> = {
       "Contradiction chains in Kakuro: a disciplined way to test a candidate, propagate its consequences, and eliminate it without guessing blindly.",
   },
   "hardest-kakuro-puzzles": {
-    titleTag: "What Makes a Kakuro Puzzle Hard? Real Factors",
+    titleTag: "Kakuro Puzzle Difficulty: Real Factors",
     metaDescription:
       "Why some Kakuro grids are genuinely hard: low starting information, long runs, mid-range totals, and the technique depth a solve actually needs.",
   },
@@ -101,7 +101,7 @@ export const articleSeo: Record<string, ArticleSeo> = {
       "Kakuro and cross sums are the same puzzle under two names. Here is the naming history and the one convention worth checking when transcribing.",
   },
   "large-kakuro-grids": {
-    titleTag: "How to Solve Large Kakuro Grids Without Errors",
+    titleTag: "How to Solve Large Kakuro Grids",
     metaDescription:
       "How to solve large Kakuro grids: global sweeps, region discipline, notation that actually scales, and the validation step that saves an hour.",
   },
@@ -121,17 +121,17 @@ export const articleSeo: Record<string, ArticleSeo> = {
       "A four-week daily Kakuro practice plan: grid sizes week by week, what to review after each solve, and how to break through common plateaus.",
   },
   "printable-kakuro-puzzles": {
-    titleTag: "Printable Kakuro Puzzles: Sizing and Printing",
+    titleTag: "Printable Kakuro Puzzles: Sizing Guide",
     metaDescription:
       "Printable Kakuro puzzles done right: cell sizes that keep clue digits legible, margin space for pencil marks, and print settings that work.",
   },
   "kakuro-for-kids": {
-    titleTag: "Kakuro for Kids: Ages, Grid Sizes and First Steps",
+    titleTag: "Kakuro for Kids: Ages and First Steps",
     metaDescription:
       "Kakuro for kids: the right starting age, digit-restricted grids, a first-lesson script, and how to avoid the most common teaching mistake.",
   },
   "kakuro-in-the-classroom": {
-    titleTag: "Using Kakuro in the Classroom: Lesson Formats",
+    titleTag: "Kakuro in the Classroom: Lesson Plans",
     metaDescription:
       "Using Kakuro in the classroom: a ten-minute lesson plan, differentiation by grid size, and assessment through explanation rather than answers.",
   },
@@ -146,17 +146,17 @@ export const articleSeo: Record<string, ArticleSeo> = {
       "Kakuro apps versus a web solver: what native apps genuinely do well offline, what they miss on explanation, and how to test one before relying.",
   },
   "best-kakuro-solvers": {
-    titleTag: "What Makes a Good Kakuro Solver? 5 Checks",
+    titleTag: "Five Checks for a Good Kakuro Helper",
     metaDescription:
       "What makes a good Kakuro solver: clue validation, step-by-step explanation, combination analysis, input checks, and photo import with correction.",
   },
   "kakuro-difficulty-explained": {
-    titleTag: "Kakuro Difficulty Ratings: What Actually Matters",
+    titleTag: "Kakuro Difficulty: What Actually Matters",
     metaDescription:
       "How Kakuro difficulty is actually measured: technique depth, starting information, run length distribution, and why size is the weakest signal.",
   },
   "kakuro-solver-guide": {
-    titleTag: "How to Use the Kakuro Solver: Quick Tour",
+    titleTag: "Kakuro Solving Tool: Quick Tour",
     metaDescription:
       "How to use the Kakuro Solver: enter clues, validate the grid, solve, step through the reasoning, and read the combination analysis panel.",
   },

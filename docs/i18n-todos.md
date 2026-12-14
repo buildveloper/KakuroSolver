@@ -129,6 +129,42 @@ The Japanese history page had `スudoku` in its meta description and body; both
 were corrected to `数独`. Check other language files for the same mixed-script
 typo if the article pipeline is re-run.
 
+## 2026-12-14 Japanese SEO strings — native review
+
+These were changed by hand for the Japanese homepage and combination pages.
+Review the wording, but **do not change `かるくそるばー` to `カックロソルバー`**:
+the hiragana form is deliberate. It matches the query `かるくそるば` (position 2
+in the Dec 2–12 export), while `カックロソルバー` stays alongside it as the
+standard name.
+
+- `seo.solverTitle`: `かるくそるばー｜無料カックロソルバー・手順表示`
+- `seo.solverDescription`: `かるくそるばー（カックロソルバー）は無料。数字を入れるか写真を撮るだけで、解答と使った手順を1つずつ確認できます。組み合わせ表つき。`
+- `home.h1`: `かるくそるばー（カックロソルバー）— 解き方を表示`
+- `combinationsPage.lengthTitle`: `Kakuro {length}マス組み合わせ：印刷できる早見表`
+- `combinationsPage.lengthDescription`: `Kakuro {length}マスの全合計と数字の組み合わせを、印刷できる早見表とCSVで一覧。ソルバーへのリンク付き。`
+- `combinationsPage.cheatSheetHeading`: `カックロ {length}マス早見表`
+- `combinationsPage.cheatSheetNote`: `ソルバーと同じ計算で作った、すべての有効な数字の組み合わせです。印刷するかCSVで保存できます。`
+- `combinationsPage.printCheatSheet`: `早見表を印刷`
+- `combinationsPage.downloadCsv`: `CSVをダウンロード`
+- `four-cell-combinations` / `five-cell-combinations` `titleTag` and
+  `metaDescription` in `content/articles/i18n/ja.json` now promise the printable
+  table and CSV. Review the punctuation and the `10〜30` / `15〜35` ranges.
+
+## 2026-12-14 combination-page translation gaps
+
+- The four new `combinationsPage` keys (`cheatSheetHeading`, `cheatSheetNote`,
+  `printCheatSheet`, `downloadCsv`) exist in all 24 locales. Only `en` and `ja`
+  are written; the other 22 hold English placeholders. Translate before the
+  cheat sheet is treated as fully localised.
+- The English plus Japanese `lengthTitle` / `lengthDescription` promise the
+  printable chart. The other 22 locales still use the old copy and do not
+  promise it. Do not translate the new English promise without also checking
+  the 60/155-character limits.
+- The numeric tables in the translated four-/five-cell article bodies were
+  corrected everywhere they existed (`de es fr it ja ko nl pt zh-CN`). The
+  surrounding sentence about the peak count is corrected in Japanese only; the
+  other translations still describe the old peak and need a native pass.
+
 ## Support feature strings — TODO
 
 `messages/<locale>/common.json` now has a `support` namespace in all 24 locales:
