@@ -5,6 +5,10 @@ import { getAuthUserId } from "@convex-dev/auth/server";
 import { requireAuthId } from "./users";
 import { generatePuzzleDetailed } from "../src/lib/kakuro/generate";
 import { matchesSolution } from "../src/lib/kakuro/verify";
+import { inspectGrid } from "../src/lib/gamification/grid-insight";
+import { utcDayKeyFromMs } from "../src/lib/gamification/dates";
+import { applyWorldAward } from "./gamificationCore";
+import type { WorldAwardReceipt } from "../src/lib/gamification/types";
 
 /**
  * Unlimited free practice, in the spirit of the site: no daily cap, no plan.
@@ -158,13 +162,14 @@ export const submitPractice = mutation({
     const delta = Math.round(K_FACTOR * ((solved ? 1 : 0) - expected));
     const next = Math.max(100, rating + delta);
 
+    const now = Date.now();
     await ctx.db.insert("practiceAttempts", {
       ownerKey,
       puzzleId: args.puzzleId,
       solved,
       seconds: Math.max(0, Math.round(args.seconds)),
       ratingDelta: delta,
-      createdAt: Date.now(),
+      createdAt: now,
     });
 
     if (stats) {
@@ -195,7 +200,32 @@ export const submitPractice = mutation({
       });
     }
 
-    return { ok: true as const, rating: next, previous: rating, delta, level: levelFor(next) };
+    let world: WorldAwardReceipt | undefined;
+    if (solved) {
+      const insight = inspectGrid(puzzle.grid);
+      world = await applyWorldAward(ctx, {
+        ownerKey,
+        source: "practice",
+        sourceKey: String(args.puzzleId),
+        mode: "practice",
+        difficulty: puzzle.difficulty,
+        playableCells: insight.playableCells,
+        seconds: args.seconds,
+        hintsUsed: 0,
+        aiUsed: 0,
+        now,
+        todayKey: utcDayKeyFromMs(now),
+      });
+    }
+
+    return {
+      ok: true as const,
+      rating: next,
+      previous: rating,
+      delta,
+      level: levelFor(next),
+      ...(world ? { world } : {}),
+    };
   },
 });
 

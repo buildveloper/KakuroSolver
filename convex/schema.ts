@@ -132,6 +132,43 @@ export default defineSchema({
     .index("by_owner", ["ownerKey"])
     .index("by_owner_code", ["ownerKey", "code"]),
 
+  worldProfiles: defineTable({
+    ownerKey: v.string(),
+    totalPoints: v.number(),
+    scoredSolves: v.number(),
+    dailyStreakCurrent: v.number(),
+    dailyStreakBest: v.number(),
+    lastDailyDateKey: v.optional(v.string()),
+    updatedAt: v.number(),
+  }).index("by_owner", ["ownerKey"]),
+
+  worldAwards: defineTable({
+    ownerKey: v.string(),
+    sourceType: v.union(
+      v.literal("daily"),
+      v.literal("custom"),
+      v.literal("practice"),
+      v.literal("legacy"),
+    ),
+    sourceKey: v.string(),
+    difficulty: difficultyValidator,
+    points: v.number(),
+    breakdown: v.object({
+      base: v.number(),
+      size: v.number(),
+      subtotal: v.number(),
+      speed: v.number(),
+      noHint: v.number(),
+      daily: v.number(),
+      streak: v.number(),
+      total: v.number(),
+    }),
+    dailyStreakAfter: v.number(),
+    createdAt: v.number(),
+  })
+    .index("by_owner_source", ["ownerKey", "sourceType", "sourceKey"])
+    .index("by_owner_created", ["ownerKey", "createdAt"]),
+
   aiUsage: defineTable({
     ownerKey: v.string(),
     dayKey: v.string(),

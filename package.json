@@ -9,6 +9,7 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:convex": "vitest run --config vitest.convex.config.ts",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "i18n:build": "node --experimental-strip-types scripts/i18n/translate.ts",
@@ -39,12 +40,14 @@
     "zod": "^4.1.0"
   },
   "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
     "@playwright/test": "^1.56.0",
     "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@types/three": "^0.180.0",
+    "convex-test": "^0.0.76",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.9.0",
     "vitest": "^3.2.0"

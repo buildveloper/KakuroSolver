@@ -3,6 +3,9 @@ import { mutation, query } from "./_generated/server";
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { ensureAppUser, requireAuthId } from "./users";
 import { matchesSolution } from "../src/lib/kakuro/verify";
+import { inspectEncodedGrid } from "../src/lib/gamification/grid-insight";
+import { applyWorldAward } from "./gamificationCore";
+import type { WorldAwardReceipt } from "../src/lib/gamification/types";
 
 const difficulty = v.union(
   v.literal("easy"),
@@ -53,21 +56,21 @@ export const recordSolve = mutation({
     dateKey: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
-    if (args.seconds < 2) return { recorded: false, reason: "too-fast" };
+    if (args.seconds < 2) return { recorded: false as const, reason: "too-fast" };
 
     const authUserId = await requireAuthId(ctx);
     const user = await ensureAppUser(ctx, authUserId);
 
     let verified = true;
     if (args.mode === "daily") {
-      if (!args.dateKey) return { recorded: false, reason: "unverified" };
+      if (!args.dateKey) return { recorded: false as const, reason: "unverified" };
       const puzzle = await ctx.db
         .query("dailyPuzzles")
         .withIndex("by_date", (q) => q.eq("dateKey", args.dateKey!))
         .unique();
-      if (!puzzle) return { recorded: false, reason: "unverified" };
+      if (!puzzle) return { recorded: false as const, reason: "unverified" };
       verified = matchesSolution(puzzle.solution, args.values ?? []);
-      if (!verified) return { recorded: false, reason: "mismatch" };
+      if (!verified) return { recorded: false as const, reason: "mismatch" };
     }
 
     const now = Date.now();
@@ -110,7 +113,7 @@ export const recordSolve = mutation({
       });
       stats = await ctx.db.get("userStats", id);
     }
-    if (!stats) return { recorded: false, reason: "stats-missing" };
+    if (!stats) return { recorded: false as const, reason: "stats-missing" };
 
     const streakContinues = stats.lastSolvedDate === today;
     const yesterday = new Date();
@@ -214,7 +217,49 @@ export const recordSolve = mutation({
       }
     }
 
-    return { recorded: true, unlocked };
+    let world: WorldAwardReceipt | undefined;
+    if (args.mode !== "practice") {
+      const insight = inspectEncodedGrid(args.grid);
+      if (!insight) {
+        world = {
+          awarded: false,
+          reason: "unreadable-grid",
+          newBuildingIds: [],
+          newAchievementCodes: [],
+        };
+      } else if (args.mode === "daily" && args.dateKey) {
+        world = await applyWorldAward(ctx, {
+          ownerKey: authUserId,
+          source: "daily",
+          sourceKey: args.dateKey,
+          mode: "daily",
+          difficulty: args.difficulty,
+          playableCells: insight.playableCells,
+          seconds: args.seconds,
+          hintsUsed: args.hintsUsed,
+          aiUsed: args.aiUsed,
+          dateKey: args.dateKey,
+          now,
+          todayKey: today,
+        });
+      } else if (args.mode === "custom") {
+        world = await applyWorldAward(ctx, {
+          ownerKey: authUserId,
+          source: "custom",
+          sourceKey: insight.signature,
+          mode: "custom",
+          difficulty: args.difficulty,
+          playableCells: insight.playableCells,
+          seconds: args.seconds,
+          hintsUsed: args.hintsUsed,
+          aiUsed: args.aiUsed,
+          now,
+          todayKey: today,
+        });
+      }
+    }
+
+    return { recorded: true as const, unlocked, ...(world ? { world } : {}) };
   },
 });
 
