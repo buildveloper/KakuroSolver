@@ -8,6 +8,7 @@ const STATIC_PATHS = [
   { path: "", priority: 1, changeFrequency: "daily" as const },
   { path: "/daily-kakuro", priority: 0.9, changeFrequency: "daily" as const },
   { path: "/practice", priority: 0.9, changeFrequency: "daily" as const },
+  { path: "/world", priority: 0.85, changeFrequency: "weekly" as const },
   { path: "/tools", priority: 0.8, changeFrequency: "weekly" as const },
   { path: "/kakuro-combinations", priority: 0.95, changeFrequency: "weekly" as const },
   { path: "/how-to-solve-kakuro", priority: 0.95, changeFrequency: "weekly" as const },

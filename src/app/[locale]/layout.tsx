@@ -14,6 +14,7 @@ import { ConvexClientProvider } from "@/components/providers/ConvexClientProvide
 import { PageViewTracker } from "@/components/analytics/PageViewTracker";
 import { SupportProvider } from "@/components/support/SupportProvider";
 import { SupportSideTab } from "@/components/support/SupportSideTab";
+import { RealmFeedbackProvider } from "@/components/world/RealmFeedbackProvider";
 import { siteUrl, absoluteUrl, alternatesFor } from "@/lib/seo";
 import "../globals.css";
 
@@ -123,6 +124,7 @@ export default async function LocaleLayout({
         </a>
         <NextIntlClientProvider>
           <ConvexClientProvider>
+            <RealmFeedbackProvider>
             <SupportProvider locale={locale}>
               <JsonLd data={[websiteSchema, organizationSchema]} />
               <PageViewTracker locale={locale} />
@@ -136,6 +138,7 @@ export default async function LocaleLayout({
               <SupportSideTab />
               <ConsentBanner />
             </SupportProvider>
+            </RealmFeedbackProvider>
           </ConvexClientProvider>
         </NextIntlClientProvider>
       </body>

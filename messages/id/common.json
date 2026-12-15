@@ -31,7 +31,8 @@
     "mobileLabel": "Seluler",
     "localeHint": "Halaman ini dalam bahasa Inggris.",
     "localeHintAction": "Baca dalam {language}",
-    "localeHintDismiss": "Tetap bahasa Inggris"
+    "localeHintDismiss": "Tetap bahasa Inggris",
+    "world": "Dunia"
   },
   "home": {
     "h1": "Pemecah Kakuro yang memperlihatkan cara kerjanya",
@@ -534,7 +535,9 @@
     "faq1Q": "Apakah ada yang di balik paywall?",
     "faq1A": "Tidak. Tidak ada paket berbayar dan tidak ada yang perlu dibuka. Situs ini didukung iklan dan dukungan sukarela.",
     "faq2Q": "Apakah alat ini perlu akun?",
-    "faq2A": "Tidak. Akun hanya menambahkan teka-teki tersimpan, statistik, rentetan, dan rating latihan."
+    "faq2A": "Tidak. Akun hanya menambahkan teka-teki tersimpan, statistik, rentetan, dan rating latihan.",
+    "card_world_title": "Dunia Kakuro",
+    "card_world_body": "Ubah teka-teki yang selesai menjadi pulau 3D. Dapatkan poin, lencana, dan rangkaian harian."
   },
   "sponsor": {
     "title": "Dukung Kakuro Solver",
@@ -634,5 +637,158 @@
     "notNow": "Nanti saja",
     "dismiss": "Tutup pesan dukungan",
     "footer": "Dukung alat ini"
+  },
+  "world": {
+    "seoTitle": "Dunia Kakuro: solusimu menyalakan pulau",
+    "seoDescription": "Selesaikan teka-teki Kakuro untuk memberi energi pada pulau 3D. Dapatkan poin, level, lencana, dan rangkaian harian saat setiap bangunan menyala.",
+    "eyebrow": "Dunia Kakuro 3D",
+    "h1": "Ubah setiap teka-teki yang selesai menjadi pulau",
+    "subtitle": "Selesaikan Kakuro untuk memberi energi pada kota low-poly. Tingkat kesulitan, kecepatan, dan kebiasaan harian menentukan seberapa cepat pulau Anda menyala.",
+    "showcaseBadge": "Pulau contoh",
+    "showcaseNote": "Ini adalah pulau contoh. Masuk dan selesaikan teka-teki untuk mulai membangun pulau Anda sendiri.",
+    "yourIsland": "Pulau Anda",
+    "loading": "Memuat pulau Anda…",
+    "points": "Poin",
+    "level": "Level {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "Rangkaian harian",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "Lihat dunia 3D",
+    "startSolving": "Mulai menyelesaikan",
+    "dailyChallenge": "Tantangan harian",
+    "signInCta": "Masuk untuk membangun pulau Anda",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "Bangunan",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "Lencana",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "Cara pulau bekerja",
+    "howBody": "Setiap teka-teki berbeda yang Anda selesaikan menambah poin untuk kerajaan Anda. Poin membuka level dan menyalakan bangunan, dari lampu jalan pertama hingga Benteng Aurora. Penyelesaian pertama setiap tantangan harian memberi bonus dan menjaga rangkaian harian Anda.",
+    "districtsTitle": "Lima distrik untuk dinyalakan",
+    "districtsBody": "Kota tumbuh dari pelabuhan hingga puncak. Pilih bangunan di pulau atau daftar untuk melihat apa yang diperlukan untuk menyalakannya.",
+    "badgesWorldTitle": "Lencana di pulau",
+    "badgesWorldBody": "Setiap lencana menyalakan kristal di Teras Lencana. Menyalakan seluruh pulau juga menyalakan suar Benteng Aurora. Poin pulau adalah kemajuan pribadi dan tidak pernah mengubah papan peringkat.",
+    "faqTitle": "Pertanyaan umum",
+    "faq1Q": "Apakah saya perlu akun untuk membangun pulau?",
+    "faq1A": "Anda dapat menyelesaikan tanpa akun. Masuk untuk menyimpan pulau, poin, rangkaian harian, dan lencana di profil serta semua perangkat Anda.",
+    "faq2Q": "Bagaimana cara mendapatkan poin?",
+    "faq2A": "Setiap teka-teki berbeda yang selesai memberi poin berdasarkan tingkat kesulitan dan ukuran, dengan bonus untuk kecepatan dan penyelesaian tanpa petunjuk. Tantangan harian menambah bonus dan hadiah rangkaian.",
+    "faq3Q": "Apakah teka-teki berulang dihitung lagi?",
+    "faq3A": "Tidak. Setiap teka-teki harian, latihan, dan kisi khusus hanya memberi poin pulau satu kali. Menampilkan solusi tidak pernah dihitung.",
+    "faq4Q": "Apakah poin dunia mengubah papan peringkat?",
+    "faq4A": "Tidak. Papan peringkat dan peringkat latihan tetap terpisah. Poin pulau adalah kemajuan pribadi Anda.",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "Wilayah dinyalakan",
+      "subtitle": "Solusi Anda menambahkan {points} poin ke pulau.",
+      "levelUp": "Level {level} tercapai",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "Kembali ke teka-teki",
+      "exploreWorld": "Jelajahi dunia",
+      "close": "Tutup perayaan",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "Kerajaan Anda",
+      "subtitle": "Poin dari penyelesaian nyata menyalakan pulau Anda.",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

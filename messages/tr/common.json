@@ -31,7 +31,8 @@
     "mobileLabel": "Mobil",
     "localeHint": "Bu sayfa İngilizce.",
     "localeHintAction": "{language} olarak oku",
-    "localeHintDismiss": "İngilizce kalsın"
+    "localeHintDismiss": "İngilizce kalsın",
+    "world": "Dünya"
   },
   "home": {
     "h1": "Adımlarını gösteren Kakuro çözücü",
@@ -534,7 +535,9 @@
     "faq1Q": "Bunlardan herhangi biri ödeme duvarının arkasında mı?",
     "faq1A": "Hayır. Ücretli plan yok ve açılacak bir şey de yok. Site reklamlar ve isteğe bağlı desteklerle ayakta kalır.",
     "faq2Q": "Bu araçlar hesap gerektiriyor mu?",
-    "faq2A": "Hayır. Hesap yalnızca kaydedilen bulmacaları, istatistikleri, serileri ve pratik puanını ekler."
+    "faq2A": "Hayır. Hesap yalnızca kaydedilen bulmacaları, istatistikleri, serileri ve pratik puanını ekler.",
+    "card_world_title": "Kakuro Dünyası",
+    "card_world_body": "Çözdüğün bulmacaları 3D adaya dönüştür. Puan, rozet ve günlük seri kazan."
   },
   "sponsor": {
     "title": "Kakuro Solver'a destek olun",
@@ -634,5 +637,158 @@
     "notNow": "Şimdi değil",
     "dismiss": "Destek mesajını kapat",
     "footer": "Bu aracı destekle"
+  },
+  "world": {
+    "seoTitle": "Kakuro Dünyası: çözümlerin bir adayı aydınlatır",
+    "seoDescription": "Kakuro bulmacalarını çözerek 3D adaya enerji ver. Her binayı aydınlattıkça puan, seviye, rozet ve günlük seri kazan.",
+    "eyebrow": "3D Kakuro dünyası",
+    "h1": "Çözdüğün her bulmacayı bir adaya dönüştür",
+    "subtitle": "Kakuro çözerek düşük poligonlu bir kasabaya enerji ver. Zorluk, hız ve günlük alışkanlık adanın ne kadar hızlı aydınlanacağını belirler.",
+    "showcaseBadge": "Örnek ada",
+    "showcaseNote": "Bu örnek bir adadır. Giriş yap ve bir bulmaca çözerek kendi adanı kurmaya başla.",
+    "yourIsland": "Senin adan",
+    "loading": "Adan yükleniyor…",
+    "points": "Puan",
+    "level": "Seviye {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "Günlük seri",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "3D dünyayı gör",
+    "startSolving": "Çözmeye başla",
+    "dailyChallenge": "Günlük meydan okuma",
+    "signInCta": "Giriş yap ve kendi adanı kur",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "Binalar",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "Rozetler",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "Ada nasıl çalışır",
+    "howBody": "Çözdüğün her farklı bulmaca krallığına puan ekler. Puanlar seviyeleri açar ve ilk sokak lambalarından Aurora Kalesi'ne kadar binaları aydınlatır. Her günlük meydan okumanın ilk çözümü bonus verir ve günlük serini sürdürür.",
+    "districtsTitle": "Aydınlatılacak beş bölge",
+    "districtsBody": "Kasaba limandan zirveye doğru büyür. Aydınlatmak için ne gerektiğini görmek üzere adada veya listede bir bina seç.",
+    "badgesWorldTitle": "Adadaki rozetler",
+    "badgesWorldBody": "Her rozet Rozet Terası'ndaki bir kristali yakar. Tüm adayı aydınlatmak Aurora Kalesi'nin fenerini de yakar. Ada puanları kişisel ilerlemendir ve sıralamaları asla değiştirmez.",
+    "faqTitle": "Sık sorulan sorular",
+    "faq1Q": "Ada kurmak için hesap gerekli mi?",
+    "faq1A": "Hesapsız da çözebilirsin. Adanı, puanlarını, günlük serini ve rozetlerini profilinde ve tüm cihazlarında kaydetmek için giriş yap.",
+    "faq2Q": "Nasıl puan kazanırım?",
+    "faq2A": "Çözdüğün her farklı bulmaca zorluk ve boyuta göre puan verir; hız ve ipucu kullanmadan çözme bonusu eklenir. Günlük meydan okuma ayrıca bonus ve seri ödülü verir.",
+    "faq3Q": "Aynı bulmacalar tekrar puan verir mi?",
+    "faq3A": "Hayır. Her günlük, alıştırma ve özel ızgara ada puanını yalnızca bir kez verir. Çözümü göstermek hiç sayılmaz.",
+    "faq4Q": "Dünya puanları sıralamaları değiştirir mi?",
+    "faq4A": "Hayır. Sıralamalar ve alıştırma dereceleri ayrı kalır. Ada puanları kişisel ilerlemendir.",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "Bölge aydınlatıldı",
+      "subtitle": "Çözümün adaya {points} puan ekledi.",
+      "levelUp": "Seviye {level} açıldı",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "Bulmacaya dön",
+      "exploreWorld": "Dünyayı keşfet",
+      "close": "Kutlamayı kapat",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "Krallığın",
+      "subtitle": "Gerçek çözümlerden kazanılan puanlar adanı aydınlatır.",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

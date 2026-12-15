@@ -13,6 +13,7 @@ const COLUMNS = [
       { href: "/", labelKey: "solver" },
       { href: "/daily-kakuro", labelKey: "daily" },
       { href: "/practice", labelKey: "practice" },
+      { href: "/world", labelKey: "world" },
       { href: "/leaderboards", labelKey: "leaderboards" },
     ],
   },

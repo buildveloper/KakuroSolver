@@ -31,7 +31,8 @@
     "mobileLabel": "Mobil",
     "localeHint": "Diese Seite ist auf Englisch.",
     "localeHintAction": "Auf {language} lesen",
-    "localeHintDismiss": "Englisch beibehalten"
+    "localeHintDismiss": "Englisch beibehalten",
+    "world": "Welt"
   },
   "home": {
     "h1": "Kakuro-Löser, der den Lösungsweg zeigt",
@@ -534,7 +535,9 @@
     "faq1Q": "Steckt irgendetwas davon hinter einer Bezahlschranke?",
     "faq1A": "Nein. Es gibt keine Bezahlstufe und nichts freizuschalten. Die Seite wird durch Werbung und freiwillige Unterstützung getragen.",
     "faq2Q": "Brauchen diese Werkzeuge ein Konto?",
-    "faq2A": "Nein. Ein Konto fügt nur gespeicherte Rätsel, Statistiken, Serien und eine Übungswertung hinzu."
+    "faq2A": "Nein. Ein Konto fügt nur gespeicherte Rätsel, Statistiken, Serien und eine Übungswertung hinzu.",
+    "card_world_title": "Kakuro-Welt",
+    "card_world_body": "Verwandle gelöste Rätsel in eine 3D-Insel. Sammle Punkte, Abzeichen und eine tägliche Serie."
   },
   "sponsor": {
     "title": "Kakuro Solver unterstützen",
@@ -634,5 +637,158 @@
     "notNow": "Nicht jetzt",
     "dismiss": "Unterstützungshinweis schließen",
     "footer": "Dieses Tool unterstützen"
+  },
+  "world": {
+    "seoTitle": "Kakuro-Welt: Lösungen erwecken eine Insel",
+    "seoDescription": "Löse Kakuro-Rätsel und versorge eine 3D-Insel mit Energie. Sammle Punkte, Level, Abzeichen und eine tägliche Serie, indem jedes Rätsel ein Gebäude erleuchtet.",
+    "eyebrow": "3D-Kakuro-Welt",
+    "h1": "Mache aus jedem gelösten Rätsel eine Insel",
+    "subtitle": "Löse Kakuro-Rätsel und versorge eine Low-Poly-Stadt mit Energie. Schwierigkeit, Tempo und tägliche Gewohnheit bestimmen, wie schnell deine Insel aufleuchtet.",
+    "showcaseBadge": "Beispielinsel",
+    "showcaseNote": "Dies ist eine Beispielinsel. Melde dich an und löse ein Rätsel, um deine eigene Insel zu bauen.",
+    "yourIsland": "Deine Insel",
+    "loading": "Deine Insel wird geladen…",
+    "points": "Punkte",
+    "level": "Level {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "Tägliche Serie",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "3D-Welt ansehen",
+    "startSolving": "Jetzt lösen",
+    "dailyChallenge": "Tagesrätsel",
+    "signInCta": "Anmelden und eigene Insel bauen",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "Gebäude",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "Abzeichen",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "So funktioniert die Insel",
+    "howBody": "Jedes unterschiedliche gelöste Rätsel bringt Punkte für dein Reich. Punkte schalten Level frei und lassen Gebäude aufleuchten, von den ersten Laternen bis zur Aurora-Zitadelle. Deine erste Lösung jedes Tagesrätsels bringt einen Bonus und hält deine tägliche Serie am Leben.",
+    "districtsTitle": "Fünf Stadtteile zum Aktivieren",
+    "districtsBody": "Die Stadt wächst vom Hafen bis zum Gipfel. Wähle ein Gebäude auf der Insel oder in der Liste, um zu sehen, was es zum Aktivieren braucht.",
+    "badgesWorldTitle": "Abzeichen auf der Insel",
+    "badgesWorldBody": "Jedes Abzeichen erleuchtet einen Kristall auf der Abzeichen-Terrasse. Ist die ganze Insel aktiv, leuchtet auch das Signal der Aurora-Zitadelle. Inselpunkte sind persönlicher Fortschritt und ändern nie die Bestenlisten.",
+    "faqTitle": "Häufige Fragen",
+    "faq1Q": "Brauche ich ein Konto, um eine Insel zu bauen?",
+    "faq1A": "Du kannst ohne Konto lösen. Melde dich an, um Insel, Punkte, tägliche Serie und Abzeichen in deinem Profil und auf allen Geräten zu speichern.",
+    "faq2Q": "Wie verdiene ich Punkte?",
+    "faq2A": "Jedes unterschiedliche gelöste Rätsel bringt Punkte je nach Schwierigkeit und Größe, mit Boni für Tempo und Lösen ohne Hinweise. Das Tagesrätsel bringt einen Bonus und eine Serienbelohnung.",
+    "faq3Q": "Zählen wiederholte Rätsel erneut?",
+    "faq3A": "Nein. Jedes Tages-, Übungs- und eigene Rätsel bringt einmal Inselpunkte. Eine aufgedeckte Lösung zählt nie.",
+    "faq4Q": "Ändern Weltpunkte die Bestenlisten?",
+    "faq4A": "Nein. Bestenlisten und Übungswertungen bleiben getrennt. Inselpunkte sind dein persönlicher Fortschritt.",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "Gebiet aktiviert",
+      "subtitle": "Deine Lösung brachte {points} Punkte auf die Insel.",
+      "levelUp": "Level {level} erreicht",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "Zurück zum Rätsel",
+      "exploreWorld": "Welt erkunden",
+      "close": "Feier schließen",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "Dein Reich",
+      "subtitle": "Punkte aus echten Lösungen erleuchten deine Insel.",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

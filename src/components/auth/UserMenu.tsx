@@ -109,6 +109,14 @@ export function UserMenu() {
           >
             {t("stats")}
           </Link>
+          <Link
+            href="/world"
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className="block px-3 py-2 text-sm text-ink-muted hover:bg-accent-soft hover:text-ink"
+          >
+            {t("world")}
+          </Link>
           {me.role === "admin" && (
             <Link
               href="/admin"

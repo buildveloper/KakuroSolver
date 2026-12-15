@@ -2,10 +2,19 @@
 
 import { useTranslations } from "next-intl";
 import { Solver } from "@/components/solver/Solver";
+import { useRealmFeedback } from "@/components/world/RealmFeedbackProvider";
 import { defaultGrid } from "@/lib/kakuro/defaultGrid";
 
 export function SolverHome() {
-  return <Solver initialGrid={defaultGrid} />;
+  const { showConquest } = useRealmFeedback();
+  return (
+    <Solver
+      initialGrid={defaultGrid}
+      onSolveRecorded={(result) => {
+        if (result) showConquest(result);
+      }}
+    />
+  );
 }
 
 export function FeatureGrid() {

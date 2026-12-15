@@ -31,7 +31,8 @@
     "mobileLabel": "モバイル",
     "localeHint": "このページは英語です。",
     "localeHintAction": "{language}で読む",
-    "localeHintDismiss": "英語のままにする"
+    "localeHintDismiss": "英語のままにする",
+    "world": "ワールド"
   },
   "home": {
     "h1": "かるくそるばー（カックロソルバー）— 解き方を表示",
@@ -534,7 +535,9 @@
     "faq1Q": "ペイウォールの向こう側にあるものはありますか？",
     "faq1A": "ありません。有料プランはなく、解除するものもありません。運営は広告と任意の支援で成り立っています。",
     "faq2Q": "これらのツールにアカウントは必要ですか？",
-    "faq2A": "いいえ。アカウントで追加されるのは、問題の保存、統計、連続記録、練習レーティングだけです。"
+    "faq2A": "いいえ。アカウントで追加されるのは、問題の保存、統計、連続記録、練習レーティングだけです。",
+    "card_world_title": "カクーロワールド",
+    "card_world_body": "解いたパズルを3Dの島に変えましょう。ポイント、バッジ、毎日の連続記録を獲得できます。"
   },
   "sponsor": {
     "title": "カックロソルバーを支援する",
@@ -634,5 +637,158 @@
     "notNow": "今はしない",
     "dismiss": "支援メッセージを閉じる",
     "footer": "このツールを支援"
+  },
+  "world": {
+    "seoTitle": "カクーロワールド：解答で島を照らす",
+    "seoDescription": "カクーロを解いて3Dの島にエネルギーを届けましょう。難易度やスピード、毎日の習慣に応じてポイント、レベル、バッジ、連続記録を獲得し、建物を照らします。",
+    "eyebrow": "3D カクーロワールド",
+    "h1": "解くたびに、パズルが島になる",
+    "subtitle": "カクーロを解いてローポリの街にエネルギーを届けましょう。難易度、スピード、毎日の積み重ねが、島の灯りの速さを決めます。",
+    "showcaseBadge": "見本の島",
+    "showcaseNote": "これは見本の島です。ログインしてパズルを解くと、自分の島を作り始められます。",
+    "yourIsland": "あなたの島",
+    "loading": "島を読み込み中…",
+    "points": "ポイント",
+    "level": "レベル {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "連続日数",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "3Dワールドを見る",
+    "startSolving": "解き始める",
+    "dailyChallenge": "デイリーチャレンジ",
+    "signInCta": "ログインして島を作る",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "建物",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "バッジ",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "島の仕組み",
+    "howBody": "異なるパズルを1問解くたびに、王国にポイントが加算されます。ポイントでレベルが上がり、最初の街灯からオーロラ城塞まで建物が灯ります。デイリーチャレンジの初回解答にはボーナスが付き、連続記録が続きます。",
+    "districtsTitle": "5つの地区を照らす",
+    "districtsBody": "街は港から山頂へと広がります。島やリストで建物を選ぶと、灯すために必要なポイントを確認できます。",
+    "badgesWorldTitle": "島のバッジ",
+    "badgesWorldBody": "バッジを獲得すると、バッジテラスの水晶が灯ります。島全体を照らすとオーロラ城塞のビーコンも点灯します。島のポイントは個人の進捗で、ランキングには影響しません。",
+    "faqTitle": "よくある質問",
+    "faq1Q": "島を作るにはアカウントが必要ですか？",
+    "faq1A": "アカウントなしでも解けます。ログインすると、島・ポイント・連続記録・バッジをプロフィールに保存し、複数の端末で引き継げます。",
+    "faq2Q": "ポイントはどうやって貯まりますか？",
+    "faq2A": "異なるパズルを解くたびに、難易度とサイズに応じてポイントが入り、スピードとヒントなし解答にボーナスが付きます。デイリーチャレンジには追加ボーナスと連続記録報酬があります。",
+    "faq3Q": "同じパズルを解き直してもポイントは入りますか？",
+    "faq3A": "いいえ。デイリー、練習、カスタムの各パズルは1回だけ島のポイントになります。解答を表示した場合はカウントされません。",
+    "faq4Q": "ワールドのポイントはランキングに影響しますか？",
+    "faq4A": "いいえ。ランキングと練習レーティングは別々です。島のポイントは個人の進捗です。",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "領地に灯りがともりました",
+      "subtitle": "解答で島に {points} ポイントが加わりました。",
+      "levelUp": "レベル {level} に到達",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "パズルに戻る",
+      "exploreWorld": "ワールドを探索",
+      "close": "お祝いを閉じる",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "あなたの王国",
+      "subtitle": "実際に解いたパズルのポイントが島を照らします。",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

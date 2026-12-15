@@ -31,7 +31,8 @@
     "mobileLabel": "Mobil",
     "localeHint": "Denne siden er på engelsk.",
     "localeHintAction": "Les den på {language}",
-    "localeHintDismiss": "Behold engelsk"
+    "localeHintDismiss": "Behold engelsk",
+    "world": "Verden"
   },
   "home": {
     "h1": "Kakuro-løser som viser fremgangsmåten",
@@ -534,7 +535,9 @@
     "faq1Q": "Ligger noe av dette bak en betalingsmur?",
     "faq1A": "Nei. Det finnes ingen betalt plan og ingenting å låse opp. Siden bæres av annonser og frivillig støtte.",
     "faq2Q": "Trenger disse verktøyene en konto?",
-    "faq2A": "Nei. En konto legger bare til lagrede oppgaver, statistikk, rekker og en øvingsrating."
+    "faq2A": "Nei. En konto legger bare til lagrede oppgaver, statistikk, rekker og en øvingsrating.",
+    "card_world_title": "Kakuro-verdenen",
+    "card_world_body": "Gjør løste puslespill om til en 3D-øy. Tjen poeng, merker og en daglig rekke."
   },
   "sponsor": {
     "title": "Støtt Kakuro Solver",
@@ -634,5 +637,158 @@
     "notNow": "Ikke nå",
     "dismiss": "Lukk støttemeldingen",
     "footer": "Støtt dette verktøyet"
+  },
+  "world": {
+    "seoTitle": "Kakuro-verdenen: løsningene tenner en øy",
+    "seoDescription": "Løs Kakuro-puslespill og gi en 3D-øy energi. Tjen poeng, nivåer, merker og en daglig rekke når hvert puslespill tenner en ny bygning.",
+    "eyebrow": "3D Kakuro-verden",
+    "h1": "Gjør hvert løste puslespill om til en øy",
+    "subtitle": "Løs Kakuro og gi en low-poly-by energi. Vanskelighetsgrad, tempo og daglig vane avgjør hvor raskt øya lyser opp.",
+    "showcaseBadge": "Eksempeløy",
+    "showcaseNote": "Dette er en eksempeløy. Logg inn og løs et puslespill for å begynne å bygge din egen.",
+    "yourIsland": "Din øy",
+    "loading": "Laster inn øya di…",
+    "points": "Poeng",
+    "level": "Nivå {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "Daglig rekke",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "Se 3D-verdenen",
+    "startSolving": "Begynn å løse",
+    "dailyChallenge": "Daglig utfordring",
+    "signInCta": "Logg inn og bygg din egen",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "Bygninger",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "Merker",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "Slik fungerer øya",
+    "howBody": "Hvert unike puslespill du løser, gir poeng til riket ditt. Poeng låser opp nivåer og tenner bygninger, fra de første gatelysene til Aurora-citadellet. Din første løsning av hver daglige utfordring gir en bonus og holder den daglige rekken i live.",
+    "districtsTitle": "Fem distrikter å tenne",
+    "districtsBody": "Byen vokser fra havnen til toppen. Velg en bygning på øya eller i listen for å se hva som trengs for å tenne den.",
+    "badgesWorldTitle": "Merker på øya",
+    "badgesWorldBody": "Hvert merke tenner en krystall på Merketerrassen. Når hele øya lyser, tennes også fyret på Aurora-citadellet. Øypoeng er personlig fremgang og endrer aldri ledertavlene.",
+    "faqTitle": "Vanlige spørsmål",
+    "faq1Q": "Trenger jeg en konto for å bygge en øy?",
+    "faq1A": "Du kan løse uten konto. Logg inn for å lagre øya, poengene, den daglige rekken og merkene på profilen og på alle enheter.",
+    "faq2Q": "Hvordan tjener jeg poeng?",
+    "faq2A": "Hvert unike løste puslespill gir poeng etter vanskelighetsgrad og størrelse, med bonus for tempo og for å løse uten hint. Den daglige utfordringen gir ekstra bonus og en rekkebelønning.",
+    "faq3Q": "Teller gjentatte puslespill igjen?",
+    "faq3A": "Nei. Hvert daglige, trenings- og egne rutenett gir øypoeng én gang. Å vise løsningen teller aldri.",
+    "faq4Q": "Endrer verdenspoeng ledertavlene?",
+    "faq4A": "Nei. Ledertavler og treningsvurderinger holdes atskilt. Øypoeng er din personlige fremgang.",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "Området er tent",
+      "subtitle": "Løsningen din ga øya {points} poeng.",
+      "levelUp": "Nivå {level} nådd",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "Tilbake til puslespillet",
+      "exploreWorld": "Utforsk verdenen",
+      "close": "Lukk feiringen",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "Riket ditt",
+      "subtitle": "Poeng fra ekte løsninger tenner øya di.",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

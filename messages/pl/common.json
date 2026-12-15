@@ -31,7 +31,8 @@
     "mobileLabel": "Mobilne",
     "localeHint": "Ta strona jest po angielsku.",
     "localeHintAction": "Przeczytaj w języku: {language}",
-    "localeHintDismiss": "Zostań przy angielskim"
+    "localeHintDismiss": "Zostań przy angielskim",
+    "world": "Świat"
   },
   "home": {
     "h1": "Rozwiązywacz Kakuro, który pokazuje tok rozumowania",
@@ -534,7 +535,9 @@
     "faq1Q": "Czy coś tu jest za paywallem?",
     "faq1A": "Nie. Nie ma płatnego planu ani niczego do odblokowania. Strona utrzymuje się z reklam i dobrowolnego wsparcia.",
     "faq2Q": "Czy te narzędzia wymagają konta?",
-    "faq2A": "Nie. Konto dodaje tylko zapisane łamigłówki, statystyki, serie i ocenę treningową."
+    "faq2A": "Nie. Konto dodaje tylko zapisane łamigłówki, statystyki, serie i ocenę treningową.",
+    "card_world_title": "Świat Kakuro",
+    "card_world_body": "Zamieniaj rozwiązane łamigłówki w wyspę 3D. Zdobywaj punkty, odznaki i codzienną serię."
   },
   "sponsor": {
     "title": "Wesprzyj Kakuro Solver",
@@ -634,5 +637,158 @@
     "notNow": "Nie teraz",
     "dismiss": "Zamknij komunikat o wsparciu",
     "footer": "Wesprzyj to narzędzie"
+  },
+  "world": {
+    "seoTitle": "Świat Kakuro: rozwiązania rozświetlają wyspę",
+    "seoDescription": "Rozwiązuj łamigłówki Kakuro i zasilaj wyspę 3D. Zdobywaj punkty, poziomy, odznaki i codzienną serię, zapalając kolejne budynki.",
+    "eyebrow": "Świat Kakuro 3D",
+    "h1": "Zamień każdą rozwiązaną łamigłówkę w wyspę",
+    "subtitle": "Rozwiązuj Kakuro i zasilaj miasteczko low-poly. Trudność, szybkość i codzienny nawyk decydują, jak szybko rozświetli się twoja wyspa.",
+    "showcaseBadge": "Przykładowa wyspa",
+    "showcaseNote": "To przykładowa wyspa. Zaloguj się i rozwiąż łamigłówkę, aby zacząć budować własną.",
+    "yourIsland": "Twoja wyspa",
+    "loading": "Ładowanie twojej wyspy…",
+    "points": "Punkty",
+    "level": "Poziom {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "Codzienna seria",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "Zobacz świat 3D",
+    "startSolving": "Zacznij rozwiązywać",
+    "dailyChallenge": "Codzienne wyzwanie",
+    "signInCta": "Zaloguj się i zbuduj swoją",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "Budynki",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "Odznaki",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "Jak działa wyspa",
+    "howBody": "Każda inna rozwiązana łamigłówka dodaje punkty do twojego królestwa. Punkty odblokowują poziomy i zapalają budynki, od pierwszych latarni po Cytadelę Aurory. Pierwsze rozwiązanie każdego codziennego wyzwania daje bonus i podtrzymuje codzienną serię.",
+    "districtsTitle": "Pięć dzielnic do zasilenia",
+    "districtsBody": "Miasto rośnie od portu aż po szczyt. Wybierz budynek na wyspie lub na liście, aby zobaczyć, ile potrzeba, by go zapalić.",
+    "badgesWorldTitle": "Odznaki na wyspie",
+    "badgesWorldBody": "Każda odznaka zapala kryształ na Tarasie Odznak. Zasilenie całej wyspy zapala też latarnię na Cytadeli Aurory. Punkty wyspy to osobisty postęp i nigdy nie zmieniają rankingów.",
+    "faqTitle": "Częste pytania",
+    "faq1Q": "Czy potrzebuję konta, aby zbudować wyspę?",
+    "faq1A": "Możesz rozwiązywać bez konta. Zaloguj się, aby zapisać wyspę, punkty, codzienną serię i odznaki na profilu oraz na wszystkich urządzeniach.",
+    "faq2Q": "Jak zdobywać punkty?",
+    "faq2A": "Każda inna rozwiązana łamigłówka daje punkty zależne od trudności i rozmiaru, z bonusami za szybkość i rozwiązanie bez podpowiedzi. Codzienne wyzwanie dodaje bonus i nagrodę za serię.",
+    "faq3Q": "Czy powtarzane łamigłówki liczą się ponownie?",
+    "faq3A": "Nie. Każda łamigłówka dzienna, treningowa i własna daje punkty wyspy tylko raz. Pokazanie rozwiązania nigdy się nie liczy.",
+    "faq4Q": "Czy punkty świata zmieniają rankingi?",
+    "faq4A": "Nie. Rankingi i oceny treningowe pozostają osobne. Punkty wyspy to twój osobisty postęp.",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "Terytorium zasilone",
+      "subtitle": "Twoje rozwiązanie dodało wyspie {points} punktów.",
+      "levelUp": "Osiągnięto poziom {level}",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "Wróć do łamigłówki",
+      "exploreWorld": "Odkryj świat",
+      "close": "Zamknij świętowanie",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "Twoje królestwo",
+      "subtitle": "Punkty z prawdziwych rozwiązań rozświetlają twoją wyspę.",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

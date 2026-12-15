@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { href: "/", key: "solver" },
   { href: "/daily-kakuro", key: "daily" },
   { href: "/practice", key: "practice" },
+  { href: "/world", key: "world" },
   { href: "/tools", key: "tools" },
   { href: "/learn", key: "learn" },
 ] as const;

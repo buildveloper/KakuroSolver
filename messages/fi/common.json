@@ -31,7 +31,8 @@
     "mobileLabel": "Mobiili",
     "localeHint": "Tämä sivu on englanniksi.",
     "localeHintAction": "Lue se kielellä: {language}",
-    "localeHintDismiss": "Jatka englanniksi"
+    "localeHintDismiss": "Jatka englanniksi",
+    "world": "Maailma"
   },
   "home": {
     "h1": "Kakuro-ratkaisija, joka näyttää ratkaisunsa",
@@ -534,7 +535,9 @@
     "faq1Q": "Onko mikään tästä maksumuurin takana?",
     "faq1A": "Ei. Maksullista tasoa ei ole, eikä mitään avattavaa. Sivusto elää mainoksilla ja vapaaehtoisella tuella.",
     "faq2Q": "Tarvitsevatko nämä työkalut tilin?",
-    "faq2A": "Eivät. Tili lisää vain tallennetut tehtävät, tilastot, putket ja harjoitusluokituksen."
+    "faq2A": "Eivät. Tili lisää vain tallennetut tehtävät, tilastot, putket ja harjoitusluokituksen.",
+    "card_world_title": "Kakuro-maailma",
+    "card_world_body": "Muuta ratkaistut pulmat 3D-saareksi. Ansaitse pisteitä, merkkejä ja päivittäinen putki."
   },
   "sponsor": {
     "title": "Tue Kakuro Solveria",
@@ -634,5 +637,158 @@
     "notNow": "Ei nyt",
     "dismiss": "Sulje tukiviesti",
     "footer": "Tue tätä työkalua"
+  },
+  "world": {
+    "seoTitle": "Kakuro-maailma: ratkaisusi sytyttävät saaren",
+    "seoDescription": "Ratkaise Kakuro-pulmia ja anna energiaa 3D-saarelle. Ansaitse pisteitä, tasoja, merkkejä ja päivittäinen putki jokaisen rakennuksen syttyessä.",
+    "eyebrow": "3D Kakuro -maailma",
+    "h1": "Muuta jokainen ratkaistu pulma saareksi",
+    "subtitle": "Ratkaise Kakuro-pulmia ja anna energiaa low-poly-kaupungille. Vaikeustaso, nopeus ja päivittäinen tapa määräävät, kuinka nopeasti saaresi syttyy.",
+    "showcaseBadge": "Esimerkkisaari",
+    "showcaseNote": "Tämä on esimerkkisaari. Kirjaudu sisään ja ratkaise pulma aloittaaksesi oman saaren rakentamisen.",
+    "yourIsland": "Sinun saaresi",
+    "loading": "Ladataan saartasi…",
+    "points": "Pisteet",
+    "level": "Taso {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "Päivittäinen putki",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "Näytä 3D-maailma",
+    "startSolving": "Aloita ratkaiseminen",
+    "dailyChallenge": "Päivän haaste",
+    "signInCta": "Kirjaudu sisään ja rakenna omasi",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "Rakennukset",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "Merkit",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "Näin saari toimii",
+    "howBody": "Jokainen eri pulma, jonka ratkaiset, lisää pisteitä valtakuntaasi. Pisteet avaavat tasoja ja sytyttävät rakennuksia ensimmäisistä katuvaloista Aurora-linnoitukseen. Jokaisen päivän haasteen ensimmäinen ratkaisu antaa bonuksen ja pitää päivittäisen putkesi elossa.",
+    "districtsTitle": "Viisi aluetta sytytettäväksi",
+    "districtsBody": "Kaupunki kasvaa satamasta huipulle. Valitse rakennus saarelta tai luettelosta ja katso, mitä sen sytyttäminen vaatii.",
+    "badgesWorldTitle": "Saaren merkit",
+    "badgesWorldBody": "Jokainen merkki sytyttää kristallin Merkkiterassilla. Koko saaren sytyttäminen sytyttää myös Aurora-linnoituksen majakan. Saaren pisteet ovat henkilökohtaista edistystä eivätkä ne muuta tulostauluja.",
+    "faqTitle": "Usein kysytyt kysymykset",
+    "faq1Q": "Tarvitsenko tilin saaren rakentamiseen?",
+    "faq1A": "Voit ratkaista ilman tiliä. Kirjaudu sisään tallentaaksesi saaren, pisteet, päivittäisen putken ja merkit profiiliisi ja kaikkiin laitteisiisi.",
+    "faq2Q": "Miten ansaitsen pisteitä?",
+    "faq2A": "Jokainen eri ratkaistu pulma antaa pisteitä vaikeustason ja koon mukaan, ja bonusta saa nopeudesta ja ilman vihjeitä ratkaisemisesta. Päivän haaste antaa lisäbonuksen ja putkipalkinnon.",
+    "faq3Q": "Lasketaanko toistuvat pulmat uudelleen?",
+    "faq3A": "Ei. Jokainen päivittäinen, harjoitus- ja oma ruudukko antaa saaren pisteitä vain kerran. Ratkaisun paljastaminen ei koskaan lasketa.",
+    "faq4Q": "Muuttavatko maailman pisteet tulostauluja?",
+    "faq4A": "Ei. Tulostaulut ja harjoitusarvosanat pysyvät erillään. Saaren pisteet ovat henkilökohtaista edistystäsi.",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "Alue sytytetty",
+      "subtitle": "Ratkaisusi lisäsi saarelle {points} pistettä.",
+      "levelUp": "Taso {level} saavutettu",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "Takaisin pulmaan",
+      "exploreWorld": "Tutustu maailmaan",
+      "close": "Sulje juhla",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "Valtakuntasi",
+      "subtitle": "Oikeiden ratkaisujen pisteet sytyttävät saaresi.",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

@@ -31,7 +31,8 @@
     "mobileLabel": "移动端",
     "localeHint": "此页面为英文。",
     "localeHintAction": "以 {language} 阅读",
-    "localeHintDismiss": "继续使用英文"
+    "localeHintDismiss": "继续使用英文",
+    "world": "世界"
   },
   "home": {
     "h1": "会展示解题过程的数和求解器",
@@ -534,7 +535,9 @@
     "faq1Q": "这些功能里有付费墙吗？",
     "faq1A": "没有。没有付费方案，也没有需要解锁的内容。本站由广告和自愿赞助支持。",
     "faq2Q": "这些工具需要账号吗？",
-    "faq2A": "不需要。账号只会提供保存的谜题、统计、连续记录和练习评级。"
+    "faq2A": "不需要。账号只会提供保存的谜题、统计、连续记录和练习评级。",
+    "card_world_title": "Kakuro 世界",
+    "card_world_body": "把解开的谜题变成 3D 小岛。获得积分、徽章和每日连胜。"
   },
   "sponsor": {
     "title": "赞助 Kakuro Solver",
@@ -634,5 +637,158 @@
     "notNow": "暂不",
     "dismiss": "关闭支持提示",
     "footer": "支持这个工具"
+  },
+  "world": {
+    "seoTitle": "Kakuro 世界：用解答点亮小岛",
+    "seoDescription": "解开 Kakuro 谜题，为 3D 小岛注入能量。根据难度和速度获得积分、等级、徽章和每日连胜，点亮每座建筑。",
+    "eyebrow": "3D Kakuro 世界",
+    "h1": "把每道解开的谜题变成一座小岛",
+    "subtitle": "解开 Kakuro 谜题，为低多边形小镇供电。难度、速度和每日习惯决定小岛亮起的速度。",
+    "showcaseBadge": "示例小岛",
+    "showcaseNote": "这是一座示例小岛。登录并解开一道谜题，开始建造属于你的小岛。",
+    "yourIsland": "你的小岛",
+    "loading": "正在加载你的小岛…",
+    "points": "积分",
+    "level": "等级 {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "每日连胜",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "查看 3D 世界",
+    "startSolving": "开始解题",
+    "dailyChallenge": "每日挑战",
+    "signInCta": "登录并建造你的小岛",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "建筑",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "徽章",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "小岛如何运作",
+    "howBody": "每解开一道不同的谜题，都会为你的领地增加积分。积分可提升等级并点亮建筑，从第一盏路灯到极光城堡。首次完成每日挑战会获得额外奖励，并延续每日连胜。",
+    "districtsTitle": "五个待点亮的区域",
+    "districtsBody": "小镇从港口一直延伸到山顶。在小岛或列表中选择建筑，即可查看点亮它所需的积分。",
+    "badgesWorldTitle": "小岛上的徽章",
+    "badgesWorldBody": "每枚徽章都会点亮徽章平台上的水晶。点亮整座小岛还会点亮极光城堡的信标。小岛积分属于个人进度，不会影响排行榜。",
+    "faqTitle": "常见问题",
+    "faq1Q": "建造小岛需要账号吗？",
+    "faq1A": "无需账号也能解题。登录后可将小岛、积分、每日连胜和徽章保存到个人资料，并在多台设备间同步。",
+    "faq2Q": "如何获得积分？",
+    "faq2A": "每道不同的已解谜题会按难度和大小给予积分，速度和不用提示还有额外奖励。每日挑战会提供额外奖励和连胜奖励。",
+    "faq3Q": "重复解同一道题还会计分吗？",
+    "faq3A": "不会。每日、练习和自定义谜题各只计算一次小岛积分。查看答案不计分。",
+    "faq4Q": "世界积分会改变排行榜吗？",
+    "faq4A": "不会。排行榜和练习评分相互独立。小岛积分只代表你的个人进度。",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "领地已点亮",
+      "subtitle": "你的解答为小岛增加了 {points} 积分。",
+      "levelUp": "达到等级 {level}",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "返回谜题",
+      "exploreWorld": "探索世界",
+      "close": "关闭庆祝",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "你的领地",
+      "subtitle": "真实解题获得的积分会点亮你的小岛。",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

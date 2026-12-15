@@ -31,7 +31,8 @@
     "mobileLabel": "Мобільний",
     "localeHint": "Ця сторінка англійською.",
     "localeHintAction": "Читати {language}",
-    "localeHintDismiss": "Залишити англійську"
+    "localeHintDismiss": "Залишити англійську",
+    "world": "Світ"
   },
   "home": {
     "h1": "Розв’язувач Какуро, що показує всі кроки",
@@ -534,7 +535,9 @@
     "faq1Q": "Чи є тут щось за платним доступом?",
     "faq1A": "Ні. Платного тарифу немає і відкривати нічого. Сайт існує завдяки рекламі та добровільній підтримці.",
     "faq2Q": "Чи потрібен обліковий запис для цих інструментів?",
-    "faq2A": "Ні. Обліковий запис додає лише збережені головоломки, статистику, серії та рейтинг тренування."
+    "faq2A": "Ні. Обліковий запис додає лише збережені головоломки, статистику, серії та рейтинг тренування.",
+    "card_world_title": "Світ Kakuro",
+    "card_world_body": "Перетворюйте розв'язані головоломки на 3D-острів. Отримуйте очки, значки та щоденну серію."
   },
   "sponsor": {
     "title": "Підтримати Kakuro Solver",
@@ -634,5 +637,158 @@
     "notNow": "Не зараз",
     "dismiss": "Закрити повідомлення про підтримку",
     "footer": "Підтримати цей інструмент"
+  },
+  "world": {
+    "seoTitle": "Світ Kakuro: розв'язки запалюють острів",
+    "seoDescription": "Розв'язуйте головоломки Kakuro та живи́ть енергією 3D-острів. Отримуйте очки, рівні, значки й щоденну серію, запалюючи нові будівлі.",
+    "eyebrow": "3D-світ Kakuro",
+    "h1": "Перетворіть кожну розв'язану головоломку на острів",
+    "subtitle": "Розв'язуйте Kakuro та живи́ть низькополігональне місто. Складність, швидкість і щоденна звичка визначають, як швидко засяє ваш острів.",
+    "showcaseBadge": "Приклад острова",
+    "showcaseNote": "Це приклад острова. Увійдіть і розв'яжіть головоломку, щоб почати будувати свій.",
+    "yourIsland": "Ваш острів",
+    "loading": "Завантаження вашого острова…",
+    "points": "Очки",
+    "level": "Рівень {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "Щоденна серія",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "Відкрити 3D-світ",
+    "startSolving": "Почати розв'язувати",
+    "dailyChallenge": "Щоденний виклик",
+    "signInCta": "Увійдіть, щоб збудувати свій",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "Будівлі",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "Значки",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "Як працює острів",
+    "howBody": "Кожна нова розв'язана головоломка додає очки вашому королівству. Очки відкривають рівні й запалюють будівлі — від перших ліхтарів до Цитаделі Аврори. Перше розв'язання кожного щоденного виклику дає бонус і продовжує щоденну серію.",
+    "districtsTitle": "П'ять районів для освітлення",
+    "districtsBody": "Місто росте від гавані до вершини. Виберіть будівлю на острові або в списку, щоб дізнатися, скільки очок потрібно для її освітлення.",
+    "badgesWorldTitle": "Значки на острові",
+    "badgesWorldBody": "Кожен значок запалює кристал на Терасі значків. Повністю освітлений острів також запалює маяк Цитаделі Аврори. Очки острова — особистий прогрес і не впливають на таблиці лідерів.",
+    "faqTitle": "Часті запитання",
+    "faq1Q": "Чи потрібен акаунт, щоб збудувати острів?",
+    "faq1A": "Розв'язувати можна без акаунта. Увійдіть, щоб зберегти острів, очки, щоденну серію та значки в профілі й на всіх пристроях.",
+    "faq2Q": "Як отримувати очки?",
+    "faq2A": "Кожна нова розв'язана головоломка дає очки залежно від складності й розміру, а також бонуси за швидкість і розв'язання без підказок. Щоденний виклик додає бонус і нагороду за серію.",
+    "faq3Q": "Чи повторні головоломки знову дають очки?",
+    "faq3A": "Ні. Кожна щоденна, тренувальна й власна головоломка дає очки острова лише один раз. Показ розв'язку не зараховується.",
+    "faq4Q": "Чи впливають очки світу на таблиці лідерів?",
+    "faq4A": "Ні. Таблиці лідерів і рейтинг тренувань залишаються окремими. Очки острова — ваш особистий прогрес.",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "Територію освітлено",
+      "subtitle": "Ваш розв'язок додав острову {points} очок.",
+      "levelUp": "Досягнуто рівня {level}",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "Повернутися до головоломки",
+      "exploreWorld": "Дослідити світ",
+      "close": "Закрити святкування",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "Ваше королівство",
+      "subtitle": "Очки за справжні рішення запалюють ваш острів.",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

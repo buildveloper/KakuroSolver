@@ -31,7 +31,8 @@
     "mobileLabel": "الجوال",
     "localeHint": "هذه الصفحة باللغة الإنجليزية.",
     "localeHintAction": "اقرأها باللغة {language}",
-    "localeHintDismiss": "الإبقاء على الإنجليزية"
+    "localeHintDismiss": "الإبقاء على الإنجليزية",
+    "world": "العالم"
   },
   "home": {
     "h1": "حلّال كاكورو يوضّح خطواته",
@@ -534,7 +535,9 @@
     "faq1Q": "هل شيء من هذا خلف جدار دفع؟",
     "faq1A": "لا. لا توجد خطة مدفوعة ولا شيء لفتحه. الموقع مدعوم بالإعلانات والرعاية الاختيارية.",
     "faq2Q": "هل تحتاج هذه الأدوات إلى حساب؟",
-    "faq2A": "لا. الحساب يضيف فقط الأحجيات المحفوظة والإحصاءات والسلاسل وتقييم التدريب."
+    "faq2A": "لا. الحساب يضيف فقط الأحجيات المحفوظة والإحصاءات والسلاسل وتقييم التدريب.",
+    "card_world_title": "عالم Kakuro",
+    "card_world_body": "حوّل الألغاز المحلولة إلى جزيرة ثلاثية الأبعاد. اكسب نقاطًا وشارات وسلسلة يومية."
   },
   "sponsor": {
     "title": "ارعَ Kakuro Solver",
@@ -634,5 +637,158 @@
     "notNow": "ليس الآن",
     "dismiss": "إغلاق رسالة الدعم",
     "footer": "ادعم هذه الأداة"
+  },
+  "world": {
+    "seoTitle": "عالم Kakuro: حلولك تضيء جزيرة",
+    "seoDescription": "حل ألغاز Kakuro لتزويد جزيرة ثلاثية الأبعاد بالطاقة. اكسب النقاط والمستويات والشارات والسلسلة اليومية مع إضاءة كل مبنى.",
+    "eyebrow": "عالم Kakuro ثلاثي الأبعاد",
+    "h1": "حوّل كل لغز محلول إلى جزيرة",
+    "subtitle": "حل ألغاز Kakuro لتزويد بلدة منخفضة التفاصيل بالطاقة. الصعوبة والسرعة والعادة اليومية تحدد سرعة إضاءة جزيرتك.",
+    "showcaseBadge": "جزيرة مثال",
+    "showcaseNote": "هذه جزيرة مثال. سجّل الدخول وحل لغزًا لبدء بناء جزيرتك.",
+    "yourIsland": "جزيرتك",
+    "loading": "جارٍ تحميل جزيرتك…",
+    "points": "النقاط",
+    "level": "المستوى {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "السلسلة اليومية",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "عرض العالم ثلاثي الأبعاد",
+    "startSolving": "ابدأ الحل",
+    "dailyChallenge": "تحدي اليوم",
+    "signInCta": "سجّل الدخول لبناء جزيرتك",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "المباني",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "الشارات",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "كيف تعمل الجزيرة",
+    "howBody": "كل لغز مختلف تحله يضيف نقاطًا إلى مملكتك. تفتح النقاط المستويات وتضيء المباني، من أول أعمدة الإنارة إلى قلعة الشفق. أول حل لكل تحدٍ يومي يمنح مكافأة ويحافظ على سلسلتك اليومية.",
+    "districtsTitle": "خمس مناطق للإضاءة",
+    "districtsBody": "تنمو البلدة من الميناء حتى القمة. اختر مبنى على الجزيرة أو من القائمة لمعرفة ما يلزم لإضاءته.",
+    "badgesWorldTitle": "الشارات على الجزيرة",
+    "badgesWorldBody": "كل شارة تضيء بلورة في شرفة الشارات. إضاءة الجزيرة كاملة تضيء أيضًا منارة قلعة الشفق. نقاط الجزيرة تقدم شخصي ولا تغيّر لوحات الصدارة أبدًا.",
+    "faqTitle": "الأسئلة الشائعة",
+    "faq1Q": "هل أحتاج إلى حساب لبناء جزيرة؟",
+    "faq1A": "يمكنك الحل دون حساب. سجّل الدخول لحفظ جزيرتك ونقاطك وسلسلتك اليومية وشاراتك في ملفك الشخصي وعلى جميع أجهزتك.",
+    "faq2Q": "كيف أكسب النقاط؟",
+    "faq2A": "كل لغز مختلف تحله يمنح نقاطًا حسب الصعوبة والحجم، مع مكافآت للسرعة والحل دون تلميحات. يضيف التحدي اليومي مكافأة وجائزة للسلسلة.",
+    "faq3Q": "هل تُحتسب الألغاز المكررة مرة أخرى؟",
+    "faq3A": "لا. كل لغز يومي ولغز تدريب وشبكة مخصصة يمنح نقاط الجزيرة مرة واحدة فقط. كشف الحل لا يُحتسب أبدًا.",
+    "faq4Q": "هل تغيّر نقاط العالم لوحات الصدارة؟",
+    "faq4A": "لا. تبقى لوحات الصدارة وتقييمات التدريب منفصلة. نقاط الجزيرة تمثل تقدمك الشخصي.",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "تمت إضاءة المنطقة",
+      "subtitle": "أضاف حلك {points} نقطة إلى الجزيرة.",
+      "levelUp": "تم الوصول إلى المستوى {level}",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "العودة إلى اللغز",
+      "exploreWorld": "استكشف العالم",
+      "close": "إغلاق الاحتفال",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "مملكتك",
+      "subtitle": "النقاط من الحلول الحقيقية تضيء جزيرتك.",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

@@ -31,7 +31,8 @@
     "mobileLabel": "Móvil",
     "localeHint": "Esta página está en inglés.",
     "localeHintAction": "Leerla en {language}",
-    "localeHintDismiss": "Mantener en inglés"
+    "localeHintDismiss": "Mantener en inglés",
+    "world": "Mundo"
   },
   "home": {
     "h1": "Solucionador de Kakuro que muestra cómo resuelve",
@@ -534,7 +535,9 @@
     "faq1Q": "¿Algo de esto está detrás de un muro de pago?",
     "faq1A": "No. No hay plan de pago ni nada que desbloquear. El sitio se sostiene con publicidad y patrocinio opcional.",
     "faq2Q": "¿Estas herramientas necesitan una cuenta?",
-    "faq2A": "No. Una cuenta solo añade puzzles guardados, estadísticas, rachas y una puntuación de práctica."
+    "faq2A": "No. Una cuenta solo añade puzzles guardados, estadísticas, rachas y una puntuación de práctica.",
+    "card_world_title": "Mundo Kakuro",
+    "card_world_body": "Convierte los puzzles resueltos en una isla 3D. Gana puntos, insignias y una racha diaria."
   },
   "sponsor": {
     "title": "Patrocina Kakuro Solver",
@@ -634,5 +637,158 @@
     "notNow": "Ahora no",
     "dismiss": "Cerrar el mensaje de apoyo",
     "footer": "Apoya esta herramienta"
+  },
+  "world": {
+    "seoTitle": "Mundo Kakuro: resuelve y enciende tu isla",
+    "seoDescription": "Resuelve puzzles de Kakuro para dar energía a una isla 3D. Gana puntos, niveles, insignias y una racha diaria al encender cada edificio.",
+    "eyebrow": "Mundo Kakuro en 3D",
+    "h1": "Convierte cada puzzle resuelto en una isla",
+    "subtitle": "Resuelve Kakuros para dar energía a un pueblo low-poly. La dificultad, la velocidad y tu hábito diario deciden lo rápido que se ilumina tu isla.",
+    "showcaseBadge": "Isla de ejemplo",
+    "showcaseNote": "Esta es una isla de ejemplo. Inicia sesión y resuelve un puzzle para empezar a construir la tuya.",
+    "yourIsland": "Tu isla",
+    "loading": "Cargando tu isla…",
+    "points": "Puntos",
+    "level": "Nivel {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "Racha diaria",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "Ver mundo 3D",
+    "startSolving": "Empezar a resolver",
+    "dailyChallenge": "Reto diario",
+    "signInCta": "Inicia sesión para construir la tuya",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "Edificios",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "Insignias",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "Cómo funciona la isla",
+    "howBody": "Cada puzzle distinto que resuelves suma puntos a tu reino. Los puntos desbloquean niveles e iluminan edificios, desde las primeras farolas hasta la Ciudadela Aurora. Tu primera solución de cada reto diario añade una bonificación y mantiene viva tu racha diaria.",
+    "districtsTitle": "Cinco distritos por activar",
+    "districtsBody": "El pueblo crece desde el puerto hasta la cima. Selecciona un edificio en la isla o en la lista para ver qué hace falta para activarlo.",
+    "badgesWorldTitle": "Insignias en la isla",
+    "badgesWorldBody": "Cada insignia enciende un cristal en la Terraza de Insignias. Activar toda la isla también enciende el faro de la Ciudadela Aurora. Los puntos de la isla son progreso personal y nunca cambian las clasificaciones.",
+    "faqTitle": "Preguntas frecuentes",
+    "faq1Q": "¿Necesito una cuenta para construir una isla?",
+    "faq1A": "Puedes resolver sin cuenta. Inicia sesión para guardar tu isla, tus puntos, tu racha diaria y tus insignias en tu perfil y en todos tus dispositivos.",
+    "faq2Q": "¿Cómo gano puntos?",
+    "faq2A": "Cada puzzle distinto resuelto da puntos según la dificultad y el tamaño, con bonificaciones por velocidad y por resolver sin pistas. El reto diario añade una bonificación y una recompensa de racha.",
+    "faq3Q": "¿Los puzzles repetidos cuentan otra vez?",
+    "faq3A": "No. Cada puzzle diario, de práctica y tablero personalizado da puntos a la isla una sola vez. Revelar la solución nunca cuenta.",
+    "faq4Q": "¿Los puntos del mundo cambian las clasificaciones?",
+    "faq4A": "No. Las clasificaciones y las puntuaciones de práctica son independientes. Los puntos de la isla son tu progreso personal.",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "Territorio activado",
+      "subtitle": "Tu solución añadió {points} puntos a la isla.",
+      "levelUp": "Nivel {level} alcanzado",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "Volver al puzzle",
+      "exploreWorld": "Explorar el mundo",
+      "close": "Cerrar celebración",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "Tu reino",
+      "subtitle": "Los puntos de puzzles reales iluminan tu isla.",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

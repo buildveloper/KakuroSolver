@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { Card, EmptyState, Skeleton } from "@/components/ui/Card";
 import { AdSlot } from "@/components/monetization/AdSlot";
 import { hasConvex } from "@/components/providers/ConvexClientProvider";
+import { useRealmFeedback } from "@/components/world/RealmFeedbackProvider";
 
 export function PracticeBoard() {
   const t = useTranslations("practice");
@@ -27,6 +28,7 @@ function ConnectedPractice() {
   const me = useQuery(api.users.me, {});
   const rating = useQuery(api.practice.myRating, {});
   const submit = useMutation(api.practice.submitPractice);
+  const { showConquest } = useRealmFeedback();
 
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [outcome, setOutcome] = useState<{
@@ -98,6 +100,7 @@ function ConnectedPractice() {
       });
       if (result.ok) {
         setOutcome({ rating: result.rating, previous: result.previous, delta: result.delta });
+        if ("world" in result && result.world) showConquest(result.world);
       }
     } finally {
       setBusy(false);

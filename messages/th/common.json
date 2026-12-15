@@ -31,7 +31,8 @@
     "mobileLabel": "มือถือ",
     "localeHint": "หน้านี้เป็นภาษาอังกฤษ",
     "localeHintAction": "อ่านในภาษา{language}",
-    "localeHintDismiss": "ใช้ภาษาอังกฤษต่อ"
+    "localeHintDismiss": "ใช้ภาษาอังกฤษต่อ",
+    "world": "โลก"
   },
   "home": {
     "h1": "โปรแกรมแก้คาคุโระที่แสดงวิธีทำ",
@@ -534,7 +535,9 @@
     "faq1Q": "มีอะไรอยู่หลังกำแพงจ่ายเงินไหม",
     "faq1A": "ไม่มี ไม่มีแพ็กเกจเสียเงินและไม่มีอะไรให้ปลดล็อก เว็บนี้ได้เงินจากโฆษณาและเงินสนับสนุนตามสมัครใจ",
     "faq2Q": "เครื่องมือเหล่านี้ต้องมีบัญชีไหม",
-    "faq2A": "ไม่ต้อง บัญชีเพิ่มเพียงปริศนาที่บันทึกไว้ สถิติ สถิติต่อเนื่อง และเรตติ้งการฝึก"
+    "faq2A": "ไม่ต้อง บัญชีเพิ่มเพียงปริศนาที่บันทึกไว้ สถิติ สถิติต่อเนื่อง และเรตติ้งการฝึก",
+    "card_world_title": "โลก Kakuro",
+    "card_world_body": "เปลี่ยนปริศนาที่ไขแล้วให้เป็นเกาะ 3D รับคะแนน เหรียญตรา และสถิติต่อเนื่องรายวัน"
   },
   "sponsor": {
     "title": "สนับสนุน Kakuro Solver",
@@ -634,5 +637,158 @@
     "notNow": "ยังไม่ตอนนี้",
     "dismiss": "ปิดข้อความสนับสนุน",
     "footer": "สนับสนุนเครื่องมือนี้"
+  },
+  "world": {
+    "seoTitle": "โลก Kakuro: คำตอบของคุณจุดไฟให้เกาะ",
+    "seoDescription": "ไขปริศนา Kakuro เพื่อจ่ายพลังงานให้เกาะ 3D รับคะแนน เลเวล เหรียญตรา และสถิติต่อเนื่องรายวันเมื่อแต่ละอาคารสว่างขึ้น",
+    "eyebrow": "โลก Kakuro 3D",
+    "h1": "เปลี่ยนทุกปริศนาที่ไขแล้วให้เป็นเกาะ",
+    "subtitle": "ไข Kakuro เพื่อจ่ายพลังงานให้เมือง low-poly ความยาก ความเร็ว และนิสัยรายวันกำหนดว่าเกาะของคุณจะสว่างเร็วแค่ไหน",
+    "showcaseBadge": "เกาะตัวอย่าง",
+    "showcaseNote": "นี่คือเกาะตัวอย่าง เข้าสู่ระบบและไขปริศนาเพื่อเริ่มสร้างเกาะของคุณเอง",
+    "yourIsland": "เกาะของคุณ",
+    "loading": "กำลังโหลดเกาะของคุณ…",
+    "points": "คะแนน",
+    "level": "เลเวล {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "สถิติต่อเนื่องรายวัน",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "ดูโลก 3D",
+    "startSolving": "เริ่มไขปริศนา",
+    "dailyChallenge": "ชาเลนจ์รายวัน",
+    "signInCta": "เข้าสู่ระบบเพื่อสร้างเกาะของคุณ",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "อาคาร",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "เหรียญตรา",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "เกาะทำงานอย่างไร",
+    "howBody": "ปริศนาแต่ละชิ้นที่คุณไขจะเพิ่มคะแนนให้อาณาจักรของคุณ คะแนนจะปลดล็อกเลเวลและจุดไฟอาคาร ตั้งแต่ไฟถนนดวงแรกจนถึงปราสาทออโรรา การไขชาเลนจ์รายวันครั้งแรกจะได้โบนัสและรักษาสถิติต่อเนื่องของคุณ",
+    "districtsTitle": "ห้าเขตที่ต้องจุดไฟ",
+    "districtsBody": "เมืองเติบโตจากท่าเรือถึงยอดเขา เลือกอาคารบนเกาะหรือในรายการเพื่อดูสิ่งที่ต้องใช้ในการจุดไฟ",
+    "badgesWorldTitle": "เหรียญตราบนเกาะ",
+    "badgesWorldBody": "เหรียญตราแต่ละอันจะจุดคริสตัลบนระเบียงเหรียญตรา การจุดไฟทั้งเกาะยังจุดประภาคารของปราสาทออโรราด้วย คะแนนเกาะเป็นความก้าวหน้าส่วนตัวและไม่เปลี่ยนกระดานผู้นำ",
+    "faqTitle": "คำถามที่พบบ่อย",
+    "faq1Q": "ต้องมีบัญชีเพื่อสร้างเกาะไหม",
+    "faq1A": "คุณไขปริศนาได้โดยไม่ต้องมีบัญชี เข้าสู่ระบบเพื่อบันทึกเกาะ คะแนน สถิติต่อเนื่องรายวัน และเหรียญตราไว้ในโปรไฟล์และทุกอุปกรณ์",
+    "faq2Q": "รับคะแนนได้อย่างไร",
+    "faq2A": "ปริศนาต่างกันแต่ละชิ้นที่ไขจะให้คะแนนตามความยากและขนาด พร้อมโบนัสสำหรับความเร็วและการไขโดยไม่ใช้คำใบ้ ชาเลนจ์รายวันเพิ่มโบนัสและรางวัลสถิติต่อเนื่อง",
+    "faq3Q": "ไขปริศนาเดิมซ้ำจะนับอีกไหม",
+    "faq3A": "ไม่ ปริศนารายวัน ปริศนาฝึกหัด และตารางกำหนดเองแต่ละอันให้คะแนนเกาะเพียงครั้งเดียว การแสดงคำตอบไม่นับ",
+    "faq4Q": "คะแนนโลกเปลี่ยนกระดานผู้นำไหม",
+    "faq4A": "ไม่ กระดานผู้นำและคะแนนฝึกหัดแยกจากกัน คะแนนเกาะเป็นความก้าวหน้าส่วนตัวของคุณ",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "จุดไฟเขตแล้ว",
+      "subtitle": "คำตอบของคุณเพิ่ม {points} คะแนนให้เกาะ",
+      "levelUp": "ถึงเลเวล {level}",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "กลับไปที่ปริศนา",
+      "exploreWorld": "สำรวจโลก",
+      "close": "ปิดการฉลอง",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "อาณาจักรของคุณ",
+      "subtitle": "คะแนนจากปริศนาจริงจะจุดไฟเกาะของคุณ",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

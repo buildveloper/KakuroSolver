@@ -7,6 +7,7 @@ import { Card, EmptyState, Skeleton } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { hasConvex } from "@/components/providers/ConvexClientProvider";
+import { WorldDashboardCard } from "@/components/world/WorldDashboardCard";
 
 function formatTime(seconds: number): string {
   const minutes = Math.floor(seconds / 60);
@@ -33,8 +34,9 @@ function ConnectedStats() {
   const t = useTranslations("stats");
   const common = useTranslations("common");
   const stats = useQuery(api.stats.myStats, {});
+  const world = useQuery(api.gamification.myWorld, {});
 
-  if (stats === undefined) {
+  if (stats === undefined || world === undefined) {
     return (
       <div className="flex flex-col gap-4">
         <Skeleton className="h-24 w-full" />
@@ -63,6 +65,8 @@ function ConnectedStats() {
         </h1>
         <p className="mt-2 text-ink-muted">{t("subtitle")}</p>
       </header>
+
+      {world && <WorldDashboardCard snapshot={world} />}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label={t("totalSolved")} value={String(stats.solved)} />

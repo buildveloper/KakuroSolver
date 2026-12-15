@@ -31,7 +31,8 @@
     "mobileLabel": "Di động",
     "localeHint": "Trang này đang bằng tiếng Anh.",
     "localeHintAction": "Đọc bằng {language}",
-    "localeHintDismiss": "Giữ tiếng Anh"
+    "localeHintDismiss": "Giữ tiếng Anh",
+    "world": "Thế giới"
   },
   "home": {
     "h1": "Trình giải Kakuro hiển thị cả quá trình giải",
@@ -534,7 +535,9 @@
     "faq1Q": "Có gì nằm sau tường phí không?",
     "faq1A": "Không. Không có gói trả phí và không có gì để mở khóa. Trang được hỗ trợ bằng quảng cáo và ủng hộ tự nguyện.",
     "faq2Q": "Các công cụ này có cần tài khoản không?",
-    "faq2A": "Không. Tài khoản chỉ thêm câu đố đã lưu, thống kê, chuỗi ngày và điểm luyện tập."
+    "faq2A": "Không. Tài khoản chỉ thêm câu đố đã lưu, thống kê, chuỗi ngày và điểm luyện tập.",
+    "card_world_title": "Thế giới Kakuro",
+    "card_world_body": "Biến những câu đố đã giải thành hòn đảo 3D. Nhận điểm, huy hiệu và chuỗi ngày."
   },
   "sponsor": {
     "title": "Ủng hộ Kakuro Solver",
@@ -634,5 +637,158 @@
     "notNow": "Để sau",
     "dismiss": "Đóng thông báo ủng hộ",
     "footer": "Ủng hộ công cụ này"
+  },
+  "world": {
+    "seoTitle": "Thế giới Kakuro: lời giải thắp sáng hòn đảo",
+    "seoDescription": "Giải câu đố Kakuro để cấp năng lượng cho hòn đảo 3D. Nhận điểm, cấp độ, huy hiệu và chuỗi ngày khi mỗi tòa nhà bật sáng.",
+    "eyebrow": "Thế giới Kakuro 3D",
+    "h1": "Biến mỗi câu đố đã giải thành một hòn đảo",
+    "subtitle": "Giải Kakuro để cấp năng lượng cho thị trấn low-poly. Độ khó, tốc độ và thói quen hằng ngày quyết định tốc độ thắp sáng hòn đảo.",
+    "showcaseBadge": "Đảo mẫu",
+    "showcaseNote": "Đây là đảo mẫu. Đăng nhập và giải một câu đố để bắt đầu xây đảo của bạn.",
+    "yourIsland": "Đảo của bạn",
+    "loading": "Đang tải đảo của bạn…",
+    "points": "Điểm",
+    "level": "Cấp {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "Chuỗi ngày",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "Xem thế giới 3D",
+    "startSolving": "Bắt đầu giải",
+    "dailyChallenge": "Thử thách hằng ngày",
+    "signInCta": "Đăng nhập để xây đảo của bạn",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "Tòa nhà",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "Huy hiệu",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "Cách hòn đảo hoạt động",
+    "howBody": "Mỗi câu đố khác nhau bạn giải sẽ thêm điểm cho vương quốc. Điểm mở khóa cấp độ và thắp sáng các tòa nhà, từ những cột đèn đầu tiên đến Thành Aurora. Lần giải đầu tiên của mỗi thử thách hằng ngày tặng thêm điểm thưởng và duy trì chuỗi ngày.",
+    "districtsTitle": "Năm khu vực cần thắp sáng",
+    "districtsBody": "Thị trấn lớn dần từ bến cảng đến đỉnh núi. Chọn một tòa nhà trên đảo hoặc trong danh sách để xem cần gì để thắp sáng nó.",
+    "badgesWorldTitle": "Huy hiệu trên đảo",
+    "badgesWorldBody": "Mỗi huy hiệu thắp sáng một viên pha lê trên Sân huy hiệu. Thắp sáng toàn đảo cũng bật ngọn hải đăng của Thành Aurora. Điểm đảo là tiến độ cá nhân và không bao giờ thay đổi bảng xếp hạng.",
+    "faqTitle": "Câu hỏi thường gặp",
+    "faq1Q": "Tôi có cần tài khoản để xây đảo không?",
+    "faq1A": "Bạn có thể giải mà không cần tài khoản. Đăng nhập để lưu đảo, điểm, chuỗi ngày và huy hiệu vào hồ sơ và trên mọi thiết bị.",
+    "faq2Q": "Làm sao để nhận điểm?",
+    "faq2A": "Mỗi câu đố khác nhau đã giải cho điểm theo độ khó và kích thước, kèm thưởng cho tốc độ và giải không cần gợi ý. Thử thách hằng ngày thêm điểm thưởng và phần thưởng chuỗi ngày.",
+    "faq3Q": "Giải lại cùng một câu đố có được tính nữa không?",
+    "faq3A": "Không. Mỗi câu đố hằng ngày, luyện tập và lưới tùy chỉnh chỉ cho điểm đảo một lần. Xem đáp án không bao giờ được tính.",
+    "faq4Q": "Điểm thế giới có làm thay đổi bảng xếp hạng không?",
+    "faq4A": "Không. Bảng xếp hạng và điểm luyện tập được tách riêng. Điểm đảo là tiến độ cá nhân của bạn.",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "Lãnh thổ đã được thắp sáng",
+      "subtitle": "Lời giải của bạn đã thêm {points} điểm cho hòn đảo.",
+      "levelUp": "Đạt cấp {level}",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "Quay lại câu đố",
+      "exploreWorld": "Khám phá thế giới",
+      "close": "Đóng lễ kỷ niệm",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "Vương quốc của bạn",
+      "subtitle": "Điểm từ những lời giải thật sẽ thắp sáng hòn đảo của bạn.",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

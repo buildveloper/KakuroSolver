@@ -1,12 +1,15 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useQuery } from "convex/react";
 import { useTranslations } from "next-intl";
 import { api } from "../../../convex/_generated/api";
 import { Solver } from "@/components/solver/Solver";
 import { Card, EmptyState, Skeleton } from "@/components/ui/Card";
 import { hasConvex } from "@/components/providers/ConvexClientProvider";
+import { useRealmFeedback } from "@/components/world/RealmFeedbackProvider";
 import { defaultGrid } from "@/lib/kakuro/defaultGrid";
+import { activeDailyStreak, utcDayKeyFromMs } from "@/lib/gamification/dates";
 import type { Difficulty, Grid } from "@/lib/kakuro/types";
 
 export function DailyPuzzleLoader() {
@@ -17,6 +20,13 @@ export function DailyPuzzleLoader() {
 function DailyPuzzleConnected() {
   const t = useTranslations("daily");
   const puzzle = useQuery(api.daily.today, {});
+  const world = useQuery(api.gamification.myWorld, {});
+  const { showConquest } = useRealmFeedback();
+  const [todayKey, setTodayKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    setTodayKey(utcDayKeyFromMs(Date.now()));
+  }, []);
 
   if (puzzle === undefined) {
     return (
@@ -37,12 +47,22 @@ function DailyPuzzleConnected() {
   }
 
   const grid = puzzle.grid as Grid;
+  const streakValue =
+    world && todayKey
+      ? String(
+          activeDailyStreak(
+            world.dailyStreakCurrent,
+            world.lastDailyDateKey,
+            todayKey,
+          ),
+        )
+      : "—";
 
   return (
     <div className="flex flex-col gap-6">
       <Card className="flex flex-wrap items-center gap-6 p-4">
         <Metric label={t("today")} value={puzzle.dateKey} />
-        <Metric label={t("streak")} value="—" />
+        <Metric label={t("streak")} value={streakValue} />
         <Metric label={t("solvedCount")} value="—" />
       </Card>
       <Solver
@@ -50,6 +70,9 @@ function DailyPuzzleConnected() {
         mode="daily"
         dateKey={puzzle.dateKey}
         difficulty={puzzle.difficulty as Difficulty}
+        onSolveRecorded={(result) => {
+          if (result) showConquest(result);
+        }}
       />
       <DailyLeaderboard dateKey={puzzle.dateKey} />
     </div>

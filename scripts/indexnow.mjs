@@ -58,6 +58,7 @@ function loadSiteConfig() {
     "",
     "/daily-kakuro",
     "/practice",
+    "/world",
     "/tools",
     "/kakuro-combinations",
     "/how-to-solve-kakuro",

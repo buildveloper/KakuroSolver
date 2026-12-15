@@ -10,6 +10,7 @@ const STATIC_PATHS = [
   "/",
   "/daily-kakuro",
   "/practice",
+  "/world",
   "/tools",
   "/kakuro-combinations",
   "/how-to-solve-kakuro",

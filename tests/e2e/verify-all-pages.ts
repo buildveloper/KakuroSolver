@@ -21,6 +21,7 @@ async function main() {
   const paths = [
     "/",
     "/practice",
+    "/world",
     "/tools",
     "/sponsor",
     "/contact",

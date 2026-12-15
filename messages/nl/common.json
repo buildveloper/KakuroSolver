@@ -31,7 +31,8 @@
     "mobileLabel": "Mobiel",
     "localeHint": "Deze pagina is in het Engels.",
     "localeHintAction": "Lees deze in het {language}",
-    "localeHintDismiss": "Engels houden"
+    "localeHintDismiss": "Engels houden",
+    "world": "Wereld"
   },
   "home": {
     "h1": "Kakuro-oplosser die laat zien hoe het werkt",
@@ -534,7 +535,9 @@
     "faq1Q": "Zit hier iets achter een betaalmuur?",
     "faq1A": "Nee. Er is geen betaald abonnement en niets om vrij te spelen. De site wordt gesteund door advertenties en vrijwillige donaties.",
     "faq2Q": "Hebben deze hulpmiddelen een account nodig?",
-    "faq2A": "Nee. Een account voegt alleen opgeslagen puzzels, statistieken, series en een oefenrating toe."
+    "faq2A": "Nee. Een account voegt alleen opgeslagen puzzels, statistieken, series en een oefenrating toe.",
+    "card_world_title": "Kakuro-wereld",
+    "card_world_body": "Verander opgeloste puzzels in een 3D-eiland. Verdien punten, badges en een dagelijkse reeks."
   },
   "sponsor": {
     "title": "Steun Kakuro Solver",
@@ -634,5 +637,158 @@
     "notNow": "Niet nu",
     "dismiss": "Steunbericht sluiten",
     "footer": "Steun deze tool"
+  },
+  "world": {
+    "seoTitle": "Kakuro-wereld: laat je eiland oplichten",
+    "seoDescription": "Los Kakuro-puzzels op om een 3D-eiland van energie te voorzien. Verdien punten, niveaus, badges en een dagelijkse reeks door elk gebouw te verlichten.",
+    "eyebrow": "3D Kakuro-wereld",
+    "h1": "Maak van elke opgeloste puzzel een eiland",
+    "subtitle": "Los Kakuro-puzzels op om een low-poly stad van stroom te voorzien. Moeilijkheid, snelheid en een dagelijkse gewoonte bepalen hoe snel je eiland oplicht.",
+    "showcaseBadge": "Voorbeeldeiland",
+    "showcaseNote": "Dit is een voorbeeldeiland. Log in en los een puzzel op om je eigen eiland te bouwen.",
+    "yourIsland": "Jouw eiland",
+    "loading": "Je eiland wordt geladen…",
+    "points": "Punten",
+    "level": "Niveau {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "Dagelijkse reeks",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "Bekijk 3D-wereld",
+    "startSolving": "Begin met oplossen",
+    "dailyChallenge": "Dagelijkse uitdaging",
+    "signInCta": "Log in om het jouwe te bouwen",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "Gebouwen",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "Badges",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "Hoe het eiland werkt",
+    "howBody": "Elke verschillende puzzel die je oplost voegt punten toe aan je rijk. Punten ontgrendelen niveaus en verlichten gebouwen, van de eerste lantaarns tot de Aurora-burcht. Je eerste oplossing van elke dagelijkse uitdaging geeft een bonus en houdt je dagelijkse reeks in leven.",
+    "districtsTitle": "Vijf wijken om te verlichten",
+    "districtsBody": "De stad groeit van de haven tot de top. Kies een gebouw op het eiland of in de lijst om te zien wat er nodig is om het te verlichten.",
+    "badgesWorldTitle": "Badges op het eiland",
+    "badgesWorldBody": "Elke badge verlicht een kristal op het Badgeterras. Als het hele eiland stroom heeft, licht ook het baken op de Aurora-burcht op. Eilandpunten zijn persoonlijke voortgang en veranderen nooit de ranglijsten.",
+    "faqTitle": "Veelgestelde vragen",
+    "faq1Q": "Heb ik een account nodig om een eiland te bouwen?",
+    "faq1A": "Je kunt oplossen zonder account. Log in om je eiland, punten, dagelijkse reeks en badges op je profiel en al je apparaten op te slaan.",
+    "faq2Q": "Hoe verdien ik punten?",
+    "faq2A": "Elke verschillende opgeloste puzzel geeft punten op basis van moeilijkheid en grootte, met bonussen voor snelheid en oplossen zonder tips. De dagelijkse uitdaging geeft een bonus en een reeksbeloning.",
+    "faq3Q": "Tellen herhaalde puzzels opnieuw?",
+    "faq3A": "Nee. Elke dagelijkse puzzel, oefenpuzzel en eigen raster geeft één keer eilandpunten. Een oplossing onthullen telt nooit.",
+    "faq4Q": "Veranderen wereldpunten de ranglijsten?",
+    "faq4A": "Nee. Ranglijsten en oefenratings blijven gescheiden. Eilandpunten zijn je persoonlijke voortgang.",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "Gebied van stroom voorzien",
+      "subtitle": "Je oplossing voegde {points} punten toe aan het eiland.",
+      "levelUp": "Niveau {level} bereikt",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "Terug naar de puzzel",
+      "exploreWorld": "Verken de wereld",
+      "close": "Viering sluiten",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "Jouw rijk",
+      "subtitle": "Punten van echte oplossingen verlichten je eiland.",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

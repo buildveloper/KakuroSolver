@@ -31,7 +31,8 @@
     "mobileLabel": "모바일",
     "localeHint": "이 페이지는 영어로 표시됩니다.",
     "localeHintAction": "{language}(으)로 읽기",
-    "localeHintDismiss": "영어로 유지"
+    "localeHintDismiss": "영어로 유지",
+    "world": "월드"
   },
   "home": {
     "h1": "풀이 과정을 보여주는 카쿠로 풀이기",
@@ -534,7 +535,9 @@
     "faq1Q": "유료 장벽 뒤에 있는 것이 있나요?",
     "faq1A": "없습니다. 유료 요금제도, 잠금 해제할 것도 없습니다. 광고와 자발적 후원으로 운영됩니다.",
     "faq2Q": "이 도구들은 계정이 필요한가요?",
-    "faq2A": "아니요. 계정은 저장한 퍼즐, 통계, 연속 기록, 연습 레이팅만 추가합니다."
+    "faq2A": "아니요. 계정은 저장한 퍼즐, 통계, 연속 기록, 연습 레이팅만 추가합니다.",
+    "card_world_title": "카쿠로 월드",
+    "card_world_body": "푼 퍼즐을 3D 섬으로 바꿔 보세요. 포인트, 배지, 매일 연속 기록을 얻을 수 있습니다."
   },
   "sponsor": {
     "title": "카쿠로 솔버 후원하기",
@@ -634,5 +637,158 @@
     "notNow": "나중에",
     "dismiss": "후원 메시지 닫기",
     "footer": "이 도구 후원"
+  },
+  "world": {
+    "seoTitle": "카쿠로 월드: 풀이로 섬을 밝히세요",
+    "seoDescription": "카쿠로 퍼즐을 풀어 3D 섬에 에너지를 공급하세요. 난이도와 속도, 매일의 습관에 따라 포인트, 레벨, 배지, 연속 기록을 얻고 건물을 밝힙니다.",
+    "eyebrow": "3D 카쿠로 월드",
+    "h1": "푼 퍼즐 하나하나가 섬이 됩니다",
+    "subtitle": "카쿠로를 풀어 로우폴리 마을에 에너지를 공급하세요. 난이도, 속도, 매일의 습관이 섬이 밝혀지는 속도를 결정합니다.",
+    "showcaseBadge": "예시 섬",
+    "showcaseNote": "예시 섬입니다. 로그인하고 퍼즐을 풀면 나만의 섬을 만들기 시작합니다.",
+    "yourIsland": "내 섬",
+    "loading": "섬을 불러오는 중…",
+    "points": "포인트",
+    "level": "레벨 {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "연속 일수",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "3D 월드 보기",
+    "startSolving": "풀이 시작",
+    "dailyChallenge": "데일리 챌린지",
+    "signInCta": "로그인하고 내 섬 만들기",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "건물",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "배지",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "섬의 작동 방식",
+    "howBody": "서로 다른 퍼즐을 풀 때마다 왕국에 포인트가 쌓입니다. 포인트로 레벨이 오르고 첫 가로등부터 오로라 성채까지 건물이 켜집니다. 각 데일리 챌린지를 처음 풀면 보너스가 붙고 연속 기록이 이어집니다.",
+    "districtsTitle": "밝힐 다섯 구역",
+    "districtsBody": "마을은 항구에서 정상까지 성장합니다. 섬이나 목록에서 건물을 선택하면 밝히는 데 필요한 포인트를 볼 수 있습니다.",
+    "badgesWorldTitle": "섬의 배지",
+    "badgesWorldBody": "배지를 얻으면 배지 테라스의 수정이 켜집니다. 섬 전체를 밝히면 오로라 성채의 등대도 켜집니다. 섬 포인트는 개인 진행 상황이며 순위표는 바뀌지 않습니다.",
+    "faqTitle": "자주 묻는 질문",
+    "faq1Q": "섬을 만들려면 계정이 필요한가요?",
+    "faq1A": "계정 없이도 풀 수 있습니다. 로그인하면 섬, 포인트, 연속 기록, 배지를 프로필에 저장하고 여러 기기에서 이어서 사용할 수 있습니다.",
+    "faq2Q": "포인트는 어떻게 얻나요?",
+    "faq2A": "서로 다른 퍼즐을 풀 때마다 난이도와 크기에 따라 포인트를 얻고, 속도와 힌트 없는 풀이에 보너스가 붙습니다. 데일리 챌린지는 추가 보너스와 연속 기록 보상이 있습니다.",
+    "faq3Q": "같은 퍼즐을 다시 풀어도 포인트가 쌓이나요?",
+    "faq3A": "아니요. 데일리, 연습, 사용자 지정 퍼즐은 각각 한 번만 섬 포인트를 줍니다. 정답을 공개하면 절대 인정되지 않습니다.",
+    "faq4Q": "월드 포인트가 순위표에 영향을 주나요?",
+    "faq4A": "아니요. 순위표와 연습 레이팅은 별개입니다. 섬 포인트는 개인 진행 상황입니다.",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "영토에 불이 들어왔습니다",
+      "subtitle": "풀이로 섬에 {points} 포인트가 더해졌습니다.",
+      "levelUp": "레벨 {level} 달성",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "퍼즐로 돌아가기",
+      "exploreWorld": "월드 탐험",
+      "close": "축하 창 닫기",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "나의 왕국",
+      "subtitle": "실제 풀이에서 얻은 포인트가 섬을 밝힙니다.",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

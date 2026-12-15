@@ -10,6 +10,7 @@ import { marksForRun } from "@/lib/kakuro/marks";
 import { setMarkMode, useMarkMode } from "@/lib/kakuro/markMode";
 import { encodeGrid } from "@/lib/kakuro/encode";
 import { whiteValues } from "@/lib/kakuro/verify";
+import type { WorldAwardReceipt } from "@/lib/gamification/types";
 import {
   cluesChanged,
   commitEliminations,
@@ -53,6 +54,7 @@ export interface SolverProps {
   onSave?: (grid: Grid) => void;
   onShare?: (grid: Grid) => void;
   onUpload?: () => void;
+  onSolveRecorded?: (result: WorldAwardReceipt | null) => void;
 }
 
 function defaultInteraction(grid: Grid, mode: "custom" | "daily" | "practice"): GridInteraction {
@@ -74,6 +76,7 @@ export function Solver({
   onSave,
   onShare,
   onUpload,
+  onSolveRecorded,
 }: SolverProps) {
   const t = useTranslations("solver");
   const a11y = useTranslations("a11y");
@@ -411,15 +414,25 @@ export function Solver({
           grid: encodeGrid(grid),
           values: whiteValues(grid),
           dateKey,
-        }).catch(() => {
-          // Best effort: an offline or signed-out visitor still gets the check.
-        });
+        })
+          .then((recorded) => {
+            if (recorded.recorded && "world" in recorded && recorded.world) {
+              onSolveRecorded?.(recorded.world);
+            } else {
+              onSolveRecorded?.(null);
+            }
+          })
+          .catch(() => {
+            // Best effort: an offline or signed-out visitor still gets the check.
+            onSolveRecorded?.(null);
+          });
       }
     }
   }, [
     grid,
     validation,
     onChecked,
+    onSolveRecorded,
     finishTimer,
     connected,
     mode,
@@ -495,16 +508,26 @@ export function Solver({
           grid: encodeGrid(grid),
           values: whiteValues(grid),
           dateKey: mode === "daily" ? dateKey : undefined,
-        }).catch(() => {
-          // Recording is best-effort: a signed-out or offline user still gets
-          // the full solve experience.
-        });
+        })
+          .then((recorded) => {
+            if (recorded.recorded && "world" in recorded && recorded.world) {
+              onSolveRecorded?.(recorded.world);
+            } else {
+              onSolveRecorded?.(null);
+            }
+          })
+          .catch(() => {
+            // Recording is best-effort: a signed-out or offline user still gets
+            // the full solve experience.
+            onSolveRecorded?.(null);
+          });
       }
     }, 0);
   }, [
     grid,
     validation,
     onSolved,
+    onSolveRecorded,
     recordSolve,
     connected,
     mode,

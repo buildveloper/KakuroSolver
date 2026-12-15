@@ -31,7 +31,8 @@
     "mobileLabel": "Mobile",
     "localeHint": "Cette page est en anglais.",
     "localeHintAction": "Lire en {language}",
-    "localeHintDismiss": "Garder l'anglais"
+    "localeHintDismiss": "Garder l'anglais",
+    "world": "Monde"
   },
   "home": {
     "h1": "Un solveur de Kakuro qui montre son raisonnement",
@@ -534,7 +535,9 @@
     "faq1Q": "Y a-t-il un paywall quelque part ?",
     "faq1A": "Non. Il n'y a pas d'offre payante et rien à débloquer. Le site est financé par la publicité et le soutien facultatif.",
     "faq2Q": "Ces outils nécessitent-ils un compte ?",
-    "faq2A": "Non. Un compte ajoute seulement les puzzles enregistrés, les statistiques, les séries et une note d'entraînement."
+    "faq2A": "Non. Un compte ajoute seulement les puzzles enregistrés, les statistiques, les séries et une note d'entraînement.",
+    "card_world_title": "Monde Kakuro",
+    "card_world_body": "Transformez vos grilles résolues en île 3D. Gagnez des points, des badges et une série quotidienne."
   },
   "sponsor": {
     "title": "Soutenir Kakuro Solver",
@@ -634,5 +637,158 @@
     "notNow": "Pas maintenant",
     "dismiss": "Fermer le message de soutien",
     "footer": "Soutenir cet outil"
+  },
+  "world": {
+    "seoTitle": "Monde Kakuro : vos grilles illuminent une île",
+    "seoDescription": "Résolvez des grilles de Kakuro pour alimenter une île 3D. Gagnez des points, des niveaux, des badges et une série quotidienne en allumant chaque bâtiment.",
+    "eyebrow": "Monde Kakuro en 3D",
+    "h1": "Transformez chaque grille résolue en île",
+    "subtitle": "Résolvez des Kakuro pour alimenter une ville low-poly. La difficulté, la vitesse et votre régularité déterminent la vitesse à laquelle votre île s'illumine.",
+    "showcaseBadge": "Île d'exemple",
+    "showcaseNote": "Ceci est une île d'exemple. Connectez-vous et résolvez une grille pour commencer à construire la vôtre.",
+    "yourIsland": "Votre île",
+    "loading": "Chargement de votre île…",
+    "points": "Points",
+    "level": "Niveau {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "Série quotidienne",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "Voir le monde 3D",
+    "startSolving": "Commencer à résoudre",
+    "dailyChallenge": "Défi du jour",
+    "signInCta": "Connectez-vous pour bâtir la vôtre",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "Bâtiments",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "Badges",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "Comment fonctionne l'île",
+    "howBody": "Chaque grille distincte résolue ajoute des points à votre royaume. Les points débloquent des niveaux et allument des bâtiments, des premiers réverbères à la Citadelle Aurore. Votre première résolution de chaque défi quotidien ajoute un bonus et maintient votre série quotidienne.",
+    "districtsTitle": "Cinq quartiers à alimenter",
+    "districtsBody": "La ville grandit du port jusqu'au sommet. Sélectionnez un bâtiment sur l'île ou dans la liste pour voir comment l'alimenter.",
+    "badgesWorldTitle": "Les badges sur l'île",
+    "badgesWorldBody": "Chaque badge allume un cristal sur la Terrasse des badges. Alimenter toute l'île allume aussi le phare de la Citadelle Aurore. Les points de l'île sont une progression personnelle et ne modifient jamais les classements.",
+    "faqTitle": "Questions fréquentes",
+    "faq1Q": "Faut-il un compte pour construire une île ?",
+    "faq1A": "Vous pouvez résoudre sans compte. Connectez-vous pour enregistrer votre île, vos points, votre série quotidienne et vos badges sur votre profil et tous vos appareils.",
+    "faq2Q": "Comment gagner des points ?",
+    "faq2A": "Chaque grille distincte résolue rapporte des points selon la difficulté et la taille, avec des bonus pour la rapidité et pour une résolution sans indices. Le défi quotidien ajoute un bonus et une récompense de série.",
+    "faq3Q": "Les grilles répétées comptent-elles encore ?",
+    "faq3A": "Non. Chaque grille quotidienne, d'entraînement et personnalisée rapporte des points d'île une seule fois. Afficher la solution ne compte jamais.",
+    "faq4Q": "Les points du monde changent-ils les classements ?",
+    "faq4A": "Non. Les classements et les notes d'entraînement restent séparés. Les points de l'île sont votre progression personnelle.",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "Territoire alimenté",
+      "subtitle": "Votre résolution a ajouté {points} points à l'île.",
+      "levelUp": "Niveau {level} atteint",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "Retour à la grille",
+      "exploreWorld": "Explorer le monde",
+      "close": "Fermer la célébration",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "Votre royaume",
+      "subtitle": "Les points gagnés sur de vraies grilles illuminent votre île.",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

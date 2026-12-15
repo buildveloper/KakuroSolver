@@ -11,6 +11,7 @@ const CARDS = [
   { href: "/", key: "solver" },
   { href: "/daily-kakuro", key: "daily" },
   { href: "/practice", key: "practice" },
+  { href: "/world", key: "world" },
   { href: "/kakuro-combinations", key: "combinations" },
   { href: "/kakuro-techniques", key: "techniques" },
   { href: "/how-to-solve-kakuro", key: "howTo" },

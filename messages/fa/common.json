@@ -31,7 +31,8 @@
     "mobileLabel": "موبایل",
     "localeHint": "این صفحه به انگلیسی است.",
     "localeHintAction": "آن را به {language} بخوانید",
-    "localeHintDismiss": "انگلیسی بماند"
+    "localeHintDismiss": "انگلیسی بماند",
+    "world": "جهان"
   },
   "home": {
     "h1": "حل‌کنندهٔ کاکورو که کارش را نشان می‌دهد",
@@ -534,7 +535,9 @@
     "faq1Q": "آیا چیزی از این پشت دیوار پرداخت است؟",
     "faq1A": "نه. طرح پرداختی وجود ندارد و چیزی برای باز کردن نیست. سایت با تبلیغات و حمایت اختیاری پابرجاست.",
     "faq2Q": "آیا این ابزارها به حساب نیاز دارند؟",
-    "faq2A": "نه. حساب تنها جدول‌های ذخیره‌شده، آمار، زنجیره‌ها و امتیاز تمرین را اضافه می‌کند."
+    "faq2A": "نه. حساب تنها جدول‌های ذخیره‌شده، آمار، زنجیره‌ها و امتیاز تمرین را اضافه می‌کند.",
+    "card_world_title": "جهان Kakuro",
+    "card_world_body": "معماهای حل‌شده را به جزیره‌ای سه‌بعدی تبدیل کن. امتیاز، نشان و زنجیره روزانه بگیر."
   },
   "sponsor": {
     "title": "حمایت از Kakuro Solver",
@@ -634,5 +637,158 @@
     "notNow": "الان نه",
     "dismiss": "بستن پیام حمایت",
     "footer": "از این ابزار حمایت کنید"
+  },
+  "world": {
+    "seoTitle": "جهان Kakuro: راه‌حل‌هایت جزیره‌ای را روشن می‌کند",
+    "seoDescription": "معماهای Kakuro را حل کن تا به جزیره‌ای سه‌بعدی انرژی بدهی. با روشن شدن هر ساختمان امتیاز، سطح، نشان و زنجیره روزانه بگیر.",
+    "eyebrow": "جهان سه‌بعدی Kakuro",
+    "h1": "هر معمای حل‌شده را به یک جزیره تبدیل کن",
+    "subtitle": "Kakuro را حل کن و به شهرکی کم‌چندضلعی انرژی بده. سختی، سرعت و عادت روزانه تعیین می‌کند جزیره‌ات چقدر سریع روشن شود.",
+    "showcaseBadge": "جزیره نمونه",
+    "showcaseNote": "این یک جزیره نمونه است. وارد شو و یک معما حل کن تا ساخت جزیره خودت را شروع کنی.",
+    "yourIsland": "جزیره تو",
+    "loading": "در حال بارگذاری جزیره‌ات…",
+    "points": "امتیاز",
+    "level": "سطح {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "زنجیره روزانه",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "دیدن جهان سه‌بعدی",
+    "startSolving": "شروع حل",
+    "dailyChallenge": "چالش روزانه",
+    "signInCta": "وارد شو و جزیره خودت را بساز",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "ساختمان‌ها",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "نشان‌ها",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "جزیره چگونه کار می‌کند",
+    "howBody": "هر معمای متفاوتی که حل می‌کنی به قلمروت امتیاز اضافه می‌کند. امتیازها سطح‌ها را باز می‌کنند و ساختمان‌ها را روشن می‌کنند، از اولین چراغ‌های خیابان تا قلعه شفق. اولین حل هر چالش روزانه پاداش می‌دهد و زنجیره روزانه‌ات را زنده نگه می‌دارد.",
+    "districtsTitle": "پنج منطقه برای روشن کردن",
+    "districtsBody": "شهرک از بندرگاه تا قله رشد می‌کند. یک ساختمان را روی جزیره یا از فهرست انتخاب کن تا ببینی برای روشن کردنش چه لازم است.",
+    "badgesWorldTitle": "نشان‌ها روی جزیره",
+    "badgesWorldBody": "هر نشان کریستالی را در تراس نشان‌ها روشن می‌کند. روشن کردن کل جزیره فانوس قلعه شفق را هم روشن می‌کند. امتیاز جزیره پیشرفت شخصی است و هرگز جدول‌های رده‌بندی را تغییر نمی‌دهد.",
+    "faqTitle": "پرسش‌های رایج",
+    "faq1Q": "برای ساختن جزیره به حساب کاربری نیاز دارم؟",
+    "faq1A": "می‌توانی بدون حساب حل کنی. وارد شو تا جزیره، امتیاز، زنجیره روزانه و نشان‌هایت را در پروفایل و همه دستگاه‌ها ذخیره کنی.",
+    "faq2Q": "چگونه امتیاز بگیرم؟",
+    "faq2A": "هر معمای متفاوت حل‌شده بر اساس سختی و اندازه امتیاز می‌دهد و برای سرعت و حل بدون راهنمایی پاداش دارد. چالش روزانه پاداش اضافه و جایزه زنجیره می‌دهد.",
+    "faq3Q": "حل دوباره یک معما دوباره حساب می‌شود؟",
+    "faq3A": "نه. هر معمای روزانه، تمرینی و جدول سفارشی فقط یک بار امتیاز جزیره می‌دهد. نمایش پاسخ هرگز حساب نمی‌شود.",
+    "faq4Q": "آیا امتیازهای جهان جدول‌های رده‌بندی را تغییر می‌دهند؟",
+    "faq4A": "نه. جدول‌های رده‌بندی و امتیاز تمرین جدا می‌مانند. امتیاز جزیره پیشرفت شخصی توست.",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "قلمرو روشن شد",
+      "subtitle": "راه‌حل تو {points} امتیاز به جزیره اضافه کرد.",
+      "levelUp": "به سطح {level} رسیدی",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "بازگشت به معما",
+      "exploreWorld": "کاوش جهان",
+      "close": "بستن جشن",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "قلمرو تو",
+      "subtitle": "امتیازهای حاصل از حل واقعی، جزیره‌ات را روشن می‌کنند.",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

@@ -31,7 +31,8 @@
     "mobileLabel": "मोबाइल",
     "localeHint": "यह पृष्ठ अंग्रेज़ी में है।",
     "localeHintAction": "इसे {language} में पढ़ें",
-    "localeHintDismiss": "अंग्रेज़ी रखें"
+    "localeHintDismiss": "अंग्रेज़ी रखें",
+    "world": "वर्ल्ड"
   },
   "home": {
     "h1": "काकुरो सॉल्वर जो अपना काम दिखाता है",
@@ -534,7 +535,9 @@
     "faq1Q": "क्या इनमें से कुछ भुगतान-दीवार के पीछे है?",
     "faq1A": "नहीं। कोई सशुल्क योजना नहीं और खोलने के लिए कुछ नहीं। साइट विज्ञापन और स्वैच्छिक सहयोग से चलती है।",
     "faq2Q": "क्या इन उपकरणों के लिए खाता चाहिए?",
-    "faq2A": "नहीं। खाता सिर्फ़ सहेजी पहेलियाँ, आँकड़े, शृंखलाएँ और अभ्यास रेटिंग जोड़ता है।"
+    "faq2A": "नहीं। खाता सिर्फ़ सहेजी पहेलियाँ, आँकड़े, शृंखलाएँ और अभ्यास रेटिंग जोड़ता है।",
+    "card_world_title": "Kakuro वर्ल्ड",
+    "card_world_body": "हल की गई पहेलियों को 3D द्वीप में बदलें। अंक, बैज और दैनिक स्ट्रीक पाएं।"
   },
   "sponsor": {
     "title": "Kakuro Solver का सहयोग करें",
@@ -634,5 +637,158 @@
     "notNow": "अभी नहीं",
     "dismiss": "समर्थन संदेश बंद करें",
     "footer": "इस टूल का समर्थन करें"
+  },
+  "world": {
+    "seoTitle": "Kakuro वर्ल्ड: आपके हल एक द्वीप रोशन करते हैं",
+    "seoDescription": "3D द्वीप को ऊर्जा देने के लिए Kakuro पहेलियां हल करें। हर इमारत जलते ही अंक, स्तर, बैज और दैनिक स्ट्रीक पाएं।",
+    "eyebrow": "3D Kakuro वर्ल्ड",
+    "h1": "हर हल की गई पहेली को द्वीप बनाएं",
+    "subtitle": "Kakuro हल करके लो-पॉली कस्बे को ऊर्जा दें। कठिनाई, गति और रोज़ की आदत तय करती है कि आपका द्वीप कितनी जल्दी जगमगाता है।",
+    "showcaseBadge": "उदाहरण द्वीप",
+    "showcaseNote": "यह एक उदाहरण द्वीप है। साइन इन करें और एक पहेली हल करके अपना द्वीप बनाना शुरू करें।",
+    "yourIsland": "आपका द्वीप",
+    "loading": "आपका द्वीप लोड हो रहा है…",
+    "points": "अंक",
+    "level": "स्तर {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "दैनिक स्ट्रीक",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "3D वर्ल्ड देखें",
+    "startSolving": "हल करना शुरू करें",
+    "dailyChallenge": "दैनिक चुनौती",
+    "signInCta": "साइन इन करें और अपना द्वीप बनाएं",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "इमारतें",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "बैज",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "द्वीप कैसे काम करता है",
+    "howBody": "आप जो भी अलग पहेली हल करते हैं, वह आपके राज्य में अंक जोड़ती है। अंक स्तर खोलते हैं और पहली स्ट्रीटलाइट से औरोरा सिटाडेल तक इमारतों को रोशन करते हैं। हर दैनिक चुनौती का पहला हल बोनस देता है और आपकी दैनिक स्ट्रीक बनाए रखता है।",
+    "districtsTitle": "रोशन करने के लिए पांच जिले",
+    "districtsBody": "कस्बा बंदरगाह से चोटी तक बढ़ता है। किसी इमारत को द्वीप या सूची से चुनें और देखें कि उसे रोशन करने के लिए क्या चाहिए।",
+    "badgesWorldTitle": "द्वीप पर बैज",
+    "badgesWorldBody": "हर बैज बैज टेरेस पर एक क्रिस्टल जलाता है। पूरा द्वीप रोशन करने पर औरोरा सिटाडेल का बीकन भी जलता है। द्वीप के अंक व्यक्तिगत प्रगति हैं और लीडरबोर्ड कभी नहीं बदलते।",
+    "faqTitle": "सामान्य प्रश्न",
+    "faq1Q": "द्वीप बनाने के लिए खाता चाहिए?",
+    "faq1A": "आप बिना खाते के हल कर सकते हैं। द्वीप, अंक, दैनिक स्ट्रीक और बैज को प्रोफ़ाइल और सभी डिवाइस पर सहेजने के लिए साइन इन करें।",
+    "faq2Q": "अंक कैसे कमाएं?",
+    "faq2A": "हर अलग हल की गई पहेली कठिनाई और आकार के आधार पर अंक देती है, साथ ही गति और बिना संकेत हल करने पर बोनस मिलता है। दैनिक चुनौती अतिरिक्त बोनस और स्ट्रीक इनाम देती है।",
+    "faq3Q": "दोहराई गई पहेलियां फिर से गिनी जाती हैं?",
+    "faq3A": "नहीं। हर दैनिक, अभ्यास और कस्टम ग्रिड एक बार ही द्वीप के अंक देता है। उत्तर दिखाना कभी नहीं गिना जाता।",
+    "faq4Q": "क्या वर्ल्ड के अंक लीडरबोर्ड बदलते हैं?",
+    "faq4A": "नहीं। लीडरबोर्ड और अभ्यास रेटिंग अलग रहते हैं। द्वीप के अंक आपकी व्यक्तिगत प्रगति हैं।",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "क्षेत्र रोशन हुआ",
+      "subtitle": "आपके हल ने द्वीप में {points} अंक जोड़े।",
+      "levelUp": "स्तर {level} पर पहुंचे",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "पहेली पर लौटें",
+      "exploreWorld": "वर्ल्ड देखें",
+      "close": "उत्सव बंद करें",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "आपका राज्य",
+      "subtitle": "असली हल से मिले अंक आपके द्वीप को रोशन करते हैं।",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }

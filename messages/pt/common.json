@@ -31,7 +31,8 @@
     "mobileLabel": "Celular",
     "localeHint": "Esta página está em inglês.",
     "localeHintAction": "Ler em {language}",
-    "localeHintDismiss": "Manter em inglês"
+    "localeHintDismiss": "Manter em inglês",
+    "world": "Mundo"
   },
   "home": {
     "h1": "Resolvedor de Kakuro que mostra o raciocínio",
@@ -534,7 +535,9 @@
     "faq1Q": "Algo disso está atrás de um paywall?",
     "faq1A": "Não. Não existe plano pago e não há nada para desbloquear. O site é mantido por publicidade e apoio opcional.",
     "faq2Q": "Estas ferramentas precisam de conta?",
-    "faq2A": "Não. Uma conta só acrescenta quebra-cabeças salvos, estatísticas, sequências e uma pontuação de treino."
+    "faq2A": "Não. Uma conta só acrescenta quebra-cabeças salvos, estatísticas, sequências e uma pontuação de treino.",
+    "card_world_title": "Mundo Kakuro",
+    "card_world_body": "Transforme puzzles resolvidos em uma ilha 3D. Ganhe pontos, medalhas e uma sequência diária."
   },
   "sponsor": {
     "title": "Apoie o Kakuro Solver",
@@ -634,5 +637,158 @@
     "notNow": "Agora não",
     "dismiss": "Fechar a mensagem de apoio",
     "footer": "Apoiar esta ferramenta"
+  },
+  "world": {
+    "seoTitle": "Mundo Kakuro: resolva e ilumine sua ilha",
+    "seoDescription": "Resolva puzzles de Kakuro para energizar uma ilha 3D. Ganhe pontos, níveis, medalhas e uma sequência diária ao acender cada prédio.",
+    "eyebrow": "Mundo Kakuro em 3D",
+    "h1": "Transforme cada puzzle resolvido em uma ilha",
+    "subtitle": "Resolva Kakuros para energizar uma cidade low-poly. Dificuldade, velocidade e o hábito diário definem a rapidez com que sua ilha se ilumina.",
+    "showcaseBadge": "Ilha de exemplo",
+    "showcaseNote": "Esta é uma ilha de exemplo. Entre e resolva um puzzle para começar a construir a sua.",
+    "yourIsland": "Sua ilha",
+    "loading": "Carregando sua ilha…",
+    "points": "Pontos",
+    "level": "Nível {level}",
+    "levelShort": "Lv. {level}",
+    "buildingsPowered": "Buildings powered",
+    "buildingsCount": "{powered} / {total} powered",
+    "dailyStreak": "Sequência diária",
+    "bestStreak": "Best: {count}",
+    "nextLevel": "{points} points to level {level}",
+    "maxLevel": "Highest level reached",
+    "viewWorld": "Ver mundo 3D",
+    "startSolving": "Começar a resolver",
+    "dailyChallenge": "Desafio diário",
+    "signInCta": "Entre para construir a sua",
+    "resetView": "Reset view",
+    "tour": "Tour",
+    "dragHint": "Drag to orbit · scroll or pinch to zoom",
+    "canvasLabel": "3D island town with {powered} of {total} buildings powered",
+    "buildingsTitle": "Prédios",
+    "buildingsSubtitle": "Every threshold adds a lit building to your island.",
+    "badgesTitle": "Medalhas",
+    "badgesSubtitle": "Badges unlock from solves, daily streaks and milestones.",
+    "badgesProgress": "{unlocked} of {total} unlocked",
+    "powered": "Powered",
+    "unpowered": "Unpowered",
+    "unlockAt": "Unlocks at {points} points",
+    "district": "District",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "pointsEarned": "+{points} points",
+    "howTitle": "Como a ilha funciona",
+    "howBody": "Cada puzzle diferente que você resolve adiciona pontos ao seu reino. Os pontos desbloqueiam níveis e iluminam prédios, dos primeiros postes à Cidadela Aurora. Sua primeira solução de cada desafio diário adiciona um bônus e mantém sua sequência diária viva.",
+    "districtsTitle": "Cinco distritos para energizar",
+    "districtsBody": "A cidade cresce do cais do porto até o cume. Selecione um prédio na ilha ou na lista para ver o que é preciso para energizá-lo.",
+    "badgesWorldTitle": "Medalhas na ilha",
+    "badgesWorldBody": "Cada medalha acende um cristal no Terraço das Medalhas. Energizar a ilha inteira também acende o farol da Cidadela Aurora. Os pontos da ilha são progresso pessoal e nunca alteram os rankings.",
+    "faqTitle": "Perguntas frequentes",
+    "faq1Q": "Preciso de uma conta para construir uma ilha?",
+    "faq1A": "Você pode resolver sem conta. Entre para salvar sua ilha, pontos, sequência diária e medalhas no seu perfil e em todos os dispositivos.",
+    "faq2Q": "Como ganho pontos?",
+    "faq2A": "Cada puzzle diferente resolvido rende pontos conforme a dificuldade e o tamanho, com bônus por velocidade e por resolver sem dicas. O desafio diário adiciona um bônus e uma recompensa de sequência.",
+    "faq3Q": "Puzzles repetidos contam de novo?",
+    "faq3A": "Não. Cada puzzle diário, de prática e tabuleiro personalizado rende pontos de ilha uma única vez. Revelar a solução nunca conta.",
+    "faq4Q": "Os pontos do mundo mudam os rankings?",
+    "faq4A": "Não. Rankings e avaliações de prática continuam separados. Os pontos da ilha são o seu progresso pessoal.",
+    "districtList": {
+      "landing": "Harbor Landing",
+      "solar-row": "Solar Row",
+      "civic-hill": "Civic Hill",
+      "powerworks": "Powerworks",
+      "summit": "Summit"
+    },
+    "buildingList": {
+      "streetlights": "Streetlights",
+      "harbor-pier": "Harbor Pier",
+      "solar-cottage": "Solar Cottage",
+      "market-hall": "Market Hall",
+      "wind-turbine": "Wind Turbine",
+      "water-tower": "Water Tower",
+      "workshop": "Workshop",
+      "library": "Library",
+      "observatory": "Observatory",
+      "energy-vault": "Energy Vault",
+      "great-bridge": "Great Bridge",
+      "geothermal-plant": "Geothermal Plant",
+      "research-lab": "Research Lab",
+      "signal-tower": "Signal Tower",
+      "festival-hall": "Festival Hall",
+      "glass-conservatory": "Glass Conservatory",
+      "sky-beacon": "Sky Beacon",
+      "aurora-citadel": "Aurora Citadel"
+    },
+    "badgeList": {
+      "first-solve": {
+        "name": "First Light",
+        "description": "Solve your first puzzle."
+      },
+      "first-daily": {
+        "name": "Daily Spark",
+        "description": "Complete a daily challenge."
+      },
+      "no-hint": {
+        "name": "Clear Mind",
+        "description": "Solve without hints or AI help."
+      },
+      "fast-5x5": {
+        "name": "Quick Start",
+        "description": "Finish a small grid in under a minute."
+      },
+      "expert-clear": {
+        "name": "Expert Clear",
+        "description": "Solve an expert puzzle."
+      },
+      "streak-7": {
+        "name": "Seven-Day Rhythm",
+        "description": "Solve a puzzle seven days in a row."
+      },
+      "daily-7": {
+        "name": "Daily Devotion",
+        "description": "Complete seven daily challenges in a row."
+      },
+      "streak-30": {
+        "name": "Thirty-Day Flame",
+        "description": "Solve a puzzle thirty days in a row."
+      },
+      "world-complete": {
+        "name": "World Architect",
+        "description": "Power all 18 buildings."
+      },
+      "hundred-solves": {
+        "name": "Century Club",
+        "description": "Solve one hundred puzzles."
+      }
+    },
+    "celebration": {
+      "title": "Território energizado",
+      "subtitle": "Sua solução adicionou {points} pontos à ilha.",
+      "levelUp": "Nível {level} alcançado",
+      "nextGoal": "Next building: {building}",
+      "allPowered": "Every building is powered.",
+      "newBuildings": "New buildings",
+      "newBadges": "New badges",
+      "breakdown": "Points breakdown",
+      "base": "Base",
+      "size": "Size bonus",
+      "speed": "Speed bonus",
+      "noHint": "No-hint bonus",
+      "daily": "Daily bonus",
+      "streak": "Daily streak bonus",
+      "total": "Total",
+      "backToPuzzle": "Voltar ao puzzle",
+      "exploreWorld": "Explorar o mundo",
+      "close": "Fechar celebração",
+      "dailyStreakNow": "Daily streak: {count}"
+    },
+    "dashboard": {
+      "title": "Seu reino",
+      "subtitle": "Pontos de puzzles reais iluminam sua ilha.",
+      "nextBuilding": "Next: {building}",
+      "allPowered": "Every building is powered.",
+      "badges": "{unlocked} / {total} badges",
+      "viewWorld": "View 3D world"
+    }
   }
 }
